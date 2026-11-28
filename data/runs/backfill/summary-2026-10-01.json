@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "as_of": "2026-10-01",
+  "generated_at": "2026-11-28T18:11:52Z",
+  "harness": "agents-unite-nightly-script",
+  "method": "lexicon-vader-fin-v1+nightly-script-v1",
+  "backfill": true,
+  "early_close": false,
+  "tickers_requested": 503,
+  "already_present": 0,
+  "tickers_written": 502,
+  "skipped_thin": 0,
+  "preliminary": 78,
+  "headlines_kept": 1722,
+  "headlines_raw": 6253,
+  "news_errors": 0,
+  "sec_filings": 71,
+  "sec_errors": 0,
+  "bullish": 47,
+  "bearish": 1,
+  "neutral": 376,
+  "avg_sentiment": 0.084,
+  "market_context": {
+    "S&P 500": {
+      "close": 7666.4502,
+      "change_pct": 0.195
+    },
+    "Nasdaq Composite": {
+      "close": 26871.5996,
+      "change_pct": 0.039
+    },
+    "Dow Jones": {
+      "close": 50926.5586,
+      "change_pct": 0.04
+    },
+    "Russell 2000": {
+      "close": 2806.6299,
+      "change_pct": 0.349
+    },
+    "VIX": {
+      "close": 16.39,
+      "change_pct": 0.306
+    },
+    "US 10y yield": {
+      "close": 5.237,
+      "change_pct": -1.058
+    },
+    "WTI crude": {
+      "close": 92.87,
+      "change_pct": 2.71
+    },
+    "Gold": {
+      "close": 4202.2998,
+      "change_pct": 0.373
+    }
+  },
+  "http": {
+    "requests": 505,
+    "throttled": 2,
+    "cache_hits": 1014,
+    "errors": 0
+  },
+  "runtime_s": 246.3,
+  "llm_tokens": 0,
+  "failures": [
+    "VYLR: price incomplete"
+  ]
+}
