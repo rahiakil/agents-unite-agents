@@ -102,3 +102,15 @@ session date) and every block has its source URL:
   average; 5 and 20 session returns.
 
 The compact XBRL facts are kept in an Actions cache and refetched only when a newer 10-Q or 10-K appears.
+
+## Runtime (measured Nov 29 2026, GitHub-hosted runners, dry runs)
+
+* 1,517 tickers on one runner: 918 s of collection, but Google News throttled the runner near
+  the end while the history backfill was also running, so the nightly is sharded.
+* Three shards of about 506 tickers, one after another on fresh runners: shard 0 took 499 s
+  (2,400 requests, 18 throttled and retried, 0 SEC errors), so the whole core universe takes
+  about 25 minutes plus one batch PR per shard. Per tier that is roughly 8 minutes per 500
+  tickers; the S&P 500 alone is about 8 minutes, the all-US tier (6,293) would be about
+  105 minutes and needs more shards.
+* After 40 throttled Google News responses a shard stops fetching news and ends as throttled;
+  the catch-up crons treat a session under 97% complete as unfinished and fetch only what is missing.
