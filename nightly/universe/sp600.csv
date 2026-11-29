@@ -1,0 +1,600 @@
+ticker,name,sector,sub_industry,cik,tier
+AAMI,Acadian Asset Management Inc.,Financials,Asset Management & Custody Banks,0001748824,sp600
+AAP,"Advance Auto Parts, Inc.",Consumer Discretionary,Automotive Retail,0001158449,sp600
+AAT,American Assets Trust,Real Estate,Diversified REITs,0001500217,sp600
+ABCB,Ameris Bancorp,Financials,Regional Banks,0000351569,sp600
+ABG,Asbury Automotive Group,Consumer Discretionary,Automotive Retail,0001144980,sp600
+ABM,"ABM Industries, Inc.",Industrials,Environmental & Facilities Services,0000771497,sp600
+ABR,Arbor Realty Trust,Financials,Mortgage REITs,0001253986,sp600
+ACA,"Arcosa, Inc.",Industrials,Construction & Engineering,0001739445,sp600
+ACAD,Acadia Pharmaceuticals,Health Care,Pharmaceuticals,0001070494,sp600
+ACHC,Acadia Healthcare,Health Care,Health Care Facilities,0001520697,sp600
+ACIW,ACI Worldwide,Information Technology,Application Software,0000935036,sp600
+ACLS,"Axcelis Technologies, Inc.",Information Technology,Semiconductor Materials & Equipment,0001113232,sp600
+ACMR,"ACM Research, Inc.",Information Technology,Semiconductor Materials & Equipment,0001680062,sp600
+ACT,"Enact Holdings, Inc.",Financials,Commercial & Residential Mortgage Finance,0001823529,sp600
+ADAM,"Adamas Trust, Inc.",Real Estate,Mortgage REITs,0001273685,sp600
+ADEA,"Adeia, Inc.",Information Technology,IT Consulting & Other Services,0001803696,sp600
+ADIG,ADI Global Distribution,Information Technology,Electronic Equipment & Instruments,0002105139,sp600
+ADMA,"ADMA Biologics, Inc.",Health Care,Biotechnology,0001368514,sp600
+ADNT,Adient,Consumer Discretionary,Automotive Parts & Equipment,0001670541,sp600
+ADT,ADT Inc.,Consumer Discretionary,Specialized Consumer Services,0001703056,sp600
+ADUS,Addus HomeCare Corp.,Health Care,Health Care Services,0001468328,sp600
+AEO,American Eagle Outfitters,Consumer Discretionary,Apparel Retail,0000919012,sp600
+AESI,"Atlas Energy Solutions, Inc.",Energy,Oil & Gas Equipment & Services,0001984060,sp600
+AGNT,"eXp World Holdings, Inc.",Real Estate,Real Estate Services,0001495932,sp600
+AGO,Assured Guaranty Ltd.,Financials,Property & Casualty Insurance,0001273813,sp600
+AGX,"Argan, Inc.",Industrials,Construction & Engineering,0000100591,sp600
+AGYS,"Agilysys, Inc.",Information Technology,Application Software,0000078749,sp600
+AHCO,AdaptHealth Corp.,Health Care,Health Care Equipment,0001725255,sp600
+AIN,Albany International Corp.,Industrials,Industrial Machinery & Supplies & Components,0000819793,sp600
+AIR,AAR Corp.,Industrials,Aerospace & Defense,0000001750,sp600
+AKR,Acadia Realty Trust,Real Estate,Retail REITs,0000899629,sp600
+ALG,Alamo Group,Industrials,Construction Machinery & Heavy Transportation Equipment,0000897077,sp600
+ALGT,Allegiant Travel Company,Industrials,Passenger Airlines,0001362468,sp600
+ALHC,"Alignment Healthcare, Inc.",Health Care,Health Care Services,0001832466,sp600
+ALKS,Alkermes plc,Health Care,Pharmaceuticals,0001520262,sp600
+ALRM,"Alarm.Com, Inc.",Financials,Application Software,0001459200,sp600
+AMN,"Amn Healthcare Services, Inc.",Health Care,Health Care Services,0001142750,sp600
+AMPH,"Amphstar Pharmaceuticals, Inc.",Health Care,Pharmaceuticals,0001297184,sp600
+AMR,"Alpha Metallurgical Resources, Inc.",Materials,Steel,0001704715,sp600
+AMRX,Amneal Pharmaceuticals,Health Care,Pharmaceuticals,0001723128,sp600
+AMSF,"Amerisafe, Inc.",Financials,Property & Casualty Insurance,0001018979,sp600
+AMTM,Amentum,Industrials,Diversified Support Services,0002011286,sp600
+ANDE,"The Andersons, Inc.",Consumer Staples,Food Distributors,0000821026,sp600
+ANIP,"ANI Pharmaceuticals, Inc.",Health Care,Pharmaceuticals,0001023024,sp600
+AORT,Artivion,Health Care,Health Care Equipment,0000784199,sp600
+AOSL,"Alpha and Omega Semiconductor, Ltd.",Information Technology,Semiconductors,0001387467,sp600
+APAM,"Artisan Partners Asset Management, Inc.",Financials,Asset Management & Custody Banks,0001517302,sp600
+APLE,"Apple Hospitality REIT, Inc.",Real Estate,Hotel & Resort REITs,0001418121,sp600
+APOG,"Apogee Enterprises, Inc.",Industrials,Building Products,0000006845,sp600
+ARCB,ArcBest Corp.,Industrials,Cargo Ground Transportation,0000894405,sp600
+ARLO,Arlo Technologies,Information Technology,Communications Equipment,0001736946,sp600
+AROC,"Archrock, Inc.",Energy,Oil & Gas Equipment & Services,0001389050,sp600
+ARR,Armour Residential REIT,Real Estate,Mortgage REITs,0001428205,sp600
+ASO,Academy Sports + Outdoors,Consumer Discretionary,Other Specialty Retail,0001817358,sp600
+ASTE,"Astec Industries, Inc.",Industrials,Construction Machinery & Heavy Transportation Equipment,0000792987,sp600
+ASTH,"Astrana Health, Inc.",Health Care,Health Care Facilities,0001083446,sp600
+ATEN,"A10 Networks, Inc.",Information Technology,Systems Software,0001580808,sp600
+ATMU,Atmus Filtration Technologies Inc.,Industrials,Industrial Machinery & Supplies & Components,0001921963,sp600
+AUB,"Atlantic Union Bankshares, Corp.",Financials,Regional Banks,0000883948,sp600
+AVA,Avista Corporation,Utilities,Multi-Utilities,0000104918,sp600
+AWI,"Armstrong World Industries, Inc.",Industrials,Building Products,0000007431,sp600
+AWR,American States Water Company,Utilities,Water Utilities,0001056903,sp600
+AX,"Axos Financial, Inc.",Financials,Regional Banks,0001299709,sp600
+AZTA,"Azenta, Inc.",Health Care,Life Sciences Tools & Services,0000933974,sp600
+AZZ,"AZZ, Inc.",Industrials,Heavy Electrical Equipment,0000008947,sp600
+BANC,"Banc Of California, Inc.",Financials,Regional Banks,0001169770,sp600
+BANF,Bancfirst Corp,Financials,Regional Banks,0000760498,sp600
+BANR,Banner Corporation,Financials,Regional Banks,0000946673,sp600
+BBT,Beacon Financial Corp.,Financials,Regional Banks,0001108134,sp600
+BCC,Boise Cascade,Industrials,Building Products,0001328581,sp600
+BCPC,Balchem Corporation,Materials,Specialty Chemicals,0000009326,sp600
+BFAM,Bright Horizons Family Solutions Inc.,Consumer Discretionary,Specialized Consumer Services,0001437578,sp600
+BFH,"Bread Financial Holdings, Inc.",Financials,Consumer Finance,0001101215,sp600
+BFS,"Saul Centers, Inc.",Real Estate,Retail REITs,0000907254,sp600
+BGC,"BGC Group, Inc.",Financials,Investment Banking & Brokerage,0001094831,sp600
+BHE,"Benchmark Electronics, Inc.",Information Technology,Electronic Manufacturing Services,0000863436,sp600
+BJRI,"BJ's Restaurants, Inc.",Consumer Discretionary,Restaurants,0001013488,sp600
+BKE,"The Buckle, Inc.",Consumer Discretionary,Apparel Retail,0000885245,sp600
+BKU,"BankUnited, Inc.",Financials,Regional Banks,0001504008,sp600
+BL,"BlackLine Systems, Inc.",Information Technology,Application Software,0001666134,sp600
+BLFS,"BioLife Solutions, Inc.",Health Care,Health Care Supplies,0000834365,sp600
+BLKB,Blackbaud,Information Technology,Application Software,0001280058,sp600
+BMI,"Badger Meter, Inc.",Information Technology,Electronic Equipment & Instruments,0000009092,sp600
+BNL,"Broadstone Net Lease, Inc.",Real Estate,Industrial REITs,0001424182,sp600
+BOH,Bank of Hawaii,Financials,Regional Banks,0000046195,sp600
+BOOT,"Boot Barn Holdings, Inc.",Consumer Discretionary,Apparel Retail,0001610250,sp600
+BOX,"Box, Inc.",Information Technology,Application Software,0001372612,sp600
+BRC,Brady Corporation,Industrials,Commercial Printing,0000746598,sp600
+BTU,"Peabody Energy, Inc.",Energy,Coal & Consumable Fuels,0001064728,sp600
+BXMT,"Blackstone Mortgage Trust, Inc.",Financials,Mortgage REITs,0001061630,sp600
+CACC,Credit Acceptance,Financials,Specialized Finance,0000885550,sp600
+CAG,Conagra Brands,Consumer Staples,Packaged Foods & Meats,0000023217,sp600
+CAKE,"The Cheesecake Factory, Inc.",Consumer Discretionary,Restaurants,0000887596,sp600
+CALM,"Cal-Maine Foods, Inc.",Consumer Staples,Packaged Foods & Meats,0000016160,sp600
+CALX,Calix,Information Technology,Application Software,0001406666,sp600
+CALY,Callaway Golf Company,Consumer Discretionary,Leisure Products,0000837465,sp600
+CARG,CarGurus,Communication Services,Interactive Media & Services,0001494259,sp600
+CASH,"Pathward Financial, Inc.",Financials,Regional Banks,0000907471,sp600
+CATY,Cathay General Bancorp,Financials,Regional Banks,0000861842,sp600
+CBRL,Cracker Barrel,Consumer Discretionary,Restaurants,0001067294,sp600
+CBU,"Community Bank System, Inc.",Financials,Regional Banks,0000723188,sp600
+CC,Chemours,Materials,Diversified Chemicals,0001627223,sp600
+CCOI,"Cogent Communications Holdings, Inc.",Communication Services,Alternative Carriers,0001158324,sp600
+CCS,"Century Communities, Inc.",Consumer Discretionary,Homebuilding,0001576940,sp600
+CE,Celanese,Materials,Specialty Chemicals,0001306830,sp600
+CENT,Central Garden & Pet Company,Consumer Staples,Household Products,0000887733,sp600
+CENTA,Central Garden & Pet Company (Class A),Consumer Staples,Household Products,0000887733,sp600
+CENX,Century Aluminum Company,Materials,Aluminum,0000949157,sp600
+CERT,"Certara, Inc.",Health Care,Health Care Technology,0001827090,sp600
+CFFN,Capitol Federal Savings Bank,Financials,Regional Banks,0001490906,sp600
+CHCO,City Holding Company,Financials,Regional Banks,0000726854,sp600
+CHEF,"Chefs' Warehouse, Inc.",Consumer Staples,Food Distributors,0001517175,sp600
+CLSK,"CleanSpark, Inc.",Information Technology,Internet Services & Infrastructure,0000827876,sp600
+CNK,"Cinemark Holdings, Inc.",Communication Services,Movies & Entertainment,0001385280,sp600
+CNMD,CONMED Corporation,Health Care,Health Care Equipment,0000816956,sp600
+CNR,"Core Natural Resources, Inc.",Energy,Coal & Consumable Fuels,0001710366,sp600
+CNS,"Cohen & Steers, Inc.",Financials,Asset Management & Custody Banks,0001284812,sp600
+CNXC,Concentrix,Industrials,Data Processing & Outsourced Services,0001803599,sp600
+CNXN,"PC Connection, Inc.",Information Technology,Technology Distributors,0001050377,sp600
+COCO,The Vita Coco Company,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,0001482981,sp600
+COHU,"Cohu, Inc.",Information Technology,Semiconductor Materials & Equipment,0000021535,sp600
+COLL,"Collegium Pharmaceutical, Inc.",Health Care,Pharmaceuticals,0001267565,sp600
+CON,"Concentra Group Holdings Parent, Inc.",Health Care,Health Care Services,0002014596,sp600
+COTY,Coty,Consumer Staples,Personal Care Products,0001024305,sp600
+CPB,The Campbell's Company,Consumer Staples,Packaged Foods & Meats,0000016732,sp600
+CPF,Central Pacific Financial Corp.,Financials,Regional Banks,0000701347,sp600
+CPK,Chesapeake Utilities Corp.,Utilities,Gas Utilities,0000019745,sp600
+CRC,California Resources Corporation,Energy,Oil & Gas Exploration & Production,0001609253,sp600
+CRGY,Crescent Energy Company,Energy,Oil & Gas Exploration & Production,0001866175,sp600
+CRI,"Carter's, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",0001060822,sp600
+CRK,"Comstock Resources, Inc.",Energy,Oil & Gas Exploration & Production,0000023194,sp600
+CRSR,Corsair Gaming,Information Technology,"Technology Hardware, Storage & Peripherals",0001743759,sp600
+CRVL,CorVel Corporation,Health Care,Health Care Services,0000874866,sp600
+CSR,Centerspace Trust,Real Estate,Multi-Family Residential REITs,0000798359,sp600
+CSW,"CSW Industrials, Inc.",Industrials,Industrial Conglomerates,0001624794,sp600
+CTS,CTS Corporation,Information Technology,Electronic Manufacturing Services,0000026058,sp600
+CUBI,"Customers Bancorp, Inc.",Financials,Regional Banks,0001488813,sp600
+CURB,Curbline Properties Corp.,Real Estate,Retail REITs,0002027317,sp600
+CVBF,CVB Financial Corp.,Financials,Regional Banks,0000354647,sp600
+CVCO,"Cavco Industries, Inc.",Consumer Discretionary,Homebuilding,0000278166,sp600
+CVI,"CVR Energy, Inc.",Energy,Oil & Gas Refining & Marketing,0001376139,sp600
+CVSA,Covista Inc.,Consumer Discretionary,Education Services,0000730464,sp600
+CWEN,"Clearway Energy, Inc. (Class C)",Utilities,Renewable Electricity,0001567683,sp600
+CWEN.A,"Clearway Energy, Inc. (Class A)",Utilities,Renewable Electricity,0001567683,sp600
+CWK,Cushman & Wakefield plc,Real Estate,Real Estate Services,0001628369,sp600
+CWST,"Casella Waste Systems, Inc.",Industrials,Environmental & Facilities Services,0000911177,sp600
+CWT,California Water Service Group,Utilities,Water Utilities,0001035201,sp600
+CXM,"Sprinklr, Inc.",Information Technology,Application Software,0001569345,sp600
+CXW,CoreCivic,Industrials,Diversified Support Services,0001070985,sp600
+CZR,Caesars Entertainment,Consumer Discretionary,Casinos & Gaming,0001590895,sp600
+DAN,Dana Incorporated,Consumer Discretionary,Automotive Parts & Equipment,0000026780,sp600
+DAVE,"Dave, Inc.",Financials,Consumer Finance,0001841408,sp600
+DBD,Diebold Nixdorf,Information Technology,Electronic Equipment & Instruments,0000028823,sp600
+DCH,Dauch Corporation,Consumer Discretionary,Automotive Parts & Equipment,0001062231,sp600
+DCOM,"Dime Community Bancshares, Inc.",Financials,Regional Banks,0000846617,sp600
+DEA,"Easterly Government Properties, Inc.",Real Estate,Office REITs,0001622194,sp600
+DEI,Douglas Emmett,Real Estate,Office REITs,0001364250,sp600
+DFH,"Dream Finders Homes, Inc.",Consumer Discretionary,Homebuilding,0001825088,sp600
+DFIN,"Donnelley Financial Solutions, Inc.",Financials,Financial Exchanges & Data,0001669811,sp600
+DGII,Digi International Inc.,Information Technology,Communications Equipment,0000854775,sp600
+DIOD,Diodes Incorporated,Information Technology,Semiconductors,0000029002,sp600
+DLX,Deluxe Corporation,Industrials,Commercial Printing,0000027996,sp600
+DMC,Del Monte Corporation,Consumer Staples,Packaged Foods & Meats,0001047340,sp600
+DNOW,NOW Inc,Industrials,Trading Companies & Distributors,0001599617,sp600
+DORM,"Dorman Products, Inc.",Consumer Discretionary,Automotive Parts & Equipment,0000868780,sp600
+DRH,DiamondRock Hospitality Company,Real Estate,Hotel & Resort REITs,0001298946,sp600
+DV,DoubleVerify Holdings Inc.,Communication Services,Advertising,0001819928,sp600
+DXC,DXC Technology,Information Technology,IT Consulting & Other Services,0001688568,sp600
+DXPE,"DXP Enterprises, Inc.",Industrials,Trading Companies & Distributors,0001020710,sp600
+EBC,"Eastern Bankshares, Inc.",Financials,Regional Banks,0001810546,sp600
+ECG,"Everus Construction Group, Inc.",Industrials,Construction & Engineering,0002015845,sp600
+ECPG,"Encore Capital Group, Inc.",Financials,Consumer Finance,0001084961,sp600
+EFC,"Ellington Financial, Inc.",Financials,Specialized Finance,0001411342,sp600
+EFOR,Everforth Inc.,Information Technology,IT Consulting & Other Services,0000890564,sp600
+EGBN,Eagle Bancorp Inc,Financials,Regional Banks,0001050441,sp600
+EIG,"Employers Holdings, Inc.",Financials,Property & Casualty Insurance,0001379041,sp600
+EMN,Eastman Chemical Company,Materials,Specialty Chemicals,0000915389,sp600
+ENOV,Enovis,Health Care,Health Care Equipment,0001420800,sp600
+ENPH,Enphase Energy,Information Technology,Semiconductor Materials & Equipment,0001463101,sp600
+ENR,Energizer,Consumer Staples,Household Products,0001632790,sp600
+ENVA,"Enova International, Inc.",Financials,Consumer Finance,0001529864,sp600
+EPAC,Enerpac Tool Group,Industrials,Industrial Machinery & Supplies & Components,0000006955,sp600
+EPAM,EPAM Systems,Information Technology,IT Consulting & Other Services,0001352010,sp600
+EPC,Edgewell Personal Care,Consumer Staples,Household Products,0001096752,sp600
+EPRT,"Essential Properties Realty Trust, Inc.",Real Estate,Diversified REITs,0001728951,sp600
+ESE,ESCO Technologies Inc.,Industrials,Industrial Machinery & Supplies & Components,0000866706,sp600
+ESI,Element Solutions,Materials,Specialty Chemicals,0001590714,sp600
+ETSY,Etsy,Consumer Discretionary,Broadline Retail,0001370637,sp600
+EVTC,"EVERTEC, Inc.",Financials,Transaction & Payment Processing Services,0001559865,sp600
+EXTR,"Extreme Networks, Inc.",Information Technology,Communications Equipment,0001078271,sp600
+EYE,National Vision Holdings,Consumer Discretionary,Other Specialty Retail,0001710155,sp600
+EZPW,"EZCORP, Inc.",Financials,Consumer Finance,0000876523,sp600
+FA,First Advantage Corporation,Industrials,Human Resource & Employment Services,0001210677,sp600
+FBK,FB Financial Corp.,Financials,Regional Banks,0001649749,sp600
+FBNC,First Bancorp (Southern Pines NC),Financials,Regional Banks,0000811589,sp600
+FBP,First BanCorp (Puerto Rico),Financials,Regional Banks,0001057706,sp600
+FBRT,"Franklin BSP Realty Trust, Inc.",Real Estate,Mortgage REITs,0001562528,sp600
+FCF,"First Commonwealth Financial, Corp.",Financials,Regional Banks,0000712537,sp600
+FCPT,"Four Corners Property Trust, Inc.",Real Estate,Other Specialized REITs,0001650132,sp600
+FELE,Franklin Electric,Industrials,Industrial Machinery & Supplies & Components,0000038725,sp600
+FFBC,First Financial Bancorp,Financials,Regional Banks,0000708955,sp600
+FG,"F&G Annuities & Life, Inc.",Financials,Life & Health Insurance,0001934850,sp600
+FHB,"First Hawaiian, Inc.",Financials,Regional Banks,0000036377,sp600
+FIBK,"First Interstate BancSystem, Inc.",Financials,Regional Banks,0000860413,sp600
+FIVN,"Five9, Inc.",Information Technology,Application Software,0001288847,sp600
+FIZZ,National Beverage Corp.,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,0000069891,sp600
+FLO,Flowers Foods,Consumer Staples,Packaged Foods & Meats,0001128928,sp600
+FMC,FMC Corporation,Materials,Fertilizers & Agricultural Chemicals,0000037785,sp600
+FOXF,Fox Factory,Consumer Discretionary,Automotive Parts & Equipment,0001424929,sp600
+FRPT,Freshpet,Consumer Staples,Packaged Foods & Meats,0001611647,sp600
+FSS,Federal Signal Corporation,Industrials,Construction Machinery & Heavy Transportation Equipment,0000277509,sp600
+FTDR,"Frontdoor, Inc.",Consumer Discretionary,Specialized Consumer Services,0001727263,sp600
+FTRE,Fortrea,Health Care,Biotechnology,0001965040,sp600
+FUL,H.B. Fuller Company,Materials,Specialty Chemicals,0000039368,sp600
+FULT,Fulton Financial Corporation,Financials,Regional Banks,0000700564,sp600
+FUN,Six Flags,Consumer Discretionary,Leisure Facilities,0001999001,sp600
+GBX,"The Greenbrier Companies, Inc.",Industrials,Construction Machinery & Heavy Transportation Equipment,0000923120,sp600
+GEO,"GEO Group, Inc.",Industrials,Environmental & Facilities Services,0000923796,sp600
+GFF,Griffon Corporation,Industrials,Building Products,0000050725,sp600
+GIII,"G-III Apparel Group, Ltd.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",0000821002,sp600
+GNL,"Global Net Lease, Inc.",Real Estate,Diversified REITs,0001526113,sp600
+GNW,"Genworth Financial, Inc.",Financials,Multi-line Insurance,0001276520,sp600
+GO,Grocery Outlet,Consumer Staples,Food Retail,0001771515,sp600
+GOLF,Acushnet Company,Consumer Discretionary,Leisure Products,0001672013,sp600
+GPI,"Group 1 Automotive, Inc.",Consumer Discretionary,Automotive Retail,0001031203,sp600
+GPOR,Gulfport Energy Corporation,Energy,Oil & Gas Exploration & Production,0000874499,sp600
+GRBK,"Green Brick Partners, Inc.",Consumer Discretionary,Homebuilding,0001373670,sp600
+GSHD,"Goosehead Insurance, Inc.",Financials,Insurance Brokers,0001726978,sp600
+GT,Goodyear Tire and Rubber Company,Consumer Discretionary,Tires & Rubber,0000042582,sp600
+GTES,Gates Corporation,Industrials,Industrial Machinery & Supplies & Components,0001718512,sp600
+GTM,ZoomInfo,Communication Services,Interactive Media & Services,0001794515,sp600
+GTY,Getty Realty Corp.,Real Estate,Retail REITs,0001052752,sp600
+GVA,"Granite Construction, Inc.",Industrials,Construction & Engineering,0000861459,sp600
+HAFC,Hanmi Financial Corporation,Financials,Regional Banks,0001109242,sp600
+HASI,"Hannon Armstrong Sustainable Infrastructure Capital, Inc.",Financials,Specialized Finance,0001561894,sp600
+HAYW,"Hayward Holdings, Inc.",Industrials,Electrical Components & Equipment,0001834622,sp600
+HCC,"Warrior Met Coal, Inc.",Materials,Steel,0001691303,sp600
+HCI,"HCI Group, Inc.",Financials,Property & Casualty Insurance,0001400810,sp600
+HCSG,"Healthcare Services Group, Inc.",Industrials,Environmental & Facilities Services,0000731012,sp600
+HE,"Hawaiian Electric Industries, Inc.",Utilities,Electric Utilities,0000354707,sp600
+HFWA,Heritage Financial Corporation,Financials,Regional Banks,0001046025,sp600
+HIW,Highwoods Properties,Real Estate,Office REITs,0000921082,sp600
+HLIT,Harmonic Inc.,Information Technology,Communications Equipment,0000851310,sp600
+HLX,"Helix Energy Solutions Group, Inc.",Energy,Oil & Gas Equipment & Services,0000866829,sp600
+HMN,Horace Mann Educators Corporation,Financials,Multi-line Insurance,0000850141,sp600
+HNI,HNI Corporation,Industrials,Office Services & Supplies,0000048287,sp600
+HOPE,"Hope Bancorp, Inc.",Financials,Regional Banks,0001128361,sp600
+HP,"Helmerich & Payne, Inc.",Energy,Oil & Gas Drilling,0000046765,sp600
+HRMY,"Harmony Biosciences Holdings, Inc.",Health Care,Biotechnology,0001802665,sp600
+HSTM,"HealthStream, Inc.",Health Care,Health Care Technology,0001095565,sp600
+HTH,Hilltop Holdings Inc.,Financials,Regional Banks,0001265131,sp600
+HTLD,"Heartland Express, Inc.",Industrials,Cargo Ground Transportation,0000799233,sp600
+HTO,H2O America,Utilities,Water Utilities,0000766829,sp600
+HUBG,"Hub Group, Inc.",Industrials,Air Freight & Logistics,0000940942,sp600
+HWKN,"Hawkins, Inc.",Materials,Commodity Chemicals,0000046250,sp600
+HZO,"MarineMax, Inc.",Consumer Discretionary,Other Specialty Retail,0001057060,sp600
+IART,Integra Lifesciences Holdings,Health Care,Health Care Equipment,0000917520,sp600
+IBP,"Installed Building Products, Inc.",Consumer Discretionary,Homebuilding,0001580905,sp600
+ICHR,"Ichor Holdings, Ltd.",Information Technology,Semiconductor Materials & Equipment,0001652535,sp600
+ICUI,ICU Medical,Health Care,Health Care Supplies,0000883984,sp600
+IIPR,"Innovative Industrial Properties, Inc.",Real Estate,Industrial REITs,0001677576,sp600
+INDB,Independent Bank Corp.,Financials,Regional Banks,0000776901,sp600
+INDV,Indivior,Health Care,Pharmaceuticals,0001625297,sp600
+INSP,"Inspire Medical Systems, Inc.",Health Care,Health Care Equipment,0001609550,sp600
+INSW,"International Seaways, Inc.",Energy,Oil & Gas Storage & Transportation,0001679049,sp600
+INVA,"Innoviva, Inc.",Health Care,Pharmaceuticals,0001080014,sp600
+INVX,"Innovex International, Inc.",Energy,Oil & Gas Equipment & Services,0001042893,sp600
+IOSP,"Innospec, Inc.",Materials,Specialty Chemicals,0001054905,sp600
+IPAR,"Inter Parfums, Inc.",Consumer Staples,Household Products,0000822663,sp600
+IRDM,Iridium Communications,Communication Services,Alternative Carriers,0001418819,sp600
+ITGR,Integer Holdings Corporation,Health Care,Health Care Equipment,0001114483,sp600
+ITRI,"Itron, Inc.",Information Technology,Electronic Equipment & Instruments,0000780571,sp600
+IVT,InvenTrust Properties,Real Estate,Retail REITs,0001307748,sp600
+JBGS,JBG Smith,Real Estate,Office REITs,0001689796,sp600
+JBLU,JetBlue,Industrials,Passenger Airlines,0001158463,sp600
+JBSS,"John B. Sanfilippo & Son, Inc.",Consumer Staples,Packaged Foods & Meats,0000880117,sp600
+JBTM,JBT Marel Corporation,Industrials,Industrial Machinery & Supplies & Components,0001433660,sp600
+JJSF,J&J Snack Foods Corp.,Consumer Staples,Packaged Foods & Meats,0000785956,sp600
+JOE,St. Joe Company,Real Estate,Real Estate Development,0000745308,sp600
+JXN,"Jackson Financial, Inc.",Financials,Life & Health Insurance,0001822993,sp600
+KAI,Kadant Inc.,Industrials,Industrial Machinery & Supplies & Components,0000886346,sp600
+KALU,Kaiser Aluminum Corporation,Materials,Aluminum,0000811596,sp600
+KFY,Korn/Ferry International,Industrials,Human Resource & Employment Services,0000056679,sp600
+KGS,"Kodiak Gas Services, Inc.",Energy,Oil & Gas Equipment & Services,0001767042,sp600
+KLIC,"Kulicke and Soffa Industries, Inc.",Information Technology,Semiconductor Materials & Equipment,0000056978,sp600
+KMPR,Kemper Corporation,Financials,Multi-line Insurance,0000860748,sp600
+KMT,Kennametal,Industrials,Industrial Machinery & Supplies & Components,0000055242,sp600
+KMX,"CarMax, Inc.",Consumer Discretionary,Automotive Retail,0001170010,sp600
+KN,Knowles Corporation,Information Technology,Electronic Components,0001587523,sp600
+KNTK,"Kinetik Holdings, Inc.",Energy,Oil & Gas Storage & Transportation,0001692787,sp600
+KOP,"Koppers Holdings, Inc.",Materials,Commodity Chemicals,0001315257,sp600
+KRMN,Karman Holdings,Industrials,Aerospace & Defense,0002040127,sp600
+KSS,Kohl's Corp.,Consumer Discretionary,Broadline Retail,0000885639,sp600
+KTB,Kontoor Brands,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",0001760965,sp600
+KWR,Quaker Chemical Corporation,Materials,Specialty Chemicals,0000081362,sp600
+LAUR,"Laureate Education, Inc.",Consumer Discretionary,Education Services,0000912766,sp600
+LAZ,Lazard,Financials,Diversified Capital Markets,0001311370,sp600
+LBRT,"Liberty Energy, Inc.",Energy,Oil & Gas Equipment & Services,0001694028,sp600
+LCII,LCI Industries,Consumer Discretionary,Automotive Parts & Equipment,0000763744,sp600
+LEG,Leggett & Platt,Consumer Discretionary,Home Furnishings,0000058492,sp600
+LEU,Centrus Energy Corp.,Energy,Coal & Consumable Fuels,0001065059,sp600
+LFST,Lifestance Health,Health Care,Health Care Services,0001845257,sp600
+LGIH,LGI Homes,Consumer Discretionary,Homebuilding,0001580670,sp600
+LGND,"Ligand Pharmaceuticals, Inc.",Health Care,Biotechnology,0000886163,sp600
+LIF,Life360,Information Technology,Application Software,0001581760,sp600
+LKFN,Lakeland Financial,Financials,Regional Banks,0000721994,sp600
+LKQ,LKQ Corporation,Consumer Discretionary,Distributors,0001065696,sp600
+LMAT,LeMaitre Vascular,Health Care,Health Care Equipment,0001158895,sp600
+LNC,Lincoln Financial,Financials,Multi-line Insurance,0000059558,sp600
+LNN,Lindsay Corporation,Materials,Agricultural & Farm Machinery,0000836157,sp600
+LPG,Dorian LPG Ltd.,Energy,Oil & Gas Storage & Transportation,0001596993,sp600
+LQDA,Liquidia Corporation,Health Care,Pharmaceuticals,0001819576,sp600
+LQDT,"Liquidity Services, Inc.",Industrials,Diversified Support Services,0001235468,sp600
+LRN,"Stride, Inc.",Consumer Discretionary,Education Services,0001157408,sp600
+LTC,"LTC Properties, Inc.",Real Estate,Health Care REITs,0000887905,sp600
+LTH,"Life Time Group Holdings, Inc.",Consumer Discretionary,Leisure Facilities,0001869198,sp600
+LUMN,Lumen Technologies,Communication Services,Alternative Carriers,0000018926,sp600
+LW,Lamb Weston,Consumer Staples,Packaged Foods & Meats,0001679273,sp600
+LXP,Lexington Realty Trust,Real Estate,Diversified REITs,0000910108,sp600
+LYFT,"Lyft, Inc.",Industrials,Passenger Ground Transportation,0001759509,sp600
+LZ,"LegalZoom.com, Inc.",Industrials,Research & Consulting Services,0001286139,sp600
+LZB,"La-Z-Boy, Inc.",Consumer Discretionary,Home Furnishings,0000057131,sp600
+MAC,Macerich,Real Estate,Retail REITs,0000912242,sp600
+MAN,ManpowerGroup,Industrials,Human Resource & Employment Services,0000871763,sp600
+MARA,"MARA Holdings, Inc.",Information Technology,Internet Services & Infrastructure,0001507605,sp600
+MATW,Matthews International Corporation,Consumer Discretionary,Specialized Consumer Services,0000063296,sp600
+MATX,"Matson, Inc.",Industrials,Marine Transportation,0000003453,sp600
+MBC,"MasterBrand, Inc.",Industrials,Building Products,0001941365,sp600
+MBGL,"Mobility Global, Inc.",Industrials,Data Processing & Outsourced Services,0002090312,sp600
+MBIN,Merchants Bancorp,Financials,Regional Banks,0001629019,sp600
+MC,Moelis & Company,Financials,Investment Banking & Brokerage,0001596967,sp600
+MCRI,"Monarch Casino & Resort, Inc.",Consumer Discretionary,Casinos & Gaming,0000907242,sp600
+MCY,Mercury General,Financials,Property & Casualty Insurance,0000064996,sp600
+MD,Pediatrix Medical Group,Health Care,Health Care Services,0000893949,sp600
+MDU,"MDU Resources Group, Inc.",Utilities,Multi-Utilities,0000067716,sp600
+MFP,"Midera Food Processing, Inc.",Industrials,Industrial Machinery & Supplies & Components,0002088281,sp600
+MGEE,"MGE Energy, Inc.",Utilities,Electric Utilities,0001161728,sp600
+MGY,"Magnolia Oil & Gas, Corp.",Energy,Oil & Gas Exploration & Production,0001698990,sp600
+MHK,Mohawk Industries,Consumer Discretionary,Home Furnishings,0000851968,sp600
+MHO,"M/I Homes, Inc.",Consumer Discretionary,Homebuilding,0000799292,sp600
+MIR,"Mirion Technologies, Inc.",Information Technology,Electronic Equipment & Instruments,0001809987,sp600
+MKTX,MarketAxess,Financials,Financial Exchanges & Data,0001278021,sp600
+MLKN,"MillerKnoll, Inc.",Industrials,Office Services & Supplies,0000066382,sp600
+MMI,"Marcus & Millichap, Inc.",Real Estate,Real Estate Services,0001578732,sp600
+MMSI,"Merit Medical Systems, Inc.",Health Care,Health Care Supplies,0000856982,sp600
+MPT,Medical Properties Trust,Real Estate,Health Care REITs,0001287865,sp600
+MRCY,Mercury Systems,Industrials,Electrical Components & Equipment,0001049521,sp600
+MRP,"Millrose Properties, Inc.",Real Estate,Single-Family Residential REITs,0002017206,sp600
+MRTN,"Marten Transport, Ltd.",Industrials,Cargo Ground Transportation,0000799167,sp600
+MSEX,Middlesex Water Company,Utilities,Water Utilities,0000066004,sp600
+MSGK,MSG Knickerbockers Corp.,Communication Services,Movies & Entertainment,0001636519,sp600
+MTCH,Match Group,Communication Services,Interactive Media & Services,0000891103,sp600
+MTH,Meritage Homes Corporation,Consumer Discretionary,Homebuilding,0000833079,sp600
+MTRN,Materion Corp.,Materials,Diversified Metals & Mining,0001104657,sp600
+MTUS,Metallus Inc,Materials,Steel,0001598428,sp600
+MTX,Minerals Technologies,Materials,Specialty Chemicals,0000891014,sp600
+MWA,Mueller Water Products,Industrials,Industrial Machinery & Supplies & Components,0001350593,sp600
+MXL,"MaxLinear, Inc.",Information Technology,Semiconductors,0001288469,sp600
+MYRG,"MYR Group, Inc.",Industrials,Construction & Engineering,0000700923,sp600
+NABL,"N-able, Inc.",Information Technology,Systems Software,0001834488,sp600
+NATL,NCR Atleos,Financials,Transaction & Payment Processing Services,0001974138,sp600
+NAVI,Navient,Financials,Consumer Finance,0001593538,sp600
+NBHC,National Bank Holdings Corporation,Financials,Regional Banks,0001475841,sp600
+NBTB,"NBT Bancorp, Inc.",Financials,Regional Banks,0000790359,sp600
+NE,Noble Corporation,Energy,Oil & Gas Drilling,0001895262,sp600
+NEO,"NeoGenomics Laboratories, Inc.",Health Care,Health Care Services,0001077183,sp600
+NEOG,Neogen,Health Care,Health Care Supplies,0000711377,sp600
+NGVT,"Ingevity, Corp.",Materials,Specialty Chemicals,0001653477,sp600
+NHC,"National Healthcare, Corp.",Health Care,Health Care Facilities,0001047335,sp600
+NHI,"National Health Investors, Inc.",Real Estate,Health Care REITs,0000877860,sp600
+NIC,Nicolet Bankshares,Financials,Regional Banks,0001174850,sp600
+NMIH,"NMI Holdings, Inc.",Financials,Commercial & Residential Mortgage Finance,0001547903,sp600
+NOG,"Northern Oil and Gas, Inc.",Energy,Oil & Gas Exploration & Production,0001104485,sp600
+NPK,"National Presto Industries, Inc.",Industrials,Aerospace & Defense,0000080172,sp600
+NPO,"EnPro Industries, Inc.",Industrials,Industrial Machinery & Supplies & Components,0001164863,sp600
+NSIT,"Insight Enterprises, Inc.",Industrials,Technology Distributors,0000932696,sp600
+NSP,Insperity,Industrials,Human Resource & Employment Services,0001000753,sp600
+NSSC,Napco Security Technologies,Information Technology,Electronic Equipment & Instruments,0000069633,sp600
+NTCT,"NETSCOUT Systems, Inc.",Information Technology,Communications Equipment,0001078075,sp600
+NTST,NETSTREIT Corp.,Real Estate,Retail REITs,0001798100,sp600
+NWBI,"Northwest Bancshares, Inc.",Financials,Regional Banks,0001471265,sp600
+NWL,Newell Brands,Consumer Discretionary,Housewares & Specialties,0000814453,sp600
+NWN,NW Natural,Utilities,Gas Utilities,0001733998,sp600
+NX,Quanex Building Products Corporation,Industrials,Building Products,0001423221,sp600
+NXRT,"NexPoint Residential Trust, Inc.",Real Estate,Multi-Family Residential REITs,0001620393,sp600
+OFG,OFG Bancorp,Financials,Regional Banks,0001030469,sp600
+OGN,Organon & Co.,Health Care,Pharmaceuticals,0001821825,sp600
+OI,"O-I Glass, Inc.",Materials,"Metal, Glass & Plastic Containers",0000812074,sp600
+OII,"Oceaneering International, Inc.",Energy,Oil & Gas Equipment & Services,0000073756,sp600
+OMCL,Omnicell,Health Care,Health Care Technology,0000926326,sp600
+OPLN,"OPENLANE, Inc.",Industrials,Diversified Support Services,0001395942,sp600
+OSIS,"OSI Systems, Inc.",Information Technology,Electronic Equipment & Instruments,0001039065,sp600
+OSW,OneSpaWorld Holdings Limited,Consumer Discretionary,Leisure Facilities,0001758488,sp600
+OTTR,Otter Tail Corporation,Utilities,Electric Utilities,0001466593,sp600
+OUT,Outfront Media,Real Estate,Other Specialized REITs,0001579877,sp600
+PAHC,Phibro Animal Health,Health Care,Pharmaceuticals,0001069899,sp600
+PARR,"Par Pacific Holdings, Inc.",Energy,Oil & Gas Refining & Marketing,0000821483,sp600
+PATK,"Patrick Industries, Inc.",Consumer Discretionary,Automotive Parts & Equipment,0000076605,sp600
+PAYC,Paycom,Industrials,Human Resource & Employment Services,0001590955,sp600
+PAYO,Payoneer Global Inc.,Financials,Transaction & Payment Processing Services,0001845815,sp600
+PBH,Prestige Consumer Healthcare,Health Care,Pharmaceuticals,0001295947,sp600
+PBI,"Pitney Bowes, Inc.",Industrials,Office Services & Supplies,0000078814,sp600
+PCRX,"Pacira BioSciences, Inc.",Health Care,Pharmaceuticals,0001396814,sp600
+PDFS,"PDF Solutions, Inc.",Information Technology,Semiconductor Materials & Equipment,0001120914,sp600
+PEB,Pebblebrook Hotel Trust,Real Estate,Hotel & Resort REITs,0001474098,sp600
+PECO,Phillips Edison & Company,Real Estate,Retail REITs,0001476204,sp600
+PENG,"Penguin Solutions, Inc.",Information Technology,Semiconductors,0001616533,sp600
+PENN,Penn Entertainment,Consumer Discretionary,Casinos & Gaming,0000921738,sp600
+PFBC,Preferred Bank,Financials,Regional Banks,0001492165,sp600
+PFS,"Provident Financial Services, Inc.",Financials,Regional Banks,0001178970,sp600
+PGNY,"Progyny, Inc.",Health Care,Health Care Services,0001551306,sp600
+PHIN,"PHINIA, Inc.",Consumer Discretionary,Automotive Retail,0001968915,sp600
+PI,"Impinj, Inc.",Information Technology,Electronic Equipment & Instruments,0001114995,sp600
+PIPR,Piper Sandler Companies,Financials,Investment Banking & Brokerage,0001230245,sp600
+PJT,"PJT Partners, Inc.",Financials,Investment Banking & Brokerage,0001626115,sp600
+PLAB,"Photronics, Inc.",Information Technology,Semiconductor Materials & Equipment,0000810136,sp600
+PLMR,"Palomar Holdings, Inc.",Financials,Property & Casualty Insurance,0001761312,sp600
+PLUS,"ePlus, Inc.",Information Technology,Technology Distributors,0001022408,sp600
+PLXS,Plexus Corp.,Information Technology,Electronic Manufacturing Services,0000785786,sp600
+PMT,PennyMac Mortgage Investment Trust,Real Estate,Mortgage REITs,0001464423,sp600
+POOL,Pool Corporation,Consumer Discretionary,Distributors,0000945841,sp600
+POWI,Power Integrations,Information Technology,Semiconductors,0000833640,sp600
+POWL,"Powell Industries, Inc.",Industrials,Electrical Components & Equipment,0000080420,sp600
+PPLI,People Inc.,Communication Services,Interactive Media & Services,0001800227,sp600
+PRDO,Perdoceo Education Corp.,Consumer Discretionary,Education Services,0001046568,sp600
+PRG,"PROG Holdings, Inc.",Financials,Consumer Finance,0001808834,sp600
+PRGO,Perrigo,Health Care,Pharmaceuticals,0001585364,sp600
+PRGS,Progress Software Corporation,Information Technology,Systems Software,0000876167,sp600
+PRIM,Primoris Services Corporation,Industrials,Construction & Engineering,0001361538,sp600
+PRK,Park National Corp.,Financials,Regional Banks,0000805676,sp600
+PRKS,United Parks & Resorts,Consumer Discretionary,Leisure Facilities,0001564902,sp600
+PRLB,Protolabs,Industrials,Industrial Machinery & Supplies & Components,0001443669,sp600
+PRSU,"Pursuit Attractions & Hospitality, Inc.",Consumer Discretionary,"Hotels, Resorts & Cruise Lines",0000884219,sp600
+PRVA,"Privia Health Group, Inc.",Health Care,Health Care Services,0001759655,sp600
+PSMT,PriceSmart,Consumer Staples,Consumer Staples Merchandise Retail,0001041803,sp600
+PTCT,"PTC Therapeutics, Inc.",Health Care,Pharmaceuticals,0001070081,sp600
+PTEN,"Patterson-UTI Energy, Inc.",Energy,Oil & Gas Drilling,0000889900,sp600
+PTGX,"Protagonist Therapeutics, Inc.",Health Care,Biotechnology,0001377121,sp600
+PTON,"Peloton Interactive, Inc.",Consumer Discretionary,Leisure Products,0001639825,sp600
+PZZA,Papa John's Pizza,Consumer Discretionary,Restaurants,0000901491,sp600
+QDEL,QuidelOrtho,Health Care,Health Care Supplies,0001906324,sp600
+QNST,"QuinStreet, Inc.",Communication Services,Interactive Media & Services,0001117297,sp600
+QRVO,Qorvo,Information Technology,Semiconductors,0001604778,sp600
+QTWO,"Q2 Holdings, Inc.",Information Technology,Application Software,0001410384,sp600
+RAL,Ralliant Corp,Information Technology,Electronic Equipment & Instruments,0002041385,sp600
+RAMP,"LiveRamp Holdings, Inc.",Information Technology,Application Software,0000733269,sp600
+RCUS,"Arcus Biosciences, Inc.",Health Care,Biotechnology,0001724521,sp600
+RDN,"Radian Group, Inc.",Financials,Property & Casualty Insurance,0000890926,sp600
+RDNT,"RadNet, Inc.",Health Care,Health Care Services,0000790526,sp600
+RELY,Remitly,Financials,Transaction & Payment Processing Services,0001782170,sp600
+RES,"RPC, Inc.",Energy,Oil & Gas Equipment & Services,0000742278,sp600
+REX,REX American Resources Corporation,Energy,Oil & Gas Refining & Marketing,0000744187,sp600
+REYN,Reynolds Consumer Products,Consumer Staples,Household Products,0001786431,sp600
+REZI,"Resideo Technologies, Inc.",Industrials,Trading Companies & Distributors,0001740332,sp600
+RHI,Robert Half,Industrials,Human Resource & Employment Services,0000315213,sp600
+RHP,Ryman Hospitality Properties,Real Estate,Hotel & Resort REITs,0001040829,sp600
+RITM,Rithm Capital,Financials,Mortgage REITs,0001556593,sp600
+RNG,"RingCentral, Inc.",Information Technology,Application Software,0001384905,sp600
+RNST,Renasant Corp.,Financials,Regional Banks,0000715072,sp600
+ROAD,"Construction Partners, Inc.",Industrials,Construction & Engineering,0001718227,sp600
+ROCK,"Gibraltar Industries, Inc.",Industrials,Building Products,0000912562,sp600
+ROG,Rogers Corporation,Information Technology,Electronic Components,0000084748,sp600
+RRR,"Red Rock Resorts, Inc.",Consumer Discretionary,Casinos & Gaming,0001653653,sp600
+RSI,"Rush Street Interactive, Inc.",Consumer Discretionary,Casinos & Gaming,0001793659,sp600
+RUN,Sunrun,Industrials,Building Products,0001469367,sp600
+RUSHA,Rush Enterprises,Industrials,Construction Machinery & Heavy Transportation Equipment,0001012019,sp600
+RXO,"RXO, Inc.",Industrials,Cargo Ground Transportation,0001929561,sp600
+SABR,Sabre,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",0001597033,sp600
+SAFE,"Safehold, Inc.",Real Estate,Other Specialized REITs,0001095651,sp600
+SAFT,"Safety Insurance Group, Inc.",Financials,Property & Casualty Insurance,0001172052,sp600
+SAH,"Sonic Automotive, Inc.",Consumer Discretionary,Automotive Retail,0001043509,sp600
+SBCF,Seacoast Banking Corporation of Florida,Financials,Regional Banks,0000730708,sp600
+SBH,"Sally Beauty Holdings, Inc.",Consumer Discretionary,Other Specialty Retail,0001368458,sp600
+SBSI,"Southside Bancshares, Inc.",Financials,Regional Banks,0000705432,sp600
+SCHL,Scholastic Corporation,Consumer Discretionary,Publishing,0000866729,sp600
+SCL,Stepan Company,Materials,Specialty Chemicals,0000094049,sp600
+SCSC,"ScanSource, Inc.",Information Technology,Technology Distributors,0000918965,sp600
+SDGR,"Schrödinger, Inc.",Health Care,Health Care Services,0001490978,sp600
+SEDG,SolarEdge,Information Technology,Semiconductor Materials & Equipment,0001419612,sp600
+SEI,"Solaris Energy Infrastructure, Inc.",Energy,Oil & Gas Equipment & Services,0001697500,sp600
+SEZL,Sezzle,Financials,Transaction & Payment Processing Services,0001662991,sp600
+SFBS,"ServisFirst Bancshares, Inc.",Financials,Regional Banks,0001430723,sp600
+SFNC,Simmons First National Corporation,Financials,Regional Banks,0000090498,sp600
+SHAK,"Shake Shack, Inc.",Consumer Discretionary,Restaurants,0001620533,sp600
+SHEN,Shenandoah Telecommunications Co,Communication Services,Wireless Telecommunication Services,0000354963,sp600
+SHO,"Sunstone Hotel Investors, Inc.",Real Estate,Hotel & Resort REITs,0001295810,sp600
+SHOO,"Steven Madden, Ltd.",Consumer Discretionary,Footwear,0000913241,sp600
+SIG,Signet Jewelers,Consumer Discretionary,Other Specialty Retail,0000832988,sp600
+SKT,"Tanger Factory Outlet Centers, Inc.",Real Estate,Retail REITs,0000899715,sp600
+SKY,"Champion Homes, Inc.",Consumer Discretionary,Homebuilding,0000090896,sp600
+SKYW,"SkyWest, Inc.",Industrials,Passenger Airlines,0000793733,sp600
+SLG,SL Green Realty,Real Estate,Office REITs,0001040971,sp600
+SLVM,Sylvamo Corp.,Materials,Paper Products,0001856485,sp600
+SM,SM Energy Company,Energy,Oil & Gas Exploration & Production,0000893538,sp600
+SMP,"Standard Motor Products, Inc.",Consumer Discretionary,Automotive Parts & Equipment,0000093389,sp600
+SMPL,Simply Good Foods Company,Consumer Staples,Packaged Foods & Meats,0001702744,sp600
+SNDR,Schneider National,Industrials,Cargo Ground Transportation,0001692063,sp600
+SNEX,StoneX Group Inc.,Financials,Investment Banking & Brokerage,0000913760,sp600
+SONO,"Sonos, Inc.",Consumer Discretionary,Consumer Electronics,0001314727,sp600
+SPHR,Sphere Entertainment,Communication Services,Movies & Entertainment,0001795250,sp600
+SPNT,SiriusPoint Ltd.,Financials,Reinsurance,0001576018,sp600
+SPSC,"SPS Commerce, Inc.",Information Technology,Application Software,0001092699,sp600
+SRPT,Sarepta Therapeutics,Health Care,Biotechnology,0000873303,sp600
+STAA,STAAR Surgical Company,Health Care,Health Care Equipment,0000718937,sp600
+STBA,"S&T Bancorp, Inc.",Financials,Regional Banks,0000719220,sp600
+STC,Stewart Information Services Corporation,Financials,Property & Casualty Insurance,0000094344,sp600
+STEP,StepStone Group,Financials,Asset Management & Custody Banks,0001796022,sp600
+STRA,"Strategic Education, Inc.",Consumer Discretionary,Education Services,0001013934,sp600
+SUPN,"Supernus, Inc.",Health Care,Pharmaceuticals,0001625297,sp600
+SXI,Standex International Corporation,Industrials,Industrial Machinery & Supplies & Components,0000310354,sp600
+SXT,Sensient Technologies,Materials,Specialty Chemicals,0000310142,sp600
+TALO,"Talos Energy, Inc.",Energy,Oil & Gas Exploration & Production,0001724965,sp600
+TBBK,"The Bancorp, Inc.",Financials,Regional Banks,0001295401,sp600
+TDC,Teradata,Information Technology,IT Consulting & Other Services,0000816761,sp600
+TDS,"Telephone and Data Systems, Inc.",Communication Services,Integrated Telecommunication Services,0001051512,sp600
+TDW,"Tidewater, Inc.",Energy,Oil & Gas Equipment & Services,0000098222,sp600
+TFIN,"Triumph Bancorp, Inc.",Financials,Regional Banks,0001539638,sp600
+TFX,Teleflex,Health Care,Health Care Equipment,0000096943,sp600
+TGTX,"TG Therapeutics, Inc.",Health Care,Biotechnology,0001001316,sp600
+THRM,Gentherm Incorporated,Consumer Discretionary,Automotive Parts & Equipment,0000903129,sp600
+TILE,"Interface, Inc.",Industrials,Office Services & Supplies,0000715787,sp600
+TMDX,"TransMedics Group, Inc.",Health Care,Health Care Equipment,0001756262,sp600
+TMP,Tompkins Financial Corporation,Financials,Regional Banks,0001005817,sp600
+TNC,Tennant Company,Industrials,Industrial Machinery & Supplies & Components,0000097134,sp600
+TNDM,Tandem Diabetes Care,Health Care,Health Care Equipment,0001438133,sp600
+TPC,Tutor Perini Corporation,Industrials,Construction & Engineering,0000077543,sp600
+TR,"Tootsie Roll Industries, Inc.",Consumer Staples,Packaged Foods & Meats,0000098677,sp600
+TRIP,TripAdvisor,Communication Services,Interactive Media & Services,0001526520,sp600
+TRMK,Trustmark Corp.,Financials,Regional Banks,0000036146,sp600
+TRN,"Trinity Industries, Inc.",Industrials,Construction Machinery & Heavy Transportation Equipment,0000099780,sp600
+TRNO,Terreno Realty Corporation,Real Estate,Industrial REITs,0001476150,sp600
+TRST,TrustCo Bank Corp NY,Financials,Regional Banks,0000357301,sp600
+TRUP,Trupanion,Financials,Life & Health Insurance,0001371285,sp600
+UA,Under Armour (Class C),Consumer Discretionary,"Apparel, Accessories & Luxury Goods",0001336917,sp600
+UAA,Under Armour (Class A),Consumer Discretionary,"Apparel, Accessories & Luxury Goods",0001336917,sp600
+UCB,"United Community Banks, Inc.",Financials,Regional Banks,0000857855,sp600
+UCTT,"Ultra Clean Holdings, Inc.",Information Technology,Semiconductor Materials & Equipment,0001275014,sp600
+UE,Urban Edge Properties,Real Estate,Retail REITs,0001611547,sp600
+UFCS,"United Fire Group, Inc.",Financials,Property & Casualty Insurance,0000101199,sp600
+UFPT,"UFP Technologies, Inc.",Health Care,Health Care Equipment,0000914156,sp600
+UNF,UniFirst Corporation,Industrials,Diversified Support Services,0000717954,sp600
+UNFI,United Natural Foods Inc,Consumer Staples,Food Retail,0001020859,sp600
+UNIT,Uniti Group,Communication Services,Alternative Carriers,0002020795,sp600
+UPBD,"Upbound Group, Inc.",Consumer Discretionary,Computer & Electronics Retail,0000933036,sp600
+UPWK,"Upwork, Inc.",Industrials,Human Resource & Employment Services,0001627475,sp600
+URBN,"Urban Outfitters, Inc.",Consumer Discretionary,Apparel Retail,0000912615,sp600
+USLM,"United States Lime & Minerals, Inc.",Materials,Construction Materials,0000082020,sp600
+USPH,"U.S. Physical Therapy, Inc.",Health Care,Health Care Facilities,0000885978,sp600
+UTI,Universal Technical Institute,Consumer Discretionary,Education Services,0001261654,sp600
+UTL,Unitil Corporation,Utilities,Electric Utilities,0000755001,sp600
+UVV,Universal Corporation,Consumer Staples,Tobacco,0000102037,sp600
+VAC,Marriott Vacations Worldwide,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",0001524358,sp600
+VCEL,Vericel,Health Care,Biotechnology,0000887359,sp600
+VCTR,"Victory Capital Holdings, Inc.",Financials,Asset Management & Custody Banks,0001570827,sp600
+VCYT,"Veracyte, Inc.",Health Care,Health Care Services,0001384101,sp600
+VECO,Veeco Instruments Inc.,Information Technology,Semiconductor Materials & Equipment,0000103145,sp600
+VGNT,Versigent PLC,Consumer Discretionary,Other Specialty Retail,0002078008,sp600
+VIR,"Vir Biotechnology, Inc.",Health Care,Biotechnology,0001706431,sp600
+VIRT,"Virtu Financial, Inc.",Financials,Financial Exchanges & Data,0001592386,sp600
+VRRM,Verra Mobility Corporation,Industrials,Data Processing & Outsourced Services,0001682745,sp600
+VRTS,"Virtus Investment Partners, Inc.",Financials,Asset Management & Custody Banks,0000883237,sp600
+VSAT,"Viasat, Inc.",Information Technology,Communications Equipment,0000797721,sp600
+VSEC,VSE Corporation,Industrials,Aerospace & Defense,0000102752,sp600
+VSH,Vishay Intertechnology,Information Technology,Electronic Components,0000103730,sp600
+VSNT,"Versant Media Group, Inc.",Communication Services,Cable & Satellite,0002067876,sp600
+VSTS,Vestis,Industrials,Diversified Support Services,0001967649,sp600
+VSXY,Victoria's Secret,Consumer Discretionary,Apparel Retail,0001856437,sp600
+VTOL,Bristow Group Inc.,Energy,Oil & Gas Equipment & Services,0001525221,sp600
+VVX,"V2X, Inc.",Industrials,Aerospace & Defense,0001601548,sp600
+VYX,NCR Voyix,Information Technology,IT Consulting & Other Services,0000070866,sp600
+WABC,Westamerica Bank,Financials,Regional Banks,0000311094,sp600
+WAFD,"WaFd, Inc.",Financials,Regional Banks,0000936528,sp600
+WAY,Waystar Holding Corp,Health Care,Health Care Technology,0001990354,sp600
+WD,"Walker & Dunlop, Inc.",Financials,Commercial & Residential Mortgage Finance,0001497770,sp600
+WDFC,WD-40 Company,Consumer Staples,Household Products,0000105132,sp600
+WEN,The Wendy's Company,Consumer Discretionary,Restaurants,0000030697,sp600
+WERN,Werner Enterprises,Industrials,Cargo Ground Transportation,0000793074,sp600
+WGO,"Winnebago Industries, Inc.",Consumer Discretionary,Automobile Manufacturers,0000107687,sp600
+WHD,"Cactus, Inc.",Energy,Oil & Gas Equipment & Services,0001699136,sp600
+WINA,Winmark,Consumer Discretionary,Other Specialty Retail,0000908315,sp600
+WKC,World Kinect Corporation,Energy,Oil & Gas Refining & Marketing,0000789460,sp600
+WLY,John Wiley & Sons,Communication Services,Publishing,0000107140,sp600
+WOR,Worthington Enterprises,Industrials,Building Products,0000108516,sp600
+WRBY,Warby Parker,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",0001504776,sp600
+WRLD,World Acceptance Corporation,Financials,Consumer Finance,0000108385,sp600
+WS,Worthington Steel,Materials,Steel,0001968487,sp600
+WSBC,WesBanco,Financials,Regional Banks,0000203596,sp600
+WSC,WillScot Holdings Corp.,Industrials,Office Services & Supplies,0001647088,sp600
+WSFS,WSFS Financial Corporation,Financials,Regional Banks,0000828944,sp600
+WT,"WisdomTree Investments, Inc.",Financials,Asset Management & Custody Banks,0000880631,sp600
+WU,Western Union,Financials,Transaction & Payment Processing Services,0001365135,sp600
+WWW,"Wolverine World Wide, Inc.",Consumer Discretionary,Footwear,0000110471,sp600
+XHR,"Xenia Hotels & Resorts, Inc.",Real Estate,Hotel & Resort REITs,0001616000,sp600
+XNCR,Xencor Inc,Health Care,Biotechnology,0001326732,sp600
+XPEL,"XPEL, Inc.",Consumer Discretionary,Automotive Parts & Equipment,0001767258,sp600
+YELP,"Yelp, Inc.",Communication Services,Interactive Media & Services,0001345016,sp600
+YOU,"Clear Secure, Inc.",Information Technology,Application Software,0001856314,sp600
+ZD,Ziff Davis,Communication Services,Advertising,0001084048,sp600
+ZWS,Zurn Elkay Water Solutions Corp.,Industrials,Industrial Machinery & Supplies & Components,0001439288,sp600

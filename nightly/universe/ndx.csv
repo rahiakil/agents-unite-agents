@@ -1,0 +1,16 @@
+ticker,name,sector,sub_industry,cik,tier
+ALAB,Astera Labs,Technology,Semiconductors,0001736297,ndx
+ALNY,Alnylam Pharmaceuticals,Health Care,Biotechnology,0001178670,ndx
+ARM,Arm Holdings,Technology,Semiconductors,0001973239,ndx
+ASML,ASML Holding,Technology,Industrial Machinery,0000937966,ndx
+CCEP,Coca-Cola Europacific Partners,Consumer Staples,Soft Drinks,0001650107,ndx
+CRWV,CoreWeave,Technology,Computer Services,0001769628,ndx
+FER,Ferrovial,Industrials,"Military, Government, Technical",0001468522,ndx
+MELI,Mercado Libre,Consumer Discretionary,Catalog/Specialty Distribution,0001099590,ndx
+MSTR,MicroStrategy,Technology,Software,0001050446,ndx
+NBIS,Nebius Group,Technology,Computer Services,0001513845,ndx
+PDD,PDD Holdings,Technology,EDP Services,0001737806,ndx
+RKLB,Rocket Lab,Industrials,Aerospace,0001819994,ndx
+SHOP,Shopify,Technology,Software,0001594805,ndx
+SPCX,SpaceX,Telecommunications,Telecommunications Services,0001181412,ndx
+TRI,Thomson Reuters,Technology,Software,0001075124,ndx

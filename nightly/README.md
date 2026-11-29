@@ -68,3 +68,37 @@ session, all S&P 500 tickers, zero tokens. Rules:
   (`BACKFILL_MAX_REPO_KB`). `BACKFILL_FLOOR` can set a hard oldest date.
 
 Progress is shown on the cost page.
+
+## Universe tiers (Nov 29 2026)
+
+`nightly/universe/build_universe.py` builds the ticker lists from public sources and
+commits them as CSVs (columns `ticker,name,sector,sub_industry,cik,tier`):
+
+| Tier | File | Count | Source |
+| --- | --- | --- | --- |
+| S&P 500 | `nightly/sp500.csv` (also `universe/sp500.csv`) | 503 | Wikipedia constituents |
+| Nasdaq-100 not in the S&P 500 | `universe/ndx.csv` | 15 | Wikipedia constituents |
+| S&P MidCap 400 | `universe/sp400.csv` | 400 | Wikipedia constituents |
+| S&P SmallCap 600 | `universe/sp600.csv` | 599 | Wikipedia constituents |
+| Other NYSE and Nasdaq common stock | `universe/us_other.csv` | 4,776 | SEC company_tickers_exchange.json |
+
+`universe/core.csv` (1,517 tickers, the first four tiers) is what the nightly collects.
+`universe/all.csv` adds the last tier; pick it with the `universe: all` dispatch input.
+CIKs come from SEC company_tickers_exchange.json. The history backfill stays on the S&P 500.
+
+## Extra facts per report (`nightly/market_data.py`)
+
+Each report now carries a `# Fundamentals and Filings` table and a `market_data` object in
+its sources file. All of it is point-in-time (only data dated or filed on or before the
+session date) and every block has its source URL:
+
+* SEC XBRL companyfacts: revenue and net income (latest quarter and TTM, Q4 derived as FY minus
+  9M), diluted EPS TTM, shares outstanding, cash, long-term debt. Derived: market cap = close x
+  shares, P/E = close / TTM EPS.
+* SEC submissions: SIC code and industry, exchange, fiscal year end, last 10-Q and 10-K, last
+  earnings 8-K (item 2.02), Form 4 counts over 30 and 90 days.
+* Form 4 XML filed in the 7 days to the session: open-market buys and sells (codes P and S), net shares and value.
+* Yahoo chart events: last dividend, TTM dividends and yield, last split; volume vs 20-session
+  average; 5 and 20 session returns.
+
+The compact XBRL facts are kept in an Actions cache and refetched only when a newer 10-Q or 10-K appears.
