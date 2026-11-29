@@ -7,6 +7,9 @@
 #   LIMIT=N                                     (optional, first N tickers)
 #   DRY_RUN=true                                (collect and validate, no push)
 #   MAX_PER_PR=N                                (split very large batches; default 600)
+#   TICKERS=path.csv                            (default nightly/sp500.csv; nightly uses nightly/universe/core.csv)
+#   WORKERS=N, SHARD=I/N                        (collector threads; optional shard of the ticker list)
+#   PRELIMINARY=true                            (write price and fundamentals reports for tickers with no dated news)
 #   LEDGER_TOKEN, SEC_CONTACT                   (secrets)
 #
 # The ledger's main requires an up-to-date branch, so every batch is built on
@@ -127,6 +130,9 @@ print('true' if datetime.now(timezone.utc) - C.close_dt(date.fromisoformat('$D')
   [[ "$BF" == "true" ]] && ARGS+=(--backfill)
   [[ "${PRELIMINARY:-false}" == "true" ]] && ARGS+=(--preliminary)
   [[ -n "${LIMIT:-}" ]] && ARGS+=(--limit "$LIMIT")
+  [[ -n "${TICKERS:-}" ]] && ARGS+=(--tickers "$TICKERS")
+  [[ -n "${WORKERS:-}" ]] && ARGS+=(--workers "$WORKERS")
+  [[ -n "${SHARD:-}" ]] && ARGS+=(--shard "$SHARD")
   "$PY" "$HERE/collect_nightly.py" "${ARGS[@]}" | tail -45
   S="$WORK/summary-$D.json"
   [[ -f "$S" ]] || { log "$D: no summary (not a session?)"; continue; }

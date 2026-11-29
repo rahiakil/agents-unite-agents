@@ -199,7 +199,10 @@ class Limiter:
             self.next = max(self.next, time.monotonic() + seconds)
 
 
-LIMITS = {"news.google.com": Limiter(0.45), "query1.finance.yahoo.com": Limiter(0.15), "data.sec.gov": Limiter(0.15)}
+_SEC_LIMIT = Limiter(float(os.environ.get("SEC_INTERVAL", "0.15")))
+# data.sec.gov and www.sec.gov share one budget (SEC fair access is 10 requests a second).
+LIMITS = {"news.google.com": Limiter(float(os.environ.get("NEWS_INTERVAL", "0.45"))),
+          "query1.finance.yahoo.com": Limiter(0.15), "data.sec.gov": _SEC_LIMIT, "www.sec.gov": _SEC_LIMIT}
 STATS = {"requests": 0, "throttled": 0, "cache_hits": 0, "errors": 0}
 _STATS_LOCK = threading.Lock()
 
@@ -268,6 +271,7 @@ def load_universe(path: Path, aliases_path: Path) -> list[dict]:
             t = row["ticker"].strip().upper()
             al = aliases.get(t) or [strip_name(row["name"])]
             out.append({"ticker": t, "name": row["name"].strip(), "aliases": al, "sector": row.get("sector", ""),
+                        "sub_industry": row.get("sub_industry", ""), "tier": row.get("tier", "") or "sp500",
                         "cik": (row.get("cik") or "").strip()})
     return out
 
@@ -278,6 +282,7 @@ def yahoo_symbol(t: str) -> str:
 
 # ---------------------------------------------------------------- prices
 _CHART: dict[str, list] = {}
+_EVENTS: dict[str, dict] = {}
 _CHART_LOCK = threading.Lock()
 
 
@@ -288,11 +293,11 @@ def chart_url(ysym: str, d: date | None = None) -> tuple[str, str]:
     q = urllib.parse.quote(ysym)
     today = datetime.now(timezone.utc).date()
     if d is None or (today - d).days < 300:
-        return f"{ysym}|2y", f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?range=2y&interval=1d&includePrePost=false"
+        return f"{ysym}|2y", f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?range=2y&interval=1d&includePrePost=false&events=div%2Csplits"
     p1 = int(datetime(d.year - 1, 1, 1, tzinfo=timezone.utc).timestamp())
     p2 = int(min(datetime(d.year + 1, 1, 1, tzinfo=timezone.utc), datetime.now(timezone.utc)).timestamp())
     return (f"{ysym}|{d.year}", f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?period1={p1}&period2={p2}"
-            "&interval=1d&includePrePost=false")
+            "&interval=1d&includePrePost=false&events=div%2Csplits")
 
 
 def chart_rows(ysym: str, cache: Path | None, d: date | None = None) -> list:
@@ -311,7 +316,13 @@ def chart_rows(ysym: str, cache: Path | None, d: date | None = None) -> list:
         rows.append((datetime.fromtimestamp(t, NY).date(), c, q["volume"][i], q["high"][i], q["low"][i]))
     with _CHART_LOCK:
         _CHART[key] = rows
+        _EVENTS[key] = res.get("events") or {}
     return rows
+
+
+def chart_with_events(ysym: str, cache: Path | None, d: date) -> tuple[list, dict]:
+    rows = chart_rows(ysym, cache, d)
+    return rows, _EVENTS.get(chart_url(ysym, d)[0], {})
 
 
 def price_on(ysym: str, d: date, cache: Path | None = None) -> dict:
@@ -501,6 +512,94 @@ def detect_events(titles: list[str]) -> list[tuple[str, str]]:
 
 
 # ---------------------------------------------------------------- render
+def _money(v) -> str:
+    if v is None:
+        return "missing"
+    a = abs(v)
+    for div, suf in ((1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if a >= div:
+            return f"{v / div:,.2f}{suf}"
+    return f"{v:,.2f}"
+
+
+def market_section(md: dict, px: dict) -> list[str]:
+    """Fundamentals, filings, insider trades and price extras as one fact table."""
+    if not md or set(md) <= {"universe", "errors"}:
+        return []
+    rows: list[tuple[str, str]] = []
+    co, fu, fi, ins, pe = md.get("company") or {}, md.get("fundamentals") or {}, md.get("filings") or {}, \
+        md.get("insider"), md.get("price") or {}
+    uni = md.get("universe") or {}
+    if uni.get("sector"):
+        rows.append(("Sector (index list)", f"{uni['sector']}" + (f" / {uni['sub_industry']}" if uni.get("sub_industry") else "")))
+    if co.get("sic"):
+        rows.append(("SEC industry (SIC)", f"{co['sic']} {co.get('industry') or ''}".strip()))
+    if pe.get("volume_vs_avg_20d") is not None:
+        rows.append(("Volume vs 20d avg", f"{pe['volume_vs_avg_20d']:.2f}x"))
+    if pe.get("return_5d_pct") is not None:
+        rows.append(("5d return", f"{pe['return_5d_pct']:+.2f}%"))
+    if pe.get("return_20d_pct") is not None:
+        rows.append(("20d return", f"{pe['return_20d_pct']:+.2f}%"))
+    if fu.get("market_cap"):
+        rows.append(("Market cap (close x shares)", _money(fu["market_cap"])))
+    if "pe_ttm" in fu:
+        rows.append(("P/E (TTM diluted EPS)", f"{fu['pe_ttm']:.2f}" if fu["pe_ttm"] else "n/a (EPS <= 0)"))
+    for key, lab in (("revenue", "Revenue"), ("net_income", "Net income")):
+        m = fu.get(key) or {}
+        if m.get("ttm") is not None:
+            rows.append((f"{lab} TTM", f"{_money(m['ttm'])} (to {m['ttm_end']})"))
+        if m.get("latest_quarter") is not None:
+            rows.append((f"{lab} latest quarter", f"{_money(m['latest_quarter'])} (to {m['latest_quarter_end']}, filed {m['latest_quarter_filed']})"))
+    m = fu.get("eps_diluted") or {}
+    if m.get("ttm") is not None:
+        rows.append(("Diluted EPS TTM", f"{m['ttm']:.2f}"))
+    for key, lab in (("shares_outstanding", "Shares outstanding"), ("cash", "Cash"), ("long_term_debt", "Long-term debt")):
+        m = fu.get(key) or {}
+        if m.get("value") is not None:
+            rows.append((lab, f"{_money(m['value'])} (as of {m['as_of']})"))
+    if pe.get("dividends_ttm"):
+        rows.append(("Dividends TTM", f"{pe['dividends_ttm']:.4f}" + (f" ({pe['dividend_yield_ttm_pct']:.2f}% yield)" if pe.get("dividend_yield_ttm_pct") else "")))
+    if pe.get("dividend_last"):
+        rows.append(("Last dividend", f"{pe['dividend_last']['amount']} ex {pe['dividend_last']['ex_date']}"))
+    if pe.get("split_last"):
+        rows.append(("Last split", f"{pe['split_last']['ratio']} on {pe['split_last']['date']}"))
+    for k in ("10-Q", "10-K"):
+        if fi.get(k):
+            rows.append((f"Last {k}", f"filed {fi[k]['filing_date']} (period {fi[k].get('report_date') or 'n/a'})"))
+    if fi.get("earnings_8k"):
+        rows.append(("Last earnings 8-K (item 2.02)", f"filed {fi['earnings_8k']['filing_date']}"))
+    if fi:
+        rows.append(("Form 4 filings", f"{fi.get('form4_30d', 0)} in 30d, {fi.get('form4_90d', 0)} in 90d"))
+    if ins and ins.get("filings"):
+        rows.append(("Insider open-market trades (7d)", f"{ins['buys']} buys, {ins['sells']} sells, net {ins['net_shares']:,} shares"))
+    if not rows:
+        return []
+    out = ["# Fundamentals and Filings", "",
+           "Point-in-time facts: SEC XBRL values filed on or before the session date, SEC EDGAR filing index, Yahoo chart events. "
+           "Derived values (market cap, P/E) are arithmetic on the reported numbers. Source URLs are in the sources file.", "",
+           "| Field | Value |", "|-------|-------|"]
+    out += [clean(f"| {a} | {b} |") for a, b in rows]
+    return out + [""]
+
+
+def market_sources(md: dict) -> list[dict]:
+    out = []
+    co, fu, fi, ins = md.get("company") or {}, md.get("fundamentals") or {}, md.get("filings") or {}, md.get("insider") or {}
+    if fu.get("source_url"):
+        out.append({"type": "other", "url": fu["source_url"], "title": "SEC XBRL company facts (fundamentals)",
+                    "snippet": fu.get("point_in_time", ""), "sentiment": "neutral"})
+    if co.get("source_url"):
+        out.append({"type": "other", "url": co["source_url"], "title": "SEC EDGAR submissions (profile, filing index, Form 4)",
+                    "snippet": f"SIC {co.get('sic')} {co.get('industry') or ''}".strip(), "sentiment": "neutral"})
+    for k in ("10-Q", "10-K", "earnings_8k"):
+        if fi.get(k):
+            out.append({"type": "other", "url": fi[k]["url"], "title": f"SEC {'8-K item 2.02' if k == 'earnings_8k' else k} filed {fi[k]['filing_date']}",
+                        "published_date": fi[k]["filing_date"], "date_precision": "day", "sentiment": "neutral"})
+    for u in (ins.get("urls") or [])[:8]:
+        out.append({"type": "other", "url": u, "title": "SEC Form 4", "sentiment": "neutral"})
+    return out
+
+
 def render(rec: dict, d: date, gen_at: str, slug: str, gh_user: str, backfill: bool,
            preliminary: bool = False) -> tuple[str, dict]:
     t, px, items, fil = rec["ticker"], rec["price"], rec["scored"], rec["filings"]
@@ -546,7 +645,10 @@ def render(rec: dict, d: date, gen_at: str, slug: str, gh_user: str, backfill: b
              f"| Prev close | {fmt(px.get('prev_close'), 'px')} |", f"| Change % | {fmt(px.get('change_pct'), 'pct')} |",
              f"| Volume | {fmt(px.get('volume'), 'vol')} |", f"| 52w range | {rng} |",
              f"| 52w position | {fmt(px.get('pos_52w_pct'))}{'%' if px.get('pos_52w_pct') is not None else ''} |",
-             "", "# Notable Events", ""]
+             ""]
+    md_block = rec.get("market_data") or {}
+    body += market_section(md_block, px)
+    body += ["# Notable Events", ""]
     ev = [clean(f"- {k}: {ti[:160]}") for k, ti in detect_events([i["title"] for i in items])[:4]]
     ev += [clean(f"- SEC filing: {f['form']} filed {f['filing_date']}" + (f" (items {f['items']})" if f["items"] else ""))
            for f in fil[:3]]
@@ -564,10 +666,13 @@ def render(rec: dict, d: date, gen_at: str, slug: str, gh_user: str, backfill: b
     srcs.append({"type": "other", "url": px["source_url"], "title": f"{t} daily price history (Yahoo Finance)",
                  "snippet": f"close {px['close']} on {px['bar_date']}", "published_date": px["bar_date"],
                  "date_precision": "day", "sentiment": "neutral"})
+    srcs += market_sources(md_block)
     sj = {"ticker": t, "date": str(d), "github_username": gh_user, "focus": "sentiment", "backfill": backfill,
           "as_of": str(d), "news_cutoff": cutoff, "generated_at": gen_at, "collected_at": gen_at, "harness": HARNESS,
           "method": METHOD, "score_source": "lexicon", "llm_tokens": 0, "preliminary": preliminary, "news_query": rec["news_stats"]["query"],
           "news_stats": {k: v for k, v in rec["news_stats"].items() if k != "query"}, "sources": srcs}
+    if md_block:
+        sj["market_data"] = md_block
     md = "\n".join(fm + body)
     assert "\u2014" not in md and "\u2013" not in md
     return md, sj
@@ -597,6 +702,9 @@ def run(args) -> dict:
     uni = load_universe(Path(args.tickers), Path(args.aliases))
     if args.limit:
         uni = uni[: args.limit]
+    if args.shard:
+        i, n = (int(x) for x in args.shard.split("/"))
+        uni = [u for k, u in enumerate(uni) if k % n == i]
     out_root = Path(args.out)
     todo = [u for u in uni if not (out_root / "data" / d.isoformat() / u["ticker"] / f"report.{args.slug}.md").exists()]
     log(f"session {d}: {len(uni)} tickers, {len(uni) - len(todo)} already present, {len(todo)} to collect")
@@ -606,7 +714,16 @@ def run(args) -> dict:
         items, st = fetch_news(u["ticker"], u["aliases"], d, cache)
         fil, ferr = fetch_filings(u["cik"], d, shared) if args.sec else ([], None)
         lex, scored = score_items(items)
-        return {"ticker": u["ticker"], "name": u["name"], "price": price_on(yahoo_symbol(u["ticker"]), d, shared),
+        px = price_on(yahoo_symbol(u["ticker"]), d, shared)
+        md = {}
+        if args.market_data:
+            try:
+                ch = chart_with_events(yahoo_symbol(u["ticker"]), shared, d) if px.get("close") is not None else None
+            except Exception:  # noqa: BLE001
+                ch = None
+            md = MD.collect(u, d, px.get("close"), ch, shared)
+        md["universe"] = {k: u.get(k) for k in ("sector", "sub_industry", "tier") if u.get(k)}
+        return {"ticker": u["ticker"], "name": u["name"], "price": px, "market_data": md,
                 "items": items, "scored": scored, "lex": lex, "news_stats": st, "filings": fil, "sec_error": ferr}
 
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
@@ -665,6 +782,12 @@ def run(args) -> dict:
     return summ
 
 
+sys.path.insert(0, str(HERE))
+import market_data as MD  # noqa: E402
+
+MD.C = sys.modules[__name__]
+
+
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--session", default="auto", help="YYYY-MM-DD or auto")
@@ -678,6 +801,9 @@ def parse_args(argv=None):
     ap.add_argument("--limit", type=int)
     ap.add_argument("--cache", default=os.environ.get("NIGHTLY_CACHE", ""))
     ap.add_argument("--no-sec", dest="sec", action="store_false")
+    ap.add_argument("--no-market-data", dest="market_data", action="store_false",
+                    help="skip fundamentals, insider trades, dividends and the filing calendar")
+    ap.add_argument("--shard", help="I/N: only every Nth ticker starting at I (parallel jobs)")
     ap.add_argument("--preliminary", action="store_true",
                     help="write a preliminary report (price, filings, no news) when a ticker has no dated headline")
     ap.add_argument("--backfill", action="store_true", help="mark reports backfill: true (run after the session night)")

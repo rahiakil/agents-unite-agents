@@ -25,6 +25,11 @@ on:
         description: Optional, first N tickers only.
         type: string
         default: ""
+      universe:
+        description: Ticker list (core = S&P 500 + Nasdaq-100 extras + S&P 400 + S&P 600).
+        type: choice
+        options: [core, sp500, all]
+        default: core
       dry_run:
         description: Collect and validate only. No ledger PR.
         type: boolean
@@ -50,8 +55,22 @@ jobs:
       LIMIT: ${{ inputs.limit }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
       NIGHTLY_CACHE: ${{ github.workspace }}/.cache/nightly
+      # 1,517 tickers in one job: Google News at 0.45 s spacing is the floor
+      # (about 12 minutes); SEC and Yahoo calls overlap on 8 threads.
+      TICKERS: ${{ (inputs.universe || 'core') == 'sp500' && 'nightly/sp500.csv' || format('nightly/universe/{0}.csv', inputs.universe || 'core') }}
+      PRELIMINARY: "true"
+      WORKERS: "8"
+      MAX_PER_PR: "2000"
     steps:
       - uses: actions/checkout@v5
+
+      # Compact SEC XBRL facts per CIK. Refetched only when a newer 10-Q or
+      # 10-K shows up in the submissions index, so most nights reuse them.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/nightly/shared/xbrl
+          key: xbrl-${{ github.run_id }}
+          restore-keys: xbrl-
 
       - uses: actions/setup-python@v5
         with:
