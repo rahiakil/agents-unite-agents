@@ -204,6 +204,8 @@ _SEC_LIMIT = Limiter(float(os.environ.get("SEC_INTERVAL", "0.15")))
 LIMITS = {"news.google.com": Limiter(float(os.environ.get("NEWS_INTERVAL", "0.45"))),
           "query1.finance.yahoo.com": Limiter(0.15), "data.sec.gov": _SEC_LIMIT, "www.sec.gov": _SEC_LIMIT}
 STATS = {"requests": 0, "throttled": 0, "cache_hits": 0, "errors": 0}
+NEWS_THROTTLE = {"hits": 0}
+NEWS_THROTTLE_ABORT = int(os.environ.get("NEWS_THROTTLE_ABORT", "40"))
 _STATS_LOCK = threading.Lock()
 
 
@@ -239,6 +241,10 @@ def http_get(url: str, *, headers: dict | None = None, cache: Path | None = None
                 break
             if exc.code in (429, 503):
                 _bump("throttled")
+                if host == "news.google.com":
+                    NEWS_THROTTLE["hits"] += 1
+                    if NEWS_THROTTLE["hits"] >= NEWS_THROTTLE_ABORT:
+                        break
                 back = min(90.0, 5.0 * 2 ** attempt) * random.uniform(0.8, 1.2)
                 if lim:
                     lim.penalize(back)
@@ -401,6 +407,12 @@ def fetch_news(ticker: str, aliases: list[str], d: date, cache: Path | None) -> 
     q = f'"{aliases[0]}" stock after:{(d - timedelta(days=4)).isoformat()} before:{(d + timedelta(days=1)).isoformat()}'
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
     st = {"query": q, "raw": 0, "no_date": 0, "after_cutoff": 0, "before_window": 0, "irrelevant_or_spam": 0, "dup": 0, "error": None}
+    if NEWS_THROTTLE["hits"] >= NEWS_THROTTLE_ABORT:
+        # Circuit breaker: Google is throttling this runner. Fail fast so the run
+        # ends as "throttled" (nothing published) and a later run redoes the day,
+        # instead of spending an hour in backoff.
+        st["error"] = "skipped: news throttled (circuit breaker)"
+        return [], st
     try:
         items = parse_rss(http_get(url, cache=cache))
     except Exception as exc:  # noqa: BLE001

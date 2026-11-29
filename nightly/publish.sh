@@ -134,6 +134,7 @@ print('true' if datetime.now(timezone.utc) - C.close_dt(date.fromisoformat('$D')
   [[ -n "${WORKERS:-}" ]] && ARGS+=(--workers "$WORKERS")
   [[ -n "${SHARD:-}" ]] && ARGS+=(--shard "$SHARD")
   "$PY" "$HERE/collect_nightly.py" "${ARGS[@]}" | tail -45
+  [[ -f "$WORK/summary-$D.json" ]] && "$PY" -c "import json,sys; s=json.load(open(sys.argv[1])); print('runtime_s', s.get('runtime_s'), 'tickers', s.get('tickers_requested'), 'http', s.get('http'))" "$WORK/summary-$D.json"
   S="$WORK/summary-$D.json"
   [[ -f "$S" ]] || { log "$D: no summary (not a session?)"; continue; }
   if [[ "$("$PY" -c "import json;print(json.load(open('$S'))['status'])")" == "throttled" ]]; then
