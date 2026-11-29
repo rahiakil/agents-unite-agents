@@ -40,21 +40,25 @@ clone() {
 
 resolve_sessions() {
   if [[ "${SESSIONS:-auto}" != "auto" ]]; then echo "$SESSIONS"; return; fi
-  # Most recent completed sessions (up to 3) with no batch from this slug on main.
-  "$PY" - "$WORK/ledger" "$SLUG" <<'PY'
-import sys
+  # Most recent completed sessions (up to 3) that are missing reports from this slug
+  # on main: no batch at all, or fewer than 97% of the ticker list (a shard that
+  # was throttled). The collector then only fetches the tickers still missing.
+  "$PY" - "$WORK/ledger" "$SLUG" "${TICKERS:-$HERE/sp500.csv}" <<'PY'
+import csv, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, "nightly")
 import collect_nightly as C
 root, slug = Path(sys.argv[1]), sys.argv[2]
+with open(sys.argv[3], newline="") as fh:
+    want = sum(1 for _ in csv.DictReader(fh))
 now = datetime.now(timezone.utc)
 d, out = now.astimezone(C.NY).date(), []
 while len(out) < 3:
     if C.is_trading_day(d) and C.close_dt(d) <= now:
         out.append(d)
     d -= timedelta(days=1)
-todo = [x for x in out if not any((root / "data" / x.isoformat()).glob(f"*/report.{slug}.md"))]
+todo = [x for x in out if len(list((root / "data" / x.isoformat()).glob(f"*/report.{slug}.md"))) < 0.97 * want]
 print(" ".join(x.isoformat() for x in sorted(todo)))
 PY
 }

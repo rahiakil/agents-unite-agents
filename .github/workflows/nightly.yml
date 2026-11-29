@@ -44,6 +44,15 @@ concurrency:
 
 jobs:
   collect:
+    # Three shards, one after another, each on a fresh runner: about a third of
+    # the tickers per Google News session, and each shard lands its own batch PR.
+    # A throttled shard leaves its tickers missing; the next catch-up run sees
+    # the session under 97% complete and collects only what is missing.
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: [0, 1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -58,11 +67,12 @@ jobs:
       LIMIT: ${{ inputs.limit }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
       NIGHTLY_CACHE: ${{ github.workspace }}/.cache/nightly
-      # 1,517 tickers in one job: Google News at 0.45 s spacing is the floor
-      # (about 12 minutes); SEC and Yahoo calls overlap on 8 threads.
+      # 1,517 tickers in three shards of about 506: Google News at 0.45 s spacing
+      # is the floor (about 4 minutes a shard); SEC and Yahoo overlap on 8 threads.
       TICKERS: ${{ (inputs.universe || 'core') == 'sp500' && 'nightly/sp500.csv' || format('nightly/universe/{0}.csv', inputs.universe || 'core') }}
       PRELIMINARY: "true"
       WORKERS: "8"
+      SHARD: ${{ matrix.shard }}/3
       MAX_PER_PR: "2000"
     steps:
       - uses: actions/checkout@v5
@@ -72,8 +82,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .cache/nightly/shared/xbrl
-          key: xbrl-${{ github.run_id }}
-          restore-keys: xbrl-
+          key: xbrl-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: xbrl-${{ matrix.shard }}-
 
       - uses: actions/setup-python@v5
         with:
