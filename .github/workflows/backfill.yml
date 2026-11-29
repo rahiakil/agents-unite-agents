@@ -5,6 +5,11 @@ name: History backfill (zero-token)
 # Resumable: the cursor is data/backfill/progress.json. Each hourly run works for
 # about 50 minutes, then commits progress. It stops cleanly on Google throttling
 # and resumes on the next run. See nightly/backfill_history.py for stop rules.
+#
+# Self-chaining: GitHub fires the hourly cron only every 6 to 8 hours, so a run
+# that ends cleanly on its time budget dispatches the next run itself. It does
+# not chain after throttling, a failed day, finished or paused; the cron picks
+# those up later. CHAIN_CAP bounds a chain; the cron starts a fresh one.
 on:
   schedule:
     - cron: "20 * * * *"
@@ -18,9 +23,14 @@ on:
         description: Resume even if progress says finished or paused.
         type: boolean
         default: false
+      chain_depth:
+        description: How many runs in a row this chain has done (set by the chain step).
+        type: string
+        default: "0"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: history-backfill
@@ -44,6 +54,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Leave room for the nightly collector
+        # The nightly collector runs at 01:30 UTC Tue to Sat. A chained run that
+        # lands in that window waits until 02:30 UTC so they do not both hit
+        # Google News at once.
+        run: |
+          dow=$(date -u +%u); hm=$(date -u +%H%M)
+          if [ "$dow" -ge 2 ] && [ "$dow" -le 6 ] && [ "$hm" -ge 0115 ] && [ "$hm" -lt 0230 ]; then
+            wait=$(( $(date -u -d "today 02:30" +%s) - $(date -u +%s) ))
+            echo "Nightly window, waiting ${wait}s"; sleep "$wait"
+          fi
 
       - name: Install the one dependency
         run: pip install vaderSentiment==3.3.2
@@ -74,3 +95,24 @@ jobs:
           done
           echo "progress push failed"
           exit 1
+
+      - name: Chain the next run
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN_DEPTH: ${{ inputs.chain_depth || '0' }}
+          CHAIN_CAP: "60"
+        run: |
+          set -euo pipefail
+          read -r status reason < <(python3 -c "import json;p=json.load(open('data/backfill/progress.json'));print(p['status'], p.get('stop_reason',''))")
+          next=$((CHAIN_DEPTH + 1))
+          echo "status=$status reason=$reason depth=$CHAIN_DEPTH"
+          if [ "$status" != "running" ] || [[ "$reason" != *"time budget used"* ]]; then
+            echo "Not chaining: the cron will resume."; exit 0
+          fi
+          if [ "$next" -gt "$CHAIN_CAP" ]; then
+            echo "Chain cap $CHAIN_CAP reached; the cron starts a new chain."; exit 0
+          fi
+          gh workflow run backfill.yml --repo "${GITHUB_REPOSITORY}" --ref "${GITHUB_REF_NAME}" \
+            -f chain_depth="$next" -f budget_min="${BACKFILL_BUDGET_MIN}"
+          echo "Dispatched chained run $next of $CHAIN_CAP."
