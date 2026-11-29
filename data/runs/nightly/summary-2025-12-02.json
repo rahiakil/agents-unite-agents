@@ -1,13 +1,18 @@
 {
   "status": "ok",
   "as_of": "2025-12-02",
+<<<<<<< HEAD
   "generated_at": "2026-11-29T19:57:16Z",
+=======
+  "generated_at": "2026-11-29T20:05:57Z",
+>>>>>>> 3befbd0 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": false,
   "tickers_requested": 506,
   "already_present": 0,
+<<<<<<< HEAD
   "tickers_written": 496,
   "skipped_thin": 0,
   "preliminary": 436,
@@ -20,6 +25,20 @@
   "bearish": 1,
   "neutral": 55,
   "avg_sentiment": 0.027,
+=======
+  "tickers_written": 498,
+  "skipped_thin": 0,
+  "preliminary": 419,
+  "headlines_kept": 167,
+  "headlines_raw": 1063,
+  "news_errors": 0,
+  "sec_filings": 37,
+  "sec_errors": 0,
+  "bullish": 0,
+  "bearish": 0,
+  "neutral": 79,
+  "avg_sentiment": 0.024,
+>>>>>>> 3befbd0 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 6829.3701,
@@ -55,6 +74,7 @@
     }
   },
   "http": {
+<<<<<<< HEAD
     "requests": 2400,
     "throttled": 18,
     "cache_hits": 505,
@@ -73,5 +93,23 @@
     "PCRX: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "VSNT: price no bar for 2025-12-02",
     "ZD: news GET failed news.google.com: HTTP Error 503: Service Unavailable"
+=======
+    "requests": 2473,
+    "throttled": 7,
+    "cache_hits": 507,
+    "errors": 9
+  },
+  "runtime_s": 317.1,
+  "llm_tokens": 0,
+  "failures": [
+    "FDXF: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "ACA: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "ADIG: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "INDV: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "MBGL: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "QRVO: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "RAMP: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "VGNT: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request"
+>>>>>>> 3befbd0 (costs: nightly collection run)
   ]
 }
