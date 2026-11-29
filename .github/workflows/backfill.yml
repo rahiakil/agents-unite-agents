@@ -45,6 +45,9 @@ jobs:
       LEDGER_TOKEN: ${{ secrets.LEDGER_TOKEN }}
       GH_TOKEN: ${{ secrets.LEDGER_TOKEN }}
       SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+      # The nightly and the backfill can overlap; 0.2 s spacing each keeps the
+      # combined SEC rate at or under 10 requests a second (SEC fair access).
+      SEC_INTERVAL: "0.2"
       BACKFILL_BUDGET_MIN: ${{ inputs.budget_min || '50' }}
       BACKFILL_FORCE: ${{ inputs.force && '1' || '0' }}
       NIGHTLY_CACHE: ${{ github.workspace }}/.cache/backfill
