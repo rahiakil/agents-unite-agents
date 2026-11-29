@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "as_of": "2025-12-02",
+  "generated_at": "2026-11-29T19:57:16Z",
+  "harness": "agents-unite-nightly-script",
+  "method": "lexicon-vader-fin-v1+nightly-script-v1",
+  "backfill": true,
+  "early_close": false,
+  "tickers_requested": 506,
+  "already_present": 0,
+  "tickers_written": 496,
+  "skipped_thin": 0,
+  "preliminary": 436,
+  "headlines_kept": 133,
+  "headlines_raw": 1080,
+  "news_errors": 1,
+  "sec_filings": 35,
+  "sec_errors": 0,
+  "bullish": 4,
+  "bearish": 1,
+  "neutral": 55,
+  "avg_sentiment": 0.027,
+  "market_context": {
+    "S&P 500": {
+      "close": 6829.3701,
+      "change_pct": 0.246
+    },
+    "Nasdaq Composite": {
+      "close": 23413.6699,
+      "change_pct": 0.592
+    },
+    "Dow Jones": {
+      "close": 47474.4609,
+      "change_pct": 0.391
+    },
+    "Russell 2000": {
+      "close": 2464.98,
+      "change_pct": -0.168
+    },
+    "VIX": {
+      "close": 16.59,
+      "change_pct": -3.77
+    },
+    "US 10y yield": {
+      "close": 4.086,
+      "change_pct": -0.244
+    },
+    "WTI crude": {
+      "close": 58.64,
+      "change_pct": -1.146
+    },
+    "Gold": {
+      "close": 4220.7998,
+      "change_pct": -1.263
+    }
+  },
+  "http": {
+    "requests": 2400,
+    "throttled": 18,
+    "cache_hits": 505,
+    "errors": 10
+  },
+  "runtime_s": 498.6,
+  "llm_tokens": 0,
+  "failures": [
+    "HONA: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "VYLR: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "SPCX: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "TCBI: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "HLX: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "ITGR: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "LXP: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "PCRX: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "VSNT: price no bar for 2025-12-02",
+    "ZD: news GET failed news.google.com: HTTP Error 503: Service Unavailable"
+  ]
+}
