@@ -1,24 +1,25 @@
 {
   "status": "ok",
   "as_of": "2026-11-27",
-  "generated_at": "2026-11-27T23:07:19Z",
+  "generated_at": "2026-12-01T21:58:45Z",
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
-  "backfill": false,
+  "backfill": true,
   "early_close": true,
-  "tickers_requested": 503,
-  "already_present": 0,
-  "tickers_written": 501,
-  "skipped_thin": 2,
-  "headlines_kept": 3676,
-  "headlines_raw": 14347,
+  "tickers_requested": 506,
+  "already_present": 168,
+  "tickers_written": 334,
+  "skipped_thin": 0,
+  "preliminary": 18,
+  "headlines_kept": 1085,
+  "headlines_raw": 3552,
   "news_errors": 0,
-  "sec_filings": 60,
+  "sec_filings": 24,
   "sec_errors": 0,
-  "bullish": 78,
-  "bearish": 2,
-  "neutral": 421,
-  "avg_sentiment": 0.122,
+  "bullish": 24,
+  "bearish": 0,
+  "neutral": 292,
+  "avg_sentiment": 0.077,
   "market_context": {
     "S&P 500": {
       "close": 7297.4902,
@@ -33,7 +34,7 @@
       "change_pct": 1.18
     },
     "Russell 2000": {
-      "close": 2750.2971,
+      "close": 2750.3,
       "change_pct": 1.71
     },
     "VIX": {
@@ -49,20 +50,22 @@
       "change_pct": -0.717
     },
     "Gold": {
-      "close": 3668.5,
-      "change_pct": 3.753
+      "close": 3639.6001,
+      "change_pct": 2.936
     }
   },
   "http": {
-    "requests": 1524,
-    "throttled": 7,
-    "cache_hits": 0,
-    "errors": 0
+    "requests": 1183,
+    "throttled": 23,
+    "cache_hits": 337,
+    "errors": 1
   },
-  "runtime_s": 265.7,
+  "runtime_s": 202.6,
   "llm_tokens": 0,
   "failures": [
-    "CARR: 0 dated headline(s) in window; skipped",
-    "VRSK: 0 dated headline(s) in window; skipped"
+    "HLX: price no bar for 2026-11-27",
+    "ITGR: price no bar for 2026-11-27",
+    "LXP: price no bar for 2026-11-27",
+    "PCRX: price no bar for 2026-11-27"
   ]
 }
