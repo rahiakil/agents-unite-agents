@@ -1,13 +1,18 @@
 {
   "status": "ok",
   "as_of": "2026-11-27",
+<<<<<<< HEAD
   "generated_at": "2026-12-01T21:58:45Z",
+=======
+  "generated_at": "2026-12-01T22:04:35Z",
+>>>>>>> 7ea52e7 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": true,
   "tickers_requested": 506,
   "already_present": 168,
+<<<<<<< HEAD
   "tickers_written": 334,
   "skipped_thin": 0,
   "preliminary": 18,
@@ -20,6 +25,20 @@
   "bearish": 0,
   "neutral": 292,
   "avg_sentiment": 0.077,
+=======
+  "tickers_written": 333,
+  "skipped_thin": 0,
+  "preliminary": 20,
+  "headlines_kept": 1116,
+  "headlines_raw": 3641,
+  "news_errors": 0,
+  "sec_filings": 25,
+  "sec_errors": 0,
+  "bullish": 26,
+  "bearish": 1,
+  "neutral": 286,
+  "avg_sentiment": 0.071,
+>>>>>>> 7ea52e7 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7297.4902,
@@ -55,6 +74,7 @@
     }
   },
   "http": {
+<<<<<<< HEAD
     "requests": 1183,
     "throttled": 23,
     "cache_hits": 337,
@@ -67,5 +87,20 @@
     "ITGR: price no bar for 2026-11-27",
     "LXP: price no bar for 2026-11-27",
     "PCRX: price no bar for 2026-11-27"
+=======
+    "requests": 1272,
+    "throttled": 3,
+    "cache_hits": 339,
+    "errors": 1
+  },
+  "runtime_s": 171.2,
+  "llm_tokens": 0,
+  "failures": [
+    "ACA: price no bar for 2026-11-27",
+    "DV: price incomplete",
+    "INDV: price no bar for 2026-11-27",
+    "QRVO: price no bar for 2026-11-27",
+    "RAMP: price no bar for 2026-11-27"
+>>>>>>> 7ea52e7 (costs: nightly collection run)
   ]
 }
