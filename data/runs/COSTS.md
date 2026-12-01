@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 511 runs, 234,635 stock reports written, 36h 19m recorded runtime, 25,512 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 512 runs, 234,970 stock reports written, 36h 22m recorded runtime, 25,512 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -13,7 +13,7 @@ All time: 511 runs, 234,635 stock reports written, 36h 19m recorded runtime, 25,
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
 | nightly-backfill | 470 | 230,800 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 270 |
-| nightly-script | 3 | 1,467 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 256 |
+| nightly-script | 4 | 1,802 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 232 |
 | persona-wake | 15 | 76 | 25,512 | 336 | $0.0000 | $0.0018 | $0.0000 | 102 |
 
 ## By day and harness
@@ -25,6 +25,7 @@ All time: 511 runs, 234,635 stock reports written, 36h 19m recorded runtime, 25,
 | 2026-11-27 | nightly-script | 1 | 501 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-27 | nightly-backfill | 1 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-26 | persona-wake | 4 | 18 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2026-11-25 | nightly-script | 1 | 335 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-25 | nightly-backfill | 1 | 402 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-25 | grokbot-routine | 1 | 100 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 |
 | 2026-11-24 | persona-wake | 1 | 1 | 0 | $0.0000 | $0.0000 | $0.0000 |
