@@ -1,6 +1,36 @@
 {
- "cursor": "2024-03-28",
+ "cursor": "2024-03-25",
  "days": {
+  "2024-03-26": {
+   "already_present": 0,
+   "done_at": "2026-12-02T19:20:35Z",
+   "headlines": 151,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/860",
+   "preliminary": 418,
+   "reports": 496,
+   "runtime_s": 246.8,
+   "state": "merged"
+  },
+  "2024-03-27": {
+   "already_present": 0,
+   "done_at": "2026-12-02T19:04:12Z",
+   "headlines": 240,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/859",
+   "preliminary": 383,
+   "reports": 497,
+   "runtime_s": 241.9,
+   "state": "merged"
+  },
+  "2024-03-28": {
+   "already_present": 0,
+   "done_at": "2026-12-02T18:36:30Z",
+   "headlines": 336,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/858",
+   "preliminary": 361,
+   "reports": 498,
+   "runtime_s": 367.8,
+   "state": "merged"
+  },
   "2024-04-01": {
    "already_present": 0,
    "done_at": "2026-12-02T18:27:10Z",
@@ -6692,15 +6722,12 @@
    "state": "merged"
   }
  },
- "days_merged": 669,
- "earliest_merged": "2024-04-01",
+ "days_merged": 672,
+ "earliest_merged": "2024-03-26",
  "empty_news_streak": 0,
  "newest": "2026-11-27",
- "preliminary_reports": 206042,
+ "preliminary_reports": 207204,
  "prs": [
-  "https://github.com/rahiakil/agents-unite/pull/838",
-  "https://github.com/rahiakil/agents-unite/pull/839",
-  "https://github.com/rahiakil/agents-unite/pull/840",
   "https://github.com/rahiakil/agents-unite/pull/841",
   "https://github.com/rahiakil/agents-unite/pull/842",
   "https://github.com/rahiakil/agents-unite/pull/843",
@@ -6717,14 +6744,17 @@
   "https://github.com/rahiakil/agents-unite/pull/854",
   "https://github.com/rahiakil/agents-unite/pull/855",
   "https://github.com/rahiakil/agents-unite/pull/856",
-  "https://github.com/rahiakil/agents-unite/pull/857"
+  "https://github.com/rahiakil/agents-unite/pull/857",
+  "https://github.com/rahiakil/agents-unite/pull/858",
+  "https://github.com/rahiakil/agents-unite/pull/859",
+  "https://github.com/rahiakil/agents-unite/pull/860"
  ],
- "reports_written": 329899,
- "runs": 84,
+ "reports_written": 331390,
+ "runs": 85,
  "started_at": "2026-11-28T01:10:00Z",
  "status": "running",
  "stop_reason": "time budget used; continues next run",
- "updated_at": "2026-12-02T18:27:10Z",
+ "updated_at": "2026-12-02T19:20:35Z",
  "year_sessions_remaining": 0,
  "year_target": "2025-11-27"
 }
