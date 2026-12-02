@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 575 runs, 266,507 stock reports written, 41h 6m recorded runtime, 25,512 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 583 runs, 270,491 stock reports written, 41h 41m recorded runtime, 25,512 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -12,7 +12,7 @@ All time: 575 runs, 266,507 stock reports written, 41h 6m recorded runtime, 25,5
 |---|---|---|---|---|---|---|---|---|
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
-| nightly-backfill | 534 | 262,672 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 270 |
+| nightly-backfill | 542 | 266,656 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 270 |
 | nightly-script | 3 | 1,467 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 256 |
 | persona-wake | 15 | 76 | 25,512 | 336 | $0.0000 | $0.0018 | $0.0000 | 102 |
 
@@ -585,6 +585,14 @@ All time: 575 runs, 266,507 stock reports written, 41h 6m recorded runtime, 25,5
 | 2024-10-16 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2024-10-15 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2024-10-14 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-11 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-10 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-09 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-08 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-07 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-04 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-03 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2024-10-02 | nightly-backfill | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
 
 ## By model
 

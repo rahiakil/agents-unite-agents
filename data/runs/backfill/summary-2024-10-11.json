@@ -1,0 +1,72 @@
+{
+  "status": "ok",
+  "as_of": "2024-10-11",
+  "generated_at": "2026-12-02T01:14:59Z",
+  "harness": "agents-unite-nightly-script",
+  "method": "lexicon-vader-fin-v1+nightly-script-v1",
+  "backfill": true,
+  "early_close": false,
+  "tickers_requested": 503,
+  "already_present": 0,
+  "tickers_written": 498,
+  "skipped_thin": 0,
+  "preliminary": 358,
+  "headlines_kept": 299,
+  "headlines_raw": 1256,
+  "news_errors": 0,
+  "sec_filings": 67,
+  "sec_errors": 0,
+  "bullish": 8,
+  "bearish": 1,
+  "neutral": 131,
+  "avg_sentiment": 0.047,
+  "market_context": {
+    "S&P 500": {
+      "close": 5815.0298,
+      "change_pct": 0.605
+    },
+    "Nasdaq Composite": {
+      "close": 18342.9395,
+      "change_pct": 0.333
+    },
+    "Dow Jones": {
+      "close": 42863.8594,
+      "change_pct": 0.965
+    },
+    "Russell 2000": {
+      "close": 2234.4099,
+      "change_pct": 2.102
+    },
+    "VIX": {
+      "close": 20.46,
+      "change_pct": -2.246
+    },
+    "US 10y yield": {
+      "close": 4.073,
+      "change_pct": -0.562
+    },
+    "WTI crude": {
+      "close": 75.56,
+      "change_pct": -0.382
+    },
+    "Gold": {
+      "close": 2676.3,
+      "change_pct": 1.402
+    }
+  },
+  "http": {
+    "requests": 2266,
+    "throttled": 4,
+    "cache_hits": 504,
+    "errors": 5
+  },
+  "runtime_s": 286.6,
+  "llm_tokens": 0,
+  "failures": [
+    "FDXF: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "HONA: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "Q: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "SNDK: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "VYLR: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request"
+  ]
+}
