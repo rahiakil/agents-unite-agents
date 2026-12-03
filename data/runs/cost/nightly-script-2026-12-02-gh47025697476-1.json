@@ -4,6 +4,7 @@
       "run_id": "nightly-script-2026-12-02-gh47025697476-1",
       "date": "2026-12-02",
 <<<<<<< HEAD
+<<<<<<< HEAD
       "timestamp": "2026-12-03T03:15:55Z",
 =======
       "timestamp": "2026-12-03T03:23:06Z",
@@ -11,6 +12,12 @@
       "harness": "nightly-script",
       "tickers_requested": 506,
       "tickers_written": 500,
+=======
+      "timestamp": "2026-12-03T03:31:37Z",
+      "harness": "nightly-script",
+      "tickers_requested": 505,
+      "tickers_written": 501,
+>>>>>>> a0bdcc4 (costs: nightly collection run)
       "llm_provider": "lexicon",
       "model": "lexicon-vader-fin-v1",
       "prompt_tokens": 0,
@@ -21,20 +28,28 @@
       "est_cost_usd": 0.0,
       "list_price_usd": null,
 <<<<<<< HEAD
+<<<<<<< HEAD
       "runtime_s": 250.7,
 =======
       "runtime_s": 254.5,
 >>>>>>> ac1f779 (costs: nightly collection run)
+=======
+      "runtime_s": 266.3,
+>>>>>>> a0bdcc4 (costs: nightly collection run)
       "tokens_per_stock": 0.0,
       "cost_per_stock": 0.0,
       "cost_per_50_stocks": 0.0,
       "list_cost_per_50_stocks": null,
       "dry_run": false,
 <<<<<<< HEAD
+<<<<<<< HEAD
       "notes": "backfill=False headlines=2710 http_requests=1864 throttled=4"
 =======
       "notes": "backfill=False headlines=2710 http_requests=1917 throttled=6"
 >>>>>>> ac1f779 (costs: nightly collection run)
+=======
+      "notes": "backfill=False headlines=2698 http_requests=1902 throttled=15"
+>>>>>>> a0bdcc4 (costs: nightly collection run)
     }
   ]
 }
