@@ -1,7 +1,11 @@
 {
   "status": "ok",
   "as_of": "2026-12-02",
+<<<<<<< HEAD
   "generated_at": "2026-12-03T03:11:44Z",
+=======
+  "generated_at": "2026-12-03T03:18:51Z",
+>>>>>>> ac1f779 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": false,
@@ -10,6 +14,7 @@
   "already_present": 0,
   "tickers_written": 500,
   "skipped_thin": 0,
+<<<<<<< HEAD
   "preliminary": 34,
   "headlines_kept": 2710,
   "headlines_raw": 8258,
@@ -20,6 +25,18 @@
   "bearish": 6,
   "neutral": 387,
   "avg_sentiment": 0.115,
+=======
+  "preliminary": 23,
+  "headlines_kept": 2710,
+  "headlines_raw": 9001,
+  "news_errors": 0,
+  "sec_filings": 55,
+  "sec_errors": 0,
+  "bullish": 72,
+  "bearish": 4,
+  "neutral": 401,
+  "avg_sentiment": 0.111,
+>>>>>>> ac1f779 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7401.2598,
@@ -46,6 +63,7 @@
       "change_pct": 0.435
     },
     "WTI crude": {
+<<<<<<< HEAD
       "close": 86.85,
       "change_pct": -0.161
     },
@@ -69,5 +87,30 @@
     "ITGR: price no bar for 2026-12-02",
     "LXP: price no bar for 2026-12-02",
     "PCRX: price no bar for 2026-12-02"
+=======
+      "close": 86.95,
+      "change_pct": -0.046
+    },
+    "Gold": {
+      "close": 3692.6001,
+      "change_pct": 0.356
+    }
+  },
+  "http": {
+    "requests": 1917,
+    "throttled": 6,
+    "cache_hits": 507,
+    "errors": 1
+  },
+  "runtime_s": 254.5,
+  "llm_tokens": 0,
+  "failures": [
+    "VAL: price no bar for 2026-12-02",
+    "ACA: price no bar for 2026-12-02",
+    "DV: price no bar for 2026-12-02",
+    "INDV: price no bar for 2026-12-02",
+    "QRVO: price no bar for 2026-12-02",
+    "RAMP: price no bar for 2026-12-02"
+>>>>>>> ac1f779 (costs: nightly collection run)
   ]
 }
