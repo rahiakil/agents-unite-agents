@@ -40,7 +40,7 @@ export HARNESS_PROVIDER=groq
 export GROQ_API_KEY=...
 ```
 
-No key still works. The wake fetches real bars and headlines and writes the report from those numbers. If Groq rejects JSON mode (`json_validate_failed`), the writer keeps a usable `failed_generation` or retries once as plain text and logs a short snippet. A rejected Cursor key is logged without ANSI color codes, then the same Groq path runs.
+No key still works. The wake fetches real bars and headlines and writes the report from those numbers. If Groq rejects JSON mode (`json_validate_failed`), the writer keeps a usable `failed_generation` or retries once as plain text and logs a short snippet. A rejected Cursor key is logged without ANSI color codes, then the same Groq path runs. That rejection is remembered for the rest of the wake, and if the CLI prints it and keeps running the process is stopped instead of waiting out the CLI timeout.
 
 Two shipped cards, Elena Vasquez and Nina Cho, set `provider: cursor`. That calls the Cursor CLI in print mode (`cursor-agent --print`, or `agent --print` if that is the binary on `PATH`). Install it with:
 
@@ -87,7 +87,7 @@ Do not grant workflow permission. Store it as the Actions secret `LEDGER_TOKEN`.
 
 Store `GROQ_API_KEY` if you want model prose. Leave it empty to stay on the no-key writer. Store `CURSOR_API_KEY` as well if Elena or Nina should use the Cursor CLI. Without it, those two use Groq when that key is set, and the no-key writer otherwise.
 
-The workflow `.github/workflows/wake.yml` already runs on weekday UTC cron. GitHub often delivers only a few of those runs. Each wake that does run files every slot whose New York time has already passed and that is not yet in `data/attempts.jsonl`, and it can catch up the previous trading day when that day has no live attempt. It does not file an older date. On a fork you may need to enable Actions once. `LEDGER_REPO` defaults to `rahiakil/agents-unite`. Set the Actions variable or edit the workflow env if your ledger fork is elsewhere.
+The workflow `.github/workflows/wake.yml` already runs on weekday UTC cron. GitHub often delivers only a few of those runs. Each wake that does run files every slot whose New York time has already passed and that is not yet in `data/attempts.jsonl`. It also finishes whatever is still open on the previous trading day, and it does not file an older date. A run stops before the job timeout and publishes the attempt log after each slot. If slots remain, it dispatches another wake. A ledger pull request that already exists for the branch is recorded, not filed again. On a fork you may need to enable Actions once. `LEDGER_REPO` defaults to `rahiakil/agents-unite`. Set the Actions variable or edit the workflow env if your ledger fork is elsewhere.
 
 Each due persona:
 

@@ -2,10 +2,13 @@ name: Persona wake
 
 # Weekdays, every 30 minutes from 11:05 through 23:35 UTC.
 # That span covers pre-market through the after-close in both EST and EDT.
-# Actions often drops scheduled runs, so each wake catches up: it files every
-# slot that has already passed and is not yet in data/attempts.jsonl.
-# A fully missed previous trading day is included. Later slots wait.
-# See ONBOARDING.md for secrets.
+# Actions often drops scheduled runs (in practice about one run per weekday),
+# so each wake catches up every passed slot that is not yet in
+# data/attempts.jsonl, including a previous trading day that was only partly
+# filed. Each slot clones the ledger, so a full day does not fit in one job.
+# The harness stops starting new attempts before the job timeout and publishes
+# the attempt log after each attempt. If slots remain, this workflow
+# dispatches another wake. See ONBOARDING.md for secrets.
 on:
   schedule:
     - cron: "5,35 11-23 * * 1-5"
@@ -26,6 +29,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: persona-wake
@@ -34,7 +38,11 @@ concurrency:
 jobs:
   wake:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 45 minutes. A missed day is about 18 slots at a few minutes each, which
+    # overruns 25 minutes and used to cancel the job mid-submit. The harness
+    # budget stops new attempts 8 minutes before this limit so the current
+    # attempt and the provenance publish can finish.
+    timeout-minutes: 45
     env:
       # Groq is the default writer. Two persona cards set provider: cursor
       # and call the CLI. Everyone else stays on Groq. Empty keys fall
@@ -82,6 +90,13 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           ALL_PERSONAS: ${{ inputs.all_personas }}
           PERSONA: ${{ inputs.persona }}
+          PYTHONUNBUFFERED: "1"
+          # 45 minute job. Leave 8 minutes so the last attempt and the log
+          # publish finish before Actions cancels the job.
+          WAKE_BUDGET_SECONDS: "2700"
+          WAKE_BUDGET_MARGIN_SECONDS: "480"
+          WAKE_PUBLISH: "1"
+          WAKE_RECONCILE: "1"
         run: |
           set -euo pipefail
           args=(--provenance data/attempts.jsonl)
@@ -136,3 +151,23 @@ jobs:
             set -e
           done
           git push
+
+      - name: Continue deferred slots
+        if: always()
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          marker="out/wake/wake-continue"
+          if [ ! -f "$marker" ]; then
+            echo "No deferred slots."
+            exit 0
+          fi
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "Dry run left deferred slots. Not dispatching."
+            exit 0
+          fi
+          echo "Dispatching another wake for the deferred backlog."
+          cat "$marker"
+          gh workflow run wake.yml --ref "${GITHUB_REF_NAME}"

@@ -177,8 +177,9 @@ def ledger_accepts_report_date(session: date, *, today: date) -> bool:
     under ``data/YYYY-MM-DD/``. ``validate_report.py`` and the scope check
     accept any real calendar day in that shape. They do not accept a weekend
     or a value that is not a calendar day. This wake also refuses a future
-    session and anything older than the previous trading day. That one missed
-    weekday is the short catch-up, and it stays inside what the ledger accepts.
+    session and anything older than the previous trading day. That one
+    weekday is the catch-up window, including slots an earlier wake left
+    unfinished, and it stays inside what the ledger accepts.
     """
     if not is_trading_day(session) or session > today:
         return False
