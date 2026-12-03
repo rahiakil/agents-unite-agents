@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sqlite3
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -111,10 +113,11 @@ def union_jsonl(left: str, right: str) -> str:
 
 
 class Provenance:
-    def __init__(self, jsonl_path: Path | str):
+    def __init__(self, jsonl_path: Path | str, *, on_append=None):
         self.jsonl_path = Path(jsonl_path)
         self.csv_path = self.jsonl_path.with_suffix(".csv")
         self.sqlite_path = self.jsonl_path.with_name("provenance.sqlite")
+        self.on_append = on_append
         self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
         if not self.jsonl_path.exists():
             self.jsonl_path.write_text("", encoding="utf-8")
@@ -125,7 +128,11 @@ class Provenance:
         payload.setdefault("record_type", "attempt")
         with self.jsonl_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(payload, sort_keys=True) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
         self.rebuild()
+        if self.on_append is not None:
+            self.on_append(payload)
 
     def has_attempt(self, persona_id: str, session: str, slot_id: str) -> bool:
         attempt_id = f"{persona_id}|{session}|{slot_id}"
@@ -204,3 +211,77 @@ class Provenance:
             connection.commit()
         finally:
             connection.close()
+
+
+def _git(root: Path, args: list[str], env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(args, cwd=root, env=env, check=False, capture_output=True, text=True)
+
+
+def publish_provenance_git(root: Path | str, *, remote: str = "origin", branch: str = "") -> str:
+    """Commit the attempt log and push it.
+
+    Called after each attempt so a later timeout still leaves the row on the
+    remote. An empty string means the push landed, or there was nothing to commit.
+    """
+    repo = Path(root)
+    _git(repo, ["git", "config", "user.name", "github-actions[bot]"])
+    _git(repo, ["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"])
+    paths = [
+        item
+        for item in ("data/attempts.jsonl", "data/attempts.csv", "data/runs")
+        if (repo / item).exists()
+    ]
+    if not paths:
+        return "provenance paths are missing"
+    added = _git(repo, ["git", "add", "--", *paths])
+    if added.returncode != 0:
+        return (added.stderr or added.stdout or "git add failed")[-300:]
+    if _git(repo, ["git", "diff", "--cached", "--quiet"]).returncode == 0:
+        return ""
+    committed = _git(repo, ["git", "commit", "-m", "provenance: append wake log and cost row"])
+    if committed.returncode != 0:
+        return (committed.stderr or committed.stdout or "git commit failed")[-300:]
+    if not remote:
+        return ""
+    if not branch:
+        branch = os.environ.get("GITHUB_REF_NAME", "").strip()
+    if not branch:
+        shown = _git(repo, ["git", "rev-parse", "--abbrev-ref", "HEAD"])
+        branch = shown.stdout.strip()
+    if not branch or branch == "HEAD":
+        return "provenance publish has no branch"
+    editor = os.environ.copy()
+    editor["GIT_EDITOR"] = "true"
+    def rebasing() -> bool:
+        return (repo / ".git" / "rebase-merge").exists() or (repo / ".git" / "rebase-apply").exists()
+
+    def abort_rebase() -> None:
+        if rebasing():
+            _git(repo, ["git", "rebase", "--abort"])
+
+    pull = _git(repo, ["git", "pull", "--rebase", remote, branch], editor)
+    tries = 0
+    while pull.returncode != 0:
+        tries += 1
+        if tries > 5:
+            abort_rebase()
+            return "provenance rebase failed"
+        if not rebasing():
+            return (pull.stderr or pull.stdout or "provenance pull failed")[-300:]
+        previous = os.getcwd()
+        try:
+            os.chdir(repo)
+            repair_rebase_jsonl("data/attempts.jsonl")
+            harness_root = Path(__file__).resolve().parents[2]
+            if repo.resolve() == harness_root:
+                from harness import costs
+
+                costs.rebuild()
+        finally:
+            os.chdir(previous)
+        _git(repo, ["git", "add", "--", *paths])
+        pull = _git(repo, ["git", "rebase", "--continue"], editor)
+    pushed = _git(repo, ["git", "push", remote, f"HEAD:refs/heads/{branch}"])
+    if pushed.returncode != 0:
+        return (pushed.stderr or pushed.stdout or "git push failed")[-300:]
+    return ""

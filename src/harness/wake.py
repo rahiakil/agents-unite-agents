@@ -15,7 +15,7 @@ from pathlib import Path
 
 from harness.ledger import validate_report_dir, validate_scope
 from harness.personas import Persona, Slot, load_personas
-from harness.provenance import Provenance, now_stamp
+from harness.provenance import Provenance, now_stamp, publish_provenance_git
 from harness.providers import CursorProvider, GroqProvider, RuleProvider, choose_completion, cursor_binary, select_provider
 from harness.report import DISCLOSURE, model_reply_reason, render_report, write_pair
 from harness.research import Dossier, gather, has_sources
@@ -27,11 +27,13 @@ from harness.schedule import (
     session_date,
 )
 from harness.submit import (
+    ExistingReport,
     SubmitResult,
     advance_open_pull_request,
     branch_update_sha,
     clone_ledger,
     commit_and_push,
+    find_pull_request,
     fresh_submit_dir,
     open_pr,
     request_auto_merge,
@@ -39,6 +41,7 @@ from harness.submit import (
 from harness.universe import Ticker, load_universe
 
 ROOT = Path(__file__).resolve().parents[2]
+CONTINUE_FILENAME = "wake-continue"
 MISSING_TOKEN = (
     "LEDGER_TOKEN is not set, so this wake will not push or open ledger pull requests. "
     "Add a repository secret named LEDGER_TOKEN with contents write and pull request write "
@@ -67,6 +70,19 @@ class WakeConfig:
     token: str
     force: bool
     backfill: bool
+    # Wall clock for this process. None means no limit (local runs and tests).
+    budget_seconds: float | None = None
+    # Do not start another attempt when fewer than this many seconds remain.
+    budget_margin_seconds: float = 480.0
+    started_monotonic: float | None = None
+    monotonic: object | None = None
+    # Commit and push the attempt log after every row.
+    publish_each: bool = False
+    # When true, a live wake looks up an existing ledger PR before filing.
+    reconcile_existing: bool = False
+    # Test double. When set, it replaces the gh lookup.
+    existing_lookup: object | None = None
+    deferred_slots: int = 0
 
 
 def default_provider_name() -> str:
@@ -291,6 +307,104 @@ def exit_code(config: WakeConfig, results: list[dict]) -> int:
     return 1
 
 
+def _monotonic(config: WakeConfig) -> float:
+    clock = config.monotonic or time.monotonic
+    return float(clock())
+
+
+def budget_allows_start(config: WakeConfig, *, now: float | None = None) -> bool:
+    """True when another attempt can start and still leave the safety margin.
+
+    The margin is time for the attempt itself plus the provenance publish.
+    A wake with no budget (the local default) always starts.
+    """
+    if config.budget_seconds is None:
+        return True
+    if config.started_monotonic is None:
+        return True
+    moment = _monotonic(config) if now is None else now
+    return (moment - config.started_monotonic) + config.budget_margin_seconds < config.budget_seconds
+
+
+def continue_marker_path(config: WakeConfig) -> Path:
+    return config.output_dir / CONTINUE_FILENAME
+
+
+def write_continue_marker(config: WakeConfig) -> None:
+    """Tell the workflow to dispatch another wake when slots were left unstarted.
+
+    A run that recorded nothing does not chain. That avoids a loop when the
+    budget was already gone before the first attempt.
+    """
+    path = continue_marker_path(config)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if config.deferred_slots > 0:
+        path.write_text(f"deferred={config.deferred_slots}\n", encoding="utf-8")
+        return
+    if path.exists():
+        path.unlink()
+
+
+def merge_outcome_for_existing(state: str) -> str:
+    lowered = (state or "").lower()
+    if lowered == "merged":
+        return "merged"
+    if lowered == "closed":
+        return "closed_unmerged"
+    return "auto_merge_requested"
+
+
+def apply_existing_report(record: dict, existing: ExistingReport) -> dict:
+    """Point this slot at a ledger PR that was already opened.
+
+    Used when a wake filed the PR and was killed before the attempt row was
+    written. The next wake records that PR instead of opening another one.
+    """
+    record["branch"] = existing.branch or record.get("branch") or ""
+    record["pr_number"] = str(existing.pr_number)
+    record["pr_url"] = existing.pr_url
+    record["local_validation"] = "pass"
+    record["ci_outcome"] = "success" if existing.state.lower() == "merged" else "pending"
+    record["merge_outcome"] = merge_outcome_for_existing(existing.state)
+    record["failure_reason"] = ""
+    record["reconciled"] = True
+    note = "reconciled existing ledger pull request"
+    prior = str(record.get("fallback_note") or "").strip()
+    record["fallback_note"] = f"{prior}; {note}" if prior else note
+    return record
+
+
+def _lookup_existing(config: WakeConfig, branch: str) -> ExistingReport | None:
+    if not branch:
+        return None
+    if config.existing_lookup is not None:
+        try:
+            found = config.existing_lookup(branch)
+        except Exception as exc:
+            print(f"existing pull request lookup failed for {branch}: {type(exc).__name__}: {exc}")
+            return None
+        return found
+    if not config.reconcile_existing or config.dry_run or not config.token:
+        return None
+    try:
+        return find_pull_request(config.ledger_repo, branch, config.token)
+    except Exception as exc:
+        print(f"existing pull request lookup failed for {branch}: {type(exc).__name__}: {exc}")
+        return None
+
+
+def _publish_row(config: WakeConfig, _record: dict) -> None:
+    if not config.publish_each:
+        return
+    try:
+        error = publish_provenance_git(ROOT)
+    except Exception as exc:
+        print(f"provenance publish failed: {type(exc).__name__}: {exc}")
+        return
+    if error:
+        print(f"provenance publish failed: {error}")
+
+
 def _finish(provenance: Provenance, record: dict, *, dry_run: bool) -> dict:
     record["dry_run"] = dry_run
     record["model"] = record.get("model") or ""
@@ -417,6 +531,14 @@ def run_slot(
     record["ledger_prompt_file"] = rendered["prompt_file"]
     record["ledger_prompt_hash"] = rendered["prompt_hash"]
     record["branch"] = rendered["branch"]
+    existing = _lookup_existing(config, rendered["branch"])
+    if existing is not None:
+        apply_existing_report(record, existing)
+        print(
+            f"reconcile {record['attempt_id']} pr={existing.pr_number} "
+            f"branch={existing.branch} state={existing.state}"
+        )
+        return _finish(provenance, record, dry_run=config.dry_run)
     record["source_count"] = len(rendered["source_rows"])
     record["sources_json"] = json.dumps(
         [{"type": row["type"], "url": row["url"], "title": row["title"]} for row in rendered["source_rows"]]
@@ -576,13 +698,12 @@ def _sessions_for(config: WakeConfig, provenance: Provenance) -> list[date]:
     if is_trading_day(today):
         sessions.append(today)
     previous = previous_trading_day(today)
-    if (
-        previous not in sessions
-        and _day_fully_missed(provenance, previous)
-        and ledger_accepts_report_date(previous, today=today)
-    ):
+    if previous not in sessions and ledger_accepts_report_date(previous, today=today):
         sessions.append(previous)
-        print(f"catch-up: {previous.isoformat()} has no attempts, filing slots that have already passed")
+        if _day_fully_missed(provenance, previous):
+            print(f"catch-up: {previous.isoformat()} has no attempts, filing slots that have already passed")
+        else:
+            print(f"catch-up: {previous.isoformat()} continues, filing slots with no attempt yet")
     return sessions
 
 
@@ -646,7 +767,9 @@ def run_wake(config: WakeConfig, *, gather_fn=gather) -> list[dict]:
     else:
         ledger_root = config.ledger_root
     universe = load_universe(ledger_root)
-    provenance = Provenance(config.provenance_path)
+    if config.started_monotonic is None:
+        config.started_monotonic = _monotonic(config)
+    provenance = Provenance(config.provenance_path, on_append=lambda row: _publish_row(config, row))
     if not config.token and not config.dry_run:
         print(MISSING_TOKEN)
     backfill(config, provenance)
@@ -675,7 +798,15 @@ def run_wake(config: WakeConfig, *, gather_fn=gather) -> list[dict]:
         # Earlier jittered times go out first, so a catch-up keeps the day's order.
         planned.sort(key=lambda item: (item[2], item[0].id, item[1].id))
         avoids: dict[tuple[str, str], set[str]] = {}
-        for persona, slot, target, session in planned:
+        deferred = 0
+        for index, (persona, slot, target, session) in enumerate(planned):
+            if not budget_allows_start(config):
+                deferred = len(planned) - index
+                print(
+                    f"time budget: stopping with {deferred} slots left "
+                    f"(margin {config.budget_margin_seconds:.0f}s)"
+                )
+                break
             avoid = avoids.setdefault((persona.id, session), set())
             try:
                 results.append(
@@ -722,8 +853,16 @@ def run_wake(config: WakeConfig, *, gather_fn=gather) -> list[dict]:
                 provenance.append(record)
                 results.append(record)
                 print(f"{persona.id} {slot.id} failed and the wake continued: {exc}")
+        config.deferred_slots = deferred
+        if deferred and results:
+            write_continue_marker(config)
+        elif continue_marker_path(config).exists():
+            continue_marker_path(config).unlink()
     finally:
-        backfill(config, provenance)
+        if budget_allows_start(config):
+            backfill(config, provenance)
+        else:
+            print("time budget: skipping trailing backfill")
     return results
 
 
@@ -772,7 +911,21 @@ def build_config(args: argparse.Namespace) -> WakeConfig:
         token=os.environ.get("LEDGER_TOKEN", ""),
         force=bool(args.force),
         backfill=not bool(args.no_backfill),
+        budget_seconds=_optional_float(os.environ.get("WAKE_BUDGET_SECONDS", "")),
+        budget_margin_seconds=_optional_float(os.environ.get("WAKE_BUDGET_MARGIN_SECONDS", "")) or 480.0,
+        publish_each=os.environ.get("WAKE_PUBLISH", "").strip().lower() in {"1", "true", "yes"},
+        reconcile_existing=os.environ.get("WAKE_RECONCILE", "1").strip().lower() not in {"0", "false", "no"},
     )
+
+
+def _optional_float(value: str | None) -> float | None:
+    text = (value or "").strip()
+    if not text:
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        return None
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -819,6 +972,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"cost log: {costs.write_run(rows)}")
     except Exception as exc:  # the cost log must never fail a wake
         print(f"cost log failed: {exc}", file=sys.stderr)
+    if config.deferred_slots:
+        print(f"Deferred {config.deferred_slots} slots for the next wake.")
     if not results:
         print("No personas due.")
         return 0

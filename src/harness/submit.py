@@ -181,6 +181,81 @@ def _base_ref() -> str:
     return os.environ.get("LEDGER_BASE", "main")
 
 
+@dataclass(frozen=True)
+class ExistingReport:
+    """A ledger pull request that already carries this report branch."""
+
+    branch: str
+    pr_number: int
+    pr_url: str
+    state: str
+
+
+def parse_existing_reports(payload: str, branch: str) -> ExistingReport | None:
+    """Pick one PR from `gh pr list --json`. Merged wins over open, then closed."""
+    try:
+        rows = json.loads(payload or "[]")
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(rows, list):
+        return None
+    found = [row for row in rows if isinstance(row, dict) and row.get("number")]
+    if not found:
+        return None
+
+    def rank(row: dict) -> int:
+        state = str(row.get("state") or "").upper()
+        if row.get("mergedAt") or state == "MERGED":
+            return 0
+        if state == "OPEN":
+            return 1
+        return 2
+
+    found.sort(key=rank)
+    row = found[0]
+    state = str(row.get("state") or "OPEN").upper()
+    if row.get("mergedAt"):
+        state = "MERGED"
+    return ExistingReport(
+        branch=branch,
+        pr_number=int(row["number"]),
+        pr_url=str(row.get("url") or ""),
+        state=state,
+    )
+
+
+def find_pull_request(repo: str, branch: str, token: str) -> ExistingReport | None:
+    """Look up an open, merged, or closed PR whose head is `branch`.
+
+    Merged report branches are often deleted, so a ref check is not enough.
+    The PR list still names the head branch.
+    """
+    env = git_env(token)
+    result = _run(
+        [
+            "gh",
+            "pr",
+            "list",
+            "--repo",
+            repo,
+            "--head",
+            branch,
+            "--state",
+            "all",
+            "--limit",
+            "10",
+            "--json",
+            "number,url,state,mergedAt",
+        ],
+        cwd=Path("."),
+        env=env,
+        token=token,
+    )
+    if result.returncode != 0:
+        return None
+    return parse_existing_reports(result.stdout, branch)
+
+
 def _pr_list(repo: str, branch: str, token: str) -> tuple[int | None, str]:
     env = git_env(token)
     result = _run(

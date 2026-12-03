@@ -197,17 +197,20 @@ class ReportTests(unittest.TestCase):
         # 15:00 UTC is 10:00 ET. Four morning slots have passed. Later slots,
         # and every persona whose first slot is still ahead, wait.
         moment = datetime(2026, 11, 23, 15, 0, tzinfo=timezone.utc)
-        day = date(2026, 11, 23)
+        recorded = {"au-leo-quant|2026-11-20|midday"}
         expected = []
         future = []
-        for persona in load_personas():
-            for slot in persona.slots:
-                target = slot_target(persona.id, day, slot)
-                attempt_id = f"{persona.id}|{day.isoformat()}|{slot.id}"
-                if target <= moment:
-                    expected.append((target, persona.id, slot.id, attempt_id))
-                else:
-                    future.append(attempt_id)
+        for day in (date(2026, 11, 20), date(2026, 11, 23)):
+            for persona in load_personas():
+                for slot in persona.slots:
+                    target = slot_target(persona.id, day, slot)
+                    attempt_id = f"{persona.id}|{day.isoformat()}|{slot.id}"
+                    if attempt_id in recorded:
+                        continue
+                    if target <= moment:
+                        expected.append((target, persona.id, slot.id, attempt_id))
+                    else:
+                        future.append(attempt_id)
         expected.sort(key=lambda item: (item[0], item[1], item[2]))
         self.assertGreaterEqual(len(expected), 4)
         self.assertGreater(len(future), 0)
@@ -243,7 +246,8 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(row["local_validation"], "pass", msg=row.get("failure_reason"))
                 self.assertEqual(row["slot_status"], "pass")
             self.assertTrue(set(ids).isdisjoint(future))
-            self.assertTrue(all("2026-11-20" not in row["attempt_id"] for row in first))
+            self.assertNotIn("au-leo-quant|2026-11-20|midday", ids)
+            self.assertTrue(any(row["session_date"] == "2026-11-20" for row in first))
             recorded = log.jsonl_path.read_text(encoding="utf-8")
             second = run_wake(config, gather_fn=fixture_gather)
             self.assertEqual(second, [])
@@ -278,8 +282,18 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(row["local_validation"], "pass", msg=row.get("failure_reason"))
             self.assertTrue(all(row["session_date"] != "2026-11-23" for row in results))
 
-    def test_previous_trading_day_is_left_alone_when_any_attempt_exists(self):
+    def test_previous_trading_day_continues_after_a_partial_attempt(self):
+        # Monday 07:00 ET. No Monday slot has started. Friday has one live
+        # attempt, so the other Friday slots are still due.
         moment = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+        friday = date(2026, 11, 20)
+        persona = next(item for item in load_personas() if item.id == "au-mira-retail")
+        expected = []
+        for slot in persona.slots:
+            target = slot_target(persona.id, friday, slot)
+            self.assertLessEqual(target, moment)
+            expected.append((target, slot.id, f"{persona.id}|{friday.isoformat()}|{slot.id}"))
+        expected.sort(key=lambda item: (item[0], item[1]))
         with tempfile.TemporaryDirectory() as raw:
             tmp = Path(raw)
             log = Provenance(tmp / "attempts.jsonl")
@@ -304,8 +318,9 @@ class ReportTests(unittest.TestCase):
                 persona_id="au-mira-retail",
             )
             results = run_wake(config, gather_fn=fixture_gather)
-            self.assertEqual(results, [])
-            self.assertEqual(log.jsonl_path.read_text(encoding="utf-8"), before)
+            self.assertEqual([row["attempt_id"] for row in results], [item[2] for item in expected])
+            self.assertTrue(log.jsonl_path.read_text(encoding="utf-8").startswith(before))
+            self.assertIn("au-leo-quant|2026-11-20|midday", log.jsonl_path.read_text(encoding="utf-8"))
 
     def test_thanksgiving_is_never_filed(self):
         # Thanksgiving evening: no session. Friday morning catch-up skips

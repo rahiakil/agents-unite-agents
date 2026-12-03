@@ -4,6 +4,7 @@ import os
 import stat
 import subprocess
 import tempfile
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -17,6 +18,7 @@ from harness.providers import (
     USER_AGENT,
     Completion,
     CursorProvider,
+    _run_cursor,
     choose_completion,
     cursor_binary,
     select_provider,
@@ -49,6 +51,7 @@ class ProviderTests(unittest.TestCase):
         }
         for key in self._saved:
             os.environ.pop(key, None)
+        CursorProvider.clear_rejections()
 
     def tearDown(self):
         for key, value in self._saved.items():
@@ -56,6 +59,7 @@ class ProviderTests(unittest.TestCase):
                 os.environ.pop(key, None)
             else:
                 os.environ[key] = value
+        CursorProvider.clear_rejections()
 
     def test_no_key_falls_back_to_rule(self):
         self.assertEqual(select_provider("auto").name, "rule")
@@ -404,6 +408,44 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(chosen.provider, "groq")
         self.assertEqual(calls, ["groq"])
         self.assertIn("cursor: unavailable", note)
+
+    def test_cursor_invalid_key_is_not_called_again(self):
+        os.environ["CURSOR_API_KEY"] = "secret-cursor-key"
+        calls = {"n": 0}
+
+        def runner(argv, env, timeout):
+            calls["n"] += 1
+            return subprocess.CompletedProcess(
+                argv,
+                1,
+                stdout="",
+                stderr="Warning: The provided API key is invalid.",
+            )
+
+        provider = CursorProvider()
+        provider.runner = runner
+        first = provider.complete("system", "user")
+        second = provider.complete("system", "user")
+        self.assertEqual(calls["n"], 1)
+        self.assertIn("rejected CURSOR_API_KEY", first.error)
+        self.assertIn("rejected CURSOR_API_KEY", second.error)
+        self.assertLess(second.latency_ms, 50)
+
+    def test_cursor_invalid_key_stops_a_hung_process(self):
+        with tempfile.TemporaryDirectory() as raw:
+            binary = Path(raw) / "cursor-agent"
+            binary.write_text(
+                "#!/bin/sh\n"
+                "echo 'Warning: The provided API key is invalid.' >&2\n"
+                "sleep 30\n",
+                encoding="utf-8",
+            )
+            binary.chmod(binary.stat().st_mode | stat.S_IEXEC)
+            started = time.monotonic()
+            result = _run_cursor([str(binary)], {}, 8)
+            elapsed = time.monotonic() - started
+        self.assertLess(elapsed, 2.0)
+        self.assertIn("API key is invalid", result.stderr)
 
 
 if __name__ == "__main__":

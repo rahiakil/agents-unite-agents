@@ -15,8 +15,10 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -598,14 +600,107 @@ def _redact(text: str) -> str:
     return text
 
 
+def _cursor_key_rejected(*parts: str) -> bool:
+    text = " ".join(part or "" for part in parts).lower()
+    return "api key is invalid" in text or "invalid api key" in text
+
+
+def _stop_cursor(proc: subprocess.Popen[str]) -> None:
+    """Kill the CLI and any child it left holding the pipes."""
+    if proc.poll() is not None:
+        return
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError, OSError):
+        proc.kill()
+    try:
+        proc.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=2)
+
+
+def _run_cursor(command: list[str], env: dict[str, str], timeout: float) -> subprocess.CompletedProcess[str]:
+    """Run the CLI, but stop early when it reports an invalid key.
+
+    A rejected key used to be able to sit until CURSOR_AGENT_TIMEOUT (180s)
+    if the process printed the warning and kept running. The wake then paid
+    that wait on every Cursor persona before Groq could answer.
+    """
+    proc = subprocess.Popen(
+        command,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        env=env,
+        start_new_session=True,
+    )
+    stdout_chunks: list[str] = []
+    stderr_chunks: list[str] = []
+
+    def _read(pipe, chunks: list[str]) -> None:
+        if pipe is None:
+            return
+        try:
+            for line in iter(pipe.readline, ""):
+                chunks.append(line)
+        except Exception:
+            return
+
+    threads = [
+        threading.Thread(target=_read, args=(proc.stdout, stdout_chunks), daemon=True),
+        threading.Thread(target=_read, args=(proc.stderr, stderr_chunks), daemon=True),
+    ]
+    for thread in threads:
+        thread.start()
+    deadline = time.monotonic() + timeout
+    timed_out = False
+    try:
+        while proc.poll() is None:
+            if _cursor_key_rejected("".join(stdout_chunks), "".join(stderr_chunks)):
+                _stop_cursor(proc)
+                break
+            if time.monotonic() >= deadline:
+                timed_out = True
+                _stop_cursor(proc)
+                break
+            time.sleep(0.05)
+    finally:
+        _stop_cursor(proc)
+        for pipe in (proc.stdout, proc.stderr):
+            if pipe is not None and not pipe.closed:
+                pipe.close()
+        for thread in threads:
+            thread.join(timeout=0.5)
+    if timed_out:
+        raise subprocess.TimeoutExpired(
+            command,
+            timeout,
+            output="".join(stdout_chunks),
+            stderr="".join(stderr_chunks),
+        )
+    code = proc.returncode if proc.returncode is not None else 1
+    return subprocess.CompletedProcess(command, code, "".join(stdout_chunks), "".join(stderr_chunks))
+
+
 class CursorProvider:
     """Headless Cursor CLI. Print mode, ask mode, no --force, key only via env."""
 
     name = "cursor"
+    _rejected_keys: set[str] = set()
 
     def __init__(self) -> None:
         self._model_override = ""
         self.runner = None
+
+    @classmethod
+    def clear_rejections(cls) -> None:
+        cls._rejected_keys.clear()
+
+    @classmethod
+    def note_rejected(cls, key: str) -> None:
+        if key:
+            cls._rejected_keys.add(key)
 
     def model_name(self) -> str:
         override = getattr(self, "_model_override", "")
@@ -616,11 +711,25 @@ class CursorProvider:
     def available(self) -> bool:
         return bool(_secret("CURSOR_API_KEY"))
 
+    def _rejected(self, model: str, detail: str, started: float) -> Completion:
+        return Completion(
+            provider=self.name,
+            model=model,
+            text="",
+            prompt_tokens=None,
+            completion_tokens=None,
+            latency_ms=(time.perf_counter() - started) * 1000.0,
+            cost_usd=None,
+            error=detail[:500],
+            fell_back=True,
+        )
+
     def complete(self, system: str, user: str) -> Completion:
         model = self.model_name()
         logged = model or "default"
         started = time.perf_counter()
-        if not _secret("CURSOR_API_KEY"):
+        key = _secret("CURSOR_API_KEY")
+        if not key:
             return Completion(
                 provider=self.name,
                 model=logged,
@@ -632,6 +741,8 @@ class CursorProvider:
                 error="CURSOR_API_KEY is not set",
                 fell_back=True,
             )
+        if key in CursorProvider._rejected_keys:
+            return self._rejected(logged, "cursor-agent rejected CURSOR_API_KEY as invalid.", started)
         binary = cursor_binary()
         if self.runner is None and not binary:
             return Completion(
@@ -664,30 +775,44 @@ class CursorProvider:
         timeout = _cursor_timeout()
         try:
             env = os.environ.copy()
-            if env.get("CURSOR_API_KEY"):
-                env["CURSOR_API_KEY"] = env["CURSOR_API_KEY"].strip()
+            env["CURSOR_API_KEY"] = key
             if self.runner is not None:
                 result = self.runner(command, env, timeout)
             else:
-                result = subprocess.run(
-                    command,
-                    check=False,
-                    capture_output=True,
-                    text=True,
-                    timeout=timeout,
-                    env=env,
-                )
+                result = _run_cursor(command, env, timeout)
         except (OSError, subprocess.TimeoutExpired) as exc:
+            detail = ""
+            if isinstance(exc, subprocess.TimeoutExpired):
+                stdout = exc.stdout if exc.stdout is not None else exc.output
+                stderr = exc.stderr or ""
+                if isinstance(stdout, bytes):
+                    stdout = stdout.decode("utf-8", "replace")
+                if isinstance(stderr, bytes):
+                    stderr = stderr.decode("utf-8", "replace")
+                detail = _strip_ansi(_redact(f"{stderr}\n{stdout or ''}"))
+            if key and _cursor_key_rejected(detail):
+                CursorProvider.note_rejected(key)
+                return self._rejected(
+                    logged,
+                    "cursor-agent rejected CURSOR_API_KEY as invalid. " + _snippet(detail),
+                    started,
+                )
             failed = _failed(self.name, logged, started, exc)
             failed.error = _redact(failed.error)
             return failed
         finally:
             shutil.rmtree(workspace, ignore_errors=True)
         latency = (time.perf_counter() - started) * 1000.0
+        detail = _strip_ansi(_redact((result.stderr or result.stdout or "").strip()))
+        if _cursor_key_rejected(detail):
+            CursorProvider.note_rejected(key)
+            return self._rejected(
+                logged,
+                "cursor-agent rejected CURSOR_API_KEY as invalid. " + detail,
+                started,
+            )
         if result.returncode != 0 and not _usable_model_json(result.stdout or ""):
-            detail = _strip_ansi(_redact((result.stderr or result.stdout or "cursor-agent failed").strip()))
-            if "api key is invalid" in detail.lower() or "invalid api key" in detail.lower():
-                detail = "cursor-agent rejected CURSOR_API_KEY as invalid. " + detail
+            shown = detail or "cursor-agent failed"
             return Completion(
                 provider=self.name,
                 model=logged,
@@ -696,7 +821,7 @@ class CursorProvider:
                 completion_tokens=None,
                 latency_ms=latency,
                 cost_usd=None,
-                error=detail[:500],
+                error=shown[:500],
                 fell_back=True,
             )
         return Completion(
