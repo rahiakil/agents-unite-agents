@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "as_of": "2023-12-29",
+  "generated_at": "2026-12-03T03:40:11Z",
+  "harness": "agents-unite-nightly-script",
+  "method": "lexicon-vader-fin-v1+nightly-script-v1",
+  "backfill": true,
+  "early_close": false,
+  "tickers_requested": 503,
+  "already_present": 0,
+  "tickers_written": 494,
+  "skipped_thin": 0,
+  "preliminary": 415,
+  "headlines_kept": 131,
+  "headlines_raw": 690,
+  "news_errors": 0,
+  "sec_filings": 18,
+  "sec_errors": 0,
+  "bullish": 3,
+  "bearish": 2,
+  "neutral": 74,
+  "avg_sentiment": 0.025,
+  "market_context": {
+    "S&P 500": {
+      "close": 4769.8301,
+      "change_pct": -0.283
+    },
+    "Nasdaq Composite": {
+      "close": 15011.3496,
+      "change_pct": -0.555
+    },
+    "Dow Jones": {
+      "close": 37689.5391,
+      "change_pct": -0.055
+    },
+    "Russell 2000": {
+      "close": 2027.0699,
+      "change_pct": -1.519
+    },
+    "VIX": {
+      "close": 12.45,
+      "change_pct": -0.16
+    },
+    "US 10y yield": {
+      "close": 3.866,
+      "change_pct": 0.416
+    },
+    "WTI crude": {
+      "close": 71.65,
+      "change_pct": -0.167
+    },
+    "Gold": {
+      "close": 2071.8,
+      "change_pct": -0.562
+    }
+  },
+  "http": {
+    "requests": 1090,
+    "throttled": 7,
+    "cache_hits": 1147,
+    "errors": 8
+  },
+  "runtime_s": 257.7,
+  "llm_tokens": 0,
+  "failures": [
+    "AES: price no bar for 2023-12-29",
+    "FDXF: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "GEV: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "HONA: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "Q: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "RDDT: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "SNDK: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "SOLV: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "VYLR: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request"
+  ]
+}
