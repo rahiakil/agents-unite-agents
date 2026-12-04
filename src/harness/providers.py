@@ -605,6 +605,87 @@ def _cursor_key_rejected(*parts: str) -> bool:
     return "api key is invalid" in text or "invalid api key" in text
 
 
+# A sentiment JSON reply is a few kilobytes. Anything past the cap is a log
+# stream. Past the ceiling the process is stopped so it cannot fill the disk
+# with transcripts or keep the Actions log growing.
+CLI_OUTPUT_CAP = 256_000
+CLI_OUTPUT_CEILING = 2_000_000
+
+# Per-invocation caches. The installed binary under ~/.local and
+# ~/.cursor/bin is not in this list.
+CURSOR_SLOT_CACHES = (
+    Path(".cursor") / "projects",
+    Path(".cursor") / "chats",
+    Path(".cursor") / "ai-tracking",
+    Path(".cursor") / "browser-logs",
+    Path(".cursor") / "logs",
+    Path(".cursor") / "cli" / "cache",
+)
+
+
+def _cursor_cache_flag() -> bool:
+    return os.environ.get("WAKE_CLEAR_CURSOR_CACHE", "").strip().lower() in {"1", "true", "yes"}
+
+
+def clear_cursor_slot_caches(home: Path | None = None, *, force: bool = False) -> list[Path]:
+    """Remove CLI transcripts and project caches. Keep the installed binary.
+
+    With no home and without ``force``, this does nothing. That keeps a
+    local wake from deleting the operator's Cursor project history. Tests
+    pass a home directory. The workflow sets the flag and the wake passes
+    ``force``.
+    """
+    if home is None and not force:
+        return []
+    root = home or Path.home()
+    removed: list[Path] = []
+    for relative in CURSOR_SLOT_CACHES:
+        path = root / relative
+        if not path.exists() and not path.is_symlink():
+            continue
+        if path.is_symlink() or path.is_file():
+            path.unlink(missing_ok=True)
+        else:
+            shutil.rmtree(path, ignore_errors=True)
+        removed.append(path)
+    return removed
+
+
+class _BoundedCapture:
+    """Keep at most ``cap`` characters. Signal when ``ceiling`` has been read."""
+
+    def __init__(self, cap: int, ceiling: int) -> None:
+        self.cap = cap
+        self.ceiling = ceiling
+        self.chunks: list[str] = []
+        self.stored = 0
+        self.seen = 0
+        self.truncated = False
+        self.lock = threading.Lock()
+
+    def add(self, line: str) -> bool:
+        with self.lock:
+            self.seen += len(line)
+            if self.stored < self.cap:
+                room = self.cap - self.stored
+                piece = line if len(line) <= room else line[:room]
+                if piece:
+                    self.chunks.append(piece)
+                    self.stored += len(piece)
+                if len(piece) < len(line):
+                    self.truncated = True
+            else:
+                self.truncated = True
+            return self.seen >= self.ceiling
+
+    def text(self) -> str:
+        with self.lock:
+            body = "".join(self.chunks)
+            if self.truncated:
+                return body + "\n[truncated]\n"
+            return body
+
+
 def _stop_cursor(proc: subprocess.Popen[str]) -> None:
     """Kill the CLI and any child it left holding the pipes."""
     if proc.poll() is not None:
@@ -635,21 +716,24 @@ def _run_cursor(command: list[str], env: dict[str, str], timeout: float) -> subp
         env=env,
         start_new_session=True,
     )
-    stdout_chunks: list[str] = []
-    stderr_chunks: list[str] = []
+    stdout = _BoundedCapture(CLI_OUTPUT_CAP, CLI_OUTPUT_CEILING)
+    stderr = _BoundedCapture(CLI_OUTPUT_CAP, CLI_OUTPUT_CEILING)
+    stop = threading.Event()
 
-    def _read(pipe, chunks: list[str]) -> None:
+    def _read(pipe, capture: _BoundedCapture) -> None:
         if pipe is None:
             return
         try:
             for line in iter(pipe.readline, ""):
-                chunks.append(line)
+                if capture.add(line) or stop.is_set():
+                    stop.set()
+                    return
         except Exception:
             return
 
     threads = [
-        threading.Thread(target=_read, args=(proc.stdout, stdout_chunks), daemon=True),
-        threading.Thread(target=_read, args=(proc.stderr, stderr_chunks), daemon=True),
+        threading.Thread(target=_read, args=(proc.stdout, stdout), daemon=True),
+        threading.Thread(target=_read, args=(proc.stderr, stderr), daemon=True),
     ]
     for thread in threads:
         thread.start()
@@ -657,7 +741,7 @@ def _run_cursor(command: list[str], env: dict[str, str], timeout: float) -> subp
     timed_out = False
     try:
         while proc.poll() is None:
-            if _cursor_key_rejected("".join(stdout_chunks), "".join(stderr_chunks)):
+            if stop.is_set() or _cursor_key_rejected(stdout.text(), stderr.text()):
                 _stop_cursor(proc)
                 break
             if time.monotonic() >= deadline:
@@ -676,11 +760,11 @@ def _run_cursor(command: list[str], env: dict[str, str], timeout: float) -> subp
         raise subprocess.TimeoutExpired(
             command,
             timeout,
-            output="".join(stdout_chunks),
-            stderr="".join(stderr_chunks),
+            output=stdout.text(),
+            stderr=stderr.text(),
         )
     code = proc.returncode if proc.returncode is not None else 1
-    return subprocess.CompletedProcess(command, code, "".join(stdout_chunks), "".join(stderr_chunks))
+    return subprocess.CompletedProcess(command, code, stdout.text(), stderr.text())
 
 
 class CursorProvider:
@@ -802,6 +886,8 @@ class CursorProvider:
             return failed
         finally:
             shutil.rmtree(workspace, ignore_errors=True)
+            if _cursor_cache_flag():
+                clear_cursor_slot_caches(force=True)
         latency = (time.perf_counter() - started) * 1000.0
         detail = _strip_ansi(_redact((result.stderr or result.stdout or "").strip()))
         if _cursor_key_rejected(detail):
