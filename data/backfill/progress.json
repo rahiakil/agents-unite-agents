@@ -1,6 +1,66 @@
 {
- "cursor": "2023-05-19",
+ "cursor": "2023-05-11",
  "days": {
+  "2023-05-12": {
+   "already_present": 0,
+   "done_at": "2026-12-04T18:49:22Z",
+   "headlines": 278,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/1108",
+   "preliminary": 360,
+   "reports": 492,
+   "runtime_s": 250.8,
+   "state": "merged"
+  },
+  "2023-05-15": {
+   "already_present": 0,
+   "done_at": "2026-12-04T18:41:45Z",
+   "headlines": 106,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/1107",
+   "preliminary": 430,
+   "reports": 492,
+   "runtime_s": 258.6,
+   "state": "merged"
+  },
+  "2023-05-16": {
+   "already_present": 0,
+   "done_at": "2026-12-04T18:33:58Z",
+   "headlines": 131,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/1106",
+   "preliminary": 414,
+   "reports": 492,
+   "runtime_s": 239.0,
+   "state": "merged"
+  },
+  "2023-05-17": {
+   "already_present": 0,
+   "done_at": "2026-12-04T18:26:29Z",
+   "headlines": 198,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/1105",
+   "preliminary": 404,
+   "reports": 492,
+   "runtime_s": 252.5,
+   "state": "merged"
+  },
+  "2023-05-18": {
+   "already_present": 0,
+   "done_at": "2026-12-04T18:18:47Z",
+   "headlines": 261,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/1104",
+   "preliminary": 382,
+   "reports": 492,
+   "runtime_s": 251.5,
+   "state": "merged"
+  },
+  "2023-05-19": {
+   "already_present": 0,
+   "done_at": "2026-12-04T18:10:28Z",
+   "headlines": 259,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/1103",
+   "preliminary": 379,
+   "reports": 491,
+   "runtime_s": 460.4,
+   "state": "merged"
+  },
   "2023-05-22": {
    "already_present": 0,
    "done_at": "2026-12-04T17:59:08Z",
@@ -8866,11 +8926,11 @@
    "state": "merged"
   }
  },
- "days_merged": 884,
- "earliest_merged": "2023-05-22",
+ "days_merged": 890,
+ "earliest_merged": "2023-05-12",
  "empty_news_streak": 0,
  "newest": "2026-11-27",
- "preliminary_reports": 291309,
+ "preliminary_reports": 293678,
  "prs": [
   "https://github.com/rahiakil/agents-unite/pull/973",
   "https://github.com/rahiakil/agents-unite/pull/974",
@@ -8893,12 +8953,12 @@
   "https://github.com/rahiakil/agents-unite/pull/991",
   "https://github.com/rahiakil/agents-unite/pull/992"
  ],
- "reports_written": 435994,
- "runs": 117,
+ "reports_written": 438945,
+ "runs": 118,
  "started_at": "2026-11-28T01:10:00Z",
  "status": "running",
  "stop_reason": "time budget used; continues next run",
- "updated_at": "2026-12-04T17:59:08Z",
+ "updated_at": "2026-12-04T18:49:22Z",
  "year_sessions_remaining": 0,
  "year_target": "2025-11-27"
 }
