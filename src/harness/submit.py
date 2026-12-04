@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -71,7 +72,6 @@ def _askpass_script() -> str:
 def git_env(token: str) -> dict[str, str]:
     env = os.environ.copy()
     env["LEDGER_TOKEN"] = token
-    env["GIT_ASKPASS"] = _askpass_script()
     env["GIT_TERMINAL_PROMPT"] = "0"
     env["GH_TOKEN"] = token
     return env
@@ -85,14 +85,26 @@ def redact(text: str, token: str) -> str:
 
 def _run(argv: list[str], *, cwd: Path, env: dict[str, str], token: str) -> subprocess.CompletedProcess[str]:
     assert_safe_push(argv) if argv and argv[0] == "git" and "push" in argv else None
-    result = subprocess.run(
-        argv,
-        cwd=cwd,
-        env=env,
-        check=False,
-        capture_output=True,
-        text=True,
-    )
+    # One askpass script per command. A shared script leaked a file on every
+    # git and gh call, and a catch-up wake makes dozens of those calls.
+    command_env = dict(env)
+    askpass = _askpass_script()
+    command_env["GIT_ASKPASS"] = askpass
+    command_env.setdefault("GIT_TERMINAL_PROMPT", "0")
+    try:
+        result = subprocess.run(
+            argv,
+            cwd=cwd,
+            env=command_env,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        try:
+            os.unlink(askpass)
+        except OSError:
+            pass
     result.stdout = redact(result.stdout, token)
     result.stderr = redact(result.stderr, token)
     return result
@@ -116,19 +128,105 @@ def fresh_submit_dir() -> Path:
     return parent / "repo"
 
 
-def clone_ledger(dest: Path, repo: str, ref: str, token: str) -> None:
+def remove_submit_dir(dest: Path) -> None:
+    """Delete a slot clone and the ``au-ledger-*`` directory that holds it."""
+    dest = Path(dest)
+    parent = dest.parent
+    if dest.is_dir() and not dest.is_symlink():
+        shutil.rmtree(dest, ignore_errors=True)
+    elif dest.exists() or dest.is_symlink():
+        dest.unlink(missing_ok=True)
+    tmp = Path(tempfile.gettempdir())
+    if parent.is_dir() and parent.parent == tmp and parent.name.startswith("au-ledger-"):
+        shutil.rmtree(parent, ignore_errors=True)
+
+
+# Historical data/ is the bulk of the ledger tree. Validation and the push
+# need scripts, the agent prompts, and the ticker universe. The new report
+# files are added with `git add --sparse` and are not in this list.
+LEDGER_SPARSE_PATHS = ("scripts", "agents", "tickers")
+
+
+def _clone_command(url: str, dest: Path, ref: str, extra: list[str]) -> list[str]:
+    return [
+        "git",
+        "clone",
+        "--depth",
+        "1",
+        "--single-branch",
+        "--no-tags",
+        "--quiet",
+        *extra,
+        "--sparse",
+        "--branch",
+        ref,
+        url,
+        str(dest),
+    ]
+
+
+def sparse_clone(dest: Path, url: str, ref: str, *, token: str = "") -> None:
+    """Shallow sparse clone. Historical ``data/`` is not checked out.
+
+    ``--filter=blob:none`` is tried first. GitHub honors it. A server that
+    does not is retried without the filter. Sparse checkout still skips
+    ``data/`` in that case, so the working tree stays small.
+    """
+    dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    env = git_env(token)
     if dest.exists():
         raise RuntimeError(f"refusing to reuse submit directory {dest}")
-    result = _run(
-        ["git", "clone", "--depth", "1", "--branch", ref, f"https://github.com/{repo}.git", str(dest)],
-        cwd=dest.parent,
-        env=env,
+    last = "git clone failed"
+    cloned = False
+    for extra in (["--filter=blob:none"], []):
+        if dest.exists():
+            shutil.rmtree(dest, ignore_errors=True)
+        result = _run(
+            _clone_command(url, dest, ref, extra),
+            cwd=dest.parent,
+            env=git_env(token),
+            token=token,
+        )
+        if result.returncode == 0:
+            cloned = True
+            break
+        last = redact(result.stderr or result.stdout, token)[-500:] or "git clone failed"
+    if not cloned:
+        if dest.exists():
+            shutil.rmtree(dest, ignore_errors=True)
+        raise RuntimeError(last)
+    sparse = _run(
+        ["git", "sparse-checkout", "set", *LEDGER_SPARSE_PATHS],
+        cwd=dest,
+        env=git_env(token),
         token=token,
     )
-    if result.returncode != 0:
-        raise RuntimeError(redact(result.stderr or result.stdout, token)[-500:])
+    if sparse.returncode != 0:
+        detail = redact(sparse.stderr or sparse.stdout, token)[-500:] or "sparse-checkout failed"
+        raise RuntimeError(detail)
+    missing = [
+        relative
+        for relative in (
+            "scripts/validate_report.py",
+            "scripts/au_common.py",
+            "tickers/universe.json",
+            "agents/investigation.md",
+        )
+        if not (dest / relative).is_file()
+    ]
+    if missing:
+        raise RuntimeError("sparse ledger checkout missing " + ", ".join(missing))
+
+
+def clone_ledger(dest: Path, repo: str, ref: str, token: str, *, url: str = "") -> None:
+    """Clone ``ref`` into ``dest``. ``dest`` must not already exist.
+
+    The checkout is shallow and sparse so a catch-up wake does not keep a
+    full copy of historical ``data/`` for every slot. The caller deletes
+    ``dest`` when the push finishes.
+    """
+    source = url or f"https://github.com/{repo}.git"
+    sparse_clone(dest, source, ref, token=token)
 
 
 def remote_branch_exists(repo: str, branch: str, token: str) -> bool:
@@ -165,7 +263,9 @@ def commit_and_push(
         checkout = _run(["git", "checkout", "-B", branch], cwd=work, env=env, token=token)
         if checkout.returncode != 0:
             return f"checkout failed: {checkout.stderr[-300:]}"
-    add = _run(["git", "add", "--", *paths], cwd=work, env=env, token=token)
+    # --sparse adds the new report files, which live outside the cone
+    # (scripts, agents, tickers). On a full checkout the flag is a no-op.
+    add = _run(["git", "add", "--sparse", "--", *paths], cwd=work, env=env, token=token)
     if add.returncode != 0:
         return f"git add failed: {add.stderr[-300:]}"
     commit = _run(["git", "commit", "-m", message], cwd=work, env=env, token=token)

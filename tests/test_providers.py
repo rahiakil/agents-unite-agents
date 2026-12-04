@@ -14,12 +14,14 @@ from pathlib import Path
 import support  # noqa: F401
 
 from harness.providers import (
+    CLI_OUTPUT_CAP,
     GROQ_FREE_MODELS,
     USER_AGENT,
     Completion,
     CursorProvider,
     _run_cursor,
     choose_completion,
+    clear_cursor_slot_caches,
     cursor_binary,
     select_provider,
 )
@@ -446,6 +448,48 @@ class ProviderTests(unittest.TestCase):
             elapsed = time.monotonic() - started
         self.assertLess(elapsed, 2.0)
         self.assertIn("API key is invalid", result.stderr)
+
+    def test_cursor_output_is_capped_and_the_process_stops(self):
+        with tempfile.TemporaryDirectory() as raw:
+            binary = Path(raw) / "cursor-agent"
+            binary.write_text(
+                "#!/bin/sh\n"
+                "i=0\n"
+                "while [ \"$i\" -lt 30000 ]; do\n"
+                "  printf '%s\\n' 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'\n"
+                "  i=$((i + 1))\n"
+                "done\n"
+                "sleep 30\n",
+                encoding="utf-8",
+            )
+            binary.chmod(binary.stat().st_mode | stat.S_IEXEC)
+            started = time.monotonic()
+            result = _run_cursor([str(binary)], {}, 15)
+            elapsed = time.monotonic() - started
+        self.assertLess(elapsed, 10.0)
+        self.assertIn("[truncated]", result.stdout)
+        self.assertLessEqual(len(result.stdout), CLI_OUTPUT_CAP + len("\n[truncated]\n"))
+        self.assertNotIn("sleep 30", result.stdout)
+
+    def test_cursor_cache_clear_is_opt_in_and_keeps_the_binary(self):
+        os.environ.pop("WAKE_CLEAR_CURSOR_CACHE", None)
+        self.assertEqual(clear_cursor_slot_caches(), [])
+        with tempfile.TemporaryDirectory() as raw:
+            home = Path(raw)
+            transcript = home / ".cursor" / "projects" / "slot" / "agent-transcripts" / "t.jsonl"
+            transcript.parent.mkdir(parents=True)
+            transcript.write_text("x" * 2000, encoding="utf-8")
+            install = home / ".local" / "share" / "cursor-agent" / "versions" / "current"
+            install.mkdir(parents=True)
+            (install / "agent").write_text("binary", encoding="utf-8")
+            binary = home / ".local" / "bin" / "cursor-agent"
+            binary.parent.mkdir(parents=True)
+            binary.write_text("#!/bin/sh\n", encoding="utf-8")
+            removed = clear_cursor_slot_caches(home)
+            self.assertIn(home / ".cursor" / "projects", removed)
+            self.assertFalse(transcript.exists())
+            self.assertTrue((install / "agent").is_file())
+            self.assertTrue(binary.is_file())
 
 
 if __name__ == "__main__":

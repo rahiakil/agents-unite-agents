@@ -5,7 +5,11 @@ name: Persona wake
 # Actions often drops scheduled runs (in practice about one run per weekday),
 # so each wake catches up every passed slot that is not yet in
 # data/attempts.jsonl, including a previous trading day that was only partly
-# filed. Each slot clones the ledger, so a full day does not fit in one job.
+# filed. Each slot clones the ledger. A full checkout includes years of
+# data/ reports and used to be left on disk, which filled the runner during
+# a catch-up (run 47296831966) and crashed the Actions worker before
+# provenance could publish. Clones are shallow, sparse, and deleted. The
+# harness logs df -h and defers remaining slots when free space is low.
 # The harness stops starting new attempts before the job timeout and publishes
 # the attempt log after each attempt. If slots remain, this workflow
 # dispatches another wake. See ONBOARDING.md for secrets.
@@ -97,8 +101,13 @@ jobs:
           WAKE_BUDGET_MARGIN_SECONDS: "480"
           WAKE_PUBLISH: "1"
           WAKE_RECONCILE: "1"
+          # 4 GiB. One sparse clone is small. This floor leaves room for the
+          # Actions worker log if something else is still writing.
+          WAKE_MIN_FREE_BYTES: "4294967296"
+          WAKE_CLEAR_CURSOR_CACHE: "1"
         run: |
           set -euo pipefail
+          df -h
           args=(--provenance data/attempts.jsonl)
           if [ "${DRY_RUN}" = "true" ]; then
             args+=(--dry-run)
@@ -111,6 +120,10 @@ jobs:
           fi
           PYTHONPATH=src python3 -m harness wake "${args[@]}"
 
+      # always(): a failed Wake step must still publish the attempt log.
+      # A runner that dies from a full disk never reaches this step, which is
+      # why Wake itself stops when free space is low. A later wake reconciles
+      # pending attempts whose ledger pull requests have already merged.
       - name: Publish provenance
         if: always()
         run: |

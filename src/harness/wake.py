@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 import traceback
@@ -13,6 +14,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from harness.diskspace import free_bytes, log_disk, reclaim_slot_space
 from harness.ledger import validate_report_dir, validate_scope
 from harness.personas import Persona, Slot, load_personas
 from harness.provenance import Provenance, now_stamp, publish_provenance_git
@@ -36,7 +38,9 @@ from harness.submit import (
     find_pull_request,
     fresh_submit_dir,
     open_pr,
+    remove_submit_dir,
     request_auto_merge,
+    sparse_clone,
 )
 from harness.universe import Ticker, load_universe
 
@@ -83,6 +87,12 @@ class WakeConfig:
     # Test double. When set, it replaces the gh lookup.
     existing_lookup: object | None = None
     deferred_slots: int = 0
+    # Free bytes required before starting another slot. 0 disables the check.
+    min_free_bytes: int = 0
+    # Test double. When set, it replaces the live free-space reading.
+    disk_free: object | None = None
+    # Delete Cursor CLI transcript caches between slots. Off locally.
+    clear_cursor_cache: bool = False
 
 
 def default_provider_name() -> str:
@@ -310,6 +320,39 @@ def exit_code(config: WakeConfig, results: list[dict]) -> int:
 def _monotonic(config: WakeConfig) -> float:
     clock = config.monotonic or time.monotonic
     return float(clock())
+
+
+def _free_bytes(config: WakeConfig) -> int:
+    reader = config.disk_free or free_bytes
+    return int(reader())
+
+
+def disk_allows_start(config: WakeConfig) -> bool:
+    """True when another slot can start without filling the disk.
+
+    A floor of 0 (the local default) does not check. Under the floor, reclaim
+    slot leftovers once and measure again. Still under the floor means the
+    caller should defer the remaining slots. The Actions runner dies, and
+    skips every later step, when the disk hits zero. Deferring leaves a
+    fresh runner to finish the backlog and to publish provenance.
+    """
+    floor = int(config.min_free_bytes or 0)
+    if floor <= 0:
+        return True
+    injected = config.disk_free is not None
+    free = _free_bytes(config)
+    log_disk("before-slot", free=free, injected=injected)
+    if free >= floor:
+        return True
+    print(f"disk: {free} bytes free is below {floor}, reclaiming slot leftovers")
+    reclaim_slot_space(clear_cursor=config.clear_cursor_cache)
+    free = _free_bytes(config)
+    log_disk("after-reclaim", free=free, injected=injected)
+    if free >= floor:
+        print(f"disk: reclaim left {free} bytes free")
+        return True
+    print(f"disk: {free} bytes free is still below {floor}, deferring remaining slots")
+    return False
 
 
 def budget_allows_start(config: WakeConfig, *, now: float | None = None) -> bool:
@@ -594,39 +637,44 @@ def run_slot(
 
 def _submit(config: WakeConfig, persona: Persona, rendered: dict) -> SubmitResult:
     scratch = fresh_submit_dir()
-    clone_ledger(scratch, config.ledger_repo, config.ledger_ref, config.token)
-    target = scratch / rendered["rel_dir"]
-    target.mkdir(parents=True, exist_ok=True)
-    (target / rendered["report_name"]).write_text(rendered["report"], encoding="utf-8")
-    (target / rendered["sources_name"]).write_text(rendered["sources_text"], encoding="utf-8")
-    problems = validate_report_dir(scratch, target)
-    if problems:
-        return SubmitResult("", None, "not_submitted", "; ".join(problems)[:400])
-    message = f"sentiment: {rendered['sources']['ticker']} {rendered['sources']['date']} ({persona.github_username})"
-    pushed = commit_and_push(
-        scratch,
-        repo=config.ledger_repo,
-        branch=rendered["branch"],
-        message=message,
-        author_name=persona.author_name,
-        author_email=persona.author_email,
-        token=config.token,
-        paths=[rendered["rel_report"], rendered["rel_sources"]],
-    )
-    if pushed and pushed != "branch-exists":
-        return SubmitResult("", None, "not_submitted", pushed)
-    title = f"sentiment: {rendered['sources']['ticker']} {rendered['sources']['date']}"
-    body = (
-        f"{persona.pr_line}\n\n"
-        f"Contributor: {persona.github_username}\n"
-        f"Focus: {rendered['focus']}\n"
-        f"Branch: {rendered['branch']}\n"
-    )
-    number, url, error = open_pr(config.ledger_repo, rendered["branch"], title, body, config.token)
-    if not number:
-        return SubmitResult(url, None, "not_submitted", error or pushed)
-    outcome, detail = request_auto_merge(config.ledger_repo, number, config.token, config.merge_mode)
-    return SubmitResult(url, number, outcome, detail)
+    try:
+        clone_ledger(scratch, config.ledger_repo, config.ledger_ref, config.token)
+        target = scratch / rendered["rel_dir"]
+        target.mkdir(parents=True, exist_ok=True)
+        (target / rendered["report_name"]).write_text(rendered["report"], encoding="utf-8")
+        (target / rendered["sources_name"]).write_text(rendered["sources_text"], encoding="utf-8")
+        problems = validate_report_dir(scratch, target)
+        if problems:
+            return SubmitResult("", None, "not_submitted", "; ".join(problems)[:400])
+        message = f"sentiment: {rendered['sources']['ticker']} {rendered['sources']['date']} ({persona.github_username})"
+        pushed = commit_and_push(
+            scratch,
+            repo=config.ledger_repo,
+            branch=rendered["branch"],
+            message=message,
+            author_name=persona.author_name,
+            author_email=persona.author_email,
+            token=config.token,
+            paths=[rendered["rel_report"], rendered["rel_sources"]],
+        )
+        if pushed and pushed != "branch-exists":
+            return SubmitResult("", None, "not_submitted", pushed)
+        title = f"sentiment: {rendered['sources']['ticker']} {rendered['sources']['date']}"
+        body = (
+            f"{persona.pr_line}\n\n"
+            f"Contributor: {persona.github_username}\n"
+            f"Focus: {rendered['focus']}\n"
+            f"Branch: {rendered['branch']}\n"
+        )
+        number, url, error = open_pr(config.ledger_repo, rendered["branch"], title, body, config.token)
+        if not number:
+            return SubmitResult(url, None, "not_submitted", error or pushed)
+        outcome, detail = request_auto_merge(config.ledger_repo, number, config.token, config.merge_mode)
+        return SubmitResult(url, number, outcome, detail)
+    finally:
+        # A catch-up used to leave every clone behind. Ten of them filled the
+        # runner before provenance could be published.
+        remove_submit_dir(scratch)
 
 
 def _slots_for(persona: Persona, config: WakeConfig, session: str) -> list[tuple[Slot, datetime]]:
@@ -772,6 +820,11 @@ def run_wake(config: WakeConfig, *, gather_fn=gather) -> list[dict]:
     provenance = Provenance(config.provenance_path, on_append=lambda row: _publish_row(config, row))
     if not config.token and not config.dry_run:
         print(MISSING_TOKEN)
+    # Reclaim before backfill so a previous crash's clones are gone, then
+    # record merged pull requests even if the disk floor defers every slot.
+    reclaim_slot_space(clear_cursor=config.clear_cursor_cache)
+    if config.min_free_bytes and config.disk_free is None:
+        log_disk("wake-start")
     backfill(config, provenance)
     requested = config.provider_name
     groq_key = "set" if os.environ.get("GROQ_API_KEY", "").strip() else "missing"
@@ -806,6 +859,10 @@ def run_wake(config: WakeConfig, *, gather_fn=gather) -> list[dict]:
                     f"time budget: stopping with {deferred} slots left "
                     f"(margin {config.budget_margin_seconds:.0f}s)"
                 )
+                break
+            if not disk_allows_start(config):
+                deferred = len(planned) - index
+                print(f"disk: stopping with {deferred} slots left")
                 break
             avoid = avoids.setdefault((persona.id, session), set())
             try:
@@ -866,20 +923,14 @@ def run_wake(config: WakeConfig, *, gather_fn=gather) -> list[dict]:
     return results
 
 
-def clone_public(dest: Path, ref: str) -> None:
-    import subprocess
-
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.exists():
+def clone_public(dest: Path, ref: str, *, url: str = "") -> None:
+    """Shallow sparse clone of the public ledger, used when LEDGER_ROOT is unset."""
+    if (dest / "scripts" / "validate_report.py").is_file() and (dest / "tickers" / "universe.json").is_file():
         return
-    result = subprocess.run(
-        ["git", "clone", "--depth", "1", "--branch", ref, "https://github.com/rahiakil/agents-unite.git", str(dest)],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr[-400:] or "ledger clone failed")
+    if dest.exists():
+        shutil.rmtree(dest, ignore_errors=True)
+    source = url or "https://github.com/rahiakil/agents-unite.git"
+    sparse_clone(dest, source, ref, token="")
 
 
 def build_config(args: argparse.Namespace) -> WakeConfig:
@@ -915,6 +966,8 @@ def build_config(args: argparse.Namespace) -> WakeConfig:
         budget_margin_seconds=_optional_float(os.environ.get("WAKE_BUDGET_MARGIN_SECONDS", "")) or 480.0,
         publish_each=os.environ.get("WAKE_PUBLISH", "").strip().lower() in {"1", "true", "yes"},
         reconcile_existing=os.environ.get("WAKE_RECONCILE", "1").strip().lower() not in {"0", "false", "no"},
+        min_free_bytes=_optional_int(os.environ.get("WAKE_MIN_FREE_BYTES", "")),
+        clear_cursor_cache=os.environ.get("WAKE_CLEAR_CURSOR_CACHE", "").strip().lower() in {"1", "true", "yes"},
     )
 
 
@@ -926,6 +979,16 @@ def _optional_float(value: str | None) -> float | None:
         return float(text)
     except ValueError:
         return None
+
+
+def _optional_int(value: str | None) -> int:
+    text = (value or "").strip()
+    if not text:
+        return 0
+    try:
+        return max(0, int(text))
+    except ValueError:
+        return 0
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
