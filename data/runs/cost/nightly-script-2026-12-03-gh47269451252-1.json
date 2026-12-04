@@ -3,10 +3,17 @@
     {
       "run_id": "nightly-script-2026-12-03-gh47269451252-1",
       "date": "2026-12-03",
+<<<<<<< HEAD
       "timestamp": "2026-12-04T04:54:51Z",
       "harness": "nightly-script",
       "tickers_requested": 506,
       "tickers_written": 497,
+=======
+      "timestamp": "2026-12-04T05:02:59Z",
+      "harness": "nightly-script",
+      "tickers_requested": 506,
+      "tickers_written": 500,
+>>>>>>> cacee19 (costs: nightly collection run)
       "llm_provider": "lexicon",
       "model": "lexicon-vader-fin-v1",
       "prompt_tokens": 0,
@@ -16,13 +23,21 @@
       "llm_calls": 0,
       "est_cost_usd": 0.0,
       "list_price_usd": null,
+<<<<<<< HEAD
       "runtime_s": 260.1,
+=======
+      "runtime_s": 287.4,
+>>>>>>> cacee19 (costs: nightly collection run)
       "tokens_per_stock": 0.0,
       "cost_per_stock": 0.0,
       "cost_per_50_stocks": 0.0,
       "list_cost_per_50_stocks": null,
       "dry_run": false,
+<<<<<<< HEAD
       "notes": "backfill=False headlines=2906 http_requests=1947 throttled=7"
+=======
+      "notes": "backfill=False headlines=3025 http_requests=2003 throttled=22"
+>>>>>>> cacee19 (costs: nightly collection run)
     }
   ]
 }

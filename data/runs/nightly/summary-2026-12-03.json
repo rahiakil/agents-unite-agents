@@ -1,12 +1,17 @@
 {
   "status": "ok",
   "as_of": "2026-12-03",
+<<<<<<< HEAD
   "generated_at": "2026-12-04T04:50:31Z",
+=======
+  "generated_at": "2026-12-04T04:58:12Z",
+>>>>>>> cacee19 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": false,
   "early_close": false,
   "tickers_requested": 506,
+<<<<<<< HEAD
   "already_present": 2,
   "tickers_written": 497,
   "skipped_thin": 0,
@@ -20,6 +25,21 @@
   "bearish": 6,
   "neutral": 388,
   "avg_sentiment": 0.121,
+=======
+  "already_present": 0,
+  "tickers_written": 500,
+  "skipped_thin": 0,
+  "preliminary": 16,
+  "headlines_kept": 3025,
+  "headlines_raw": 9827,
+  "news_errors": 0,
+  "sec_filings": 78,
+  "sec_errors": 0,
+  "bullish": 92,
+  "bearish": 4,
+  "neutral": 388,
+  "avg_sentiment": 0.127,
+>>>>>>> cacee19 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7405.98,
@@ -34,7 +54,7 @@
       "change_pct": -0.196
     },
     "Russell 2000": {
-      "close": 2778.6965,
+      "close": 2778.7,
       "change_pct": -0.091
     },
     "VIX": {
@@ -46,6 +66,7 @@
       "change_pct": -0.0
     },
     "WTI crude": {
+<<<<<<< HEAD
       "close": 83.55,
       "change_pct": -0.96
     },
@@ -70,5 +91,30 @@
     "ITGR: price no bar for 2026-12-03",
     "LXP: price no bar for 2026-12-03",
     "PCRX: price no bar for 2026-12-03"
+=======
+      "close": 84.36,
+      "change_pct": -3.023
+    },
+    "Gold": {
+      "close": 3770.8999,
+      "change_pct": 2.484
+    }
+  },
+  "http": {
+    "requests": 2003,
+    "throttled": 22,
+    "cache_hits": 507,
+    "errors": 1
+  },
+  "runtime_s": 287.4,
+  "llm_tokens": 0,
+  "failures": [
+    "VAL: price no bar for 2026-12-03",
+    "ACA: price no bar for 2026-12-03",
+    "DV: price no bar for 2026-12-03",
+    "INDV: price no bar for 2026-12-03",
+    "QRVO: price no bar for 2026-12-03",
+    "RAMP: price no bar for 2026-12-03"
+>>>>>>> cacee19 (costs: nightly collection run)
   ]
 }
