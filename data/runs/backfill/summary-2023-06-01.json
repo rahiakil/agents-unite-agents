@@ -1,0 +1,78 @@
+{
+  "status": "ok",
+  "as_of": "2023-06-01",
+  "generated_at": "2026-12-04T16:54:21Z",
+  "harness": "agents-unite-nightly-script",
+  "method": "lexicon-vader-fin-v1+nightly-script-v1",
+  "backfill": true,
+  "early_close": false,
+  "tickers_requested": 503,
+  "already_present": 0,
+  "tickers_written": 492,
+  "skipped_thin": 0,
+  "preliminary": 394,
+  "headlines_kept": 197,
+  "headlines_raw": 1013,
+  "news_errors": 0,
+  "sec_filings": 69,
+  "sec_errors": 0,
+  "bullish": 2,
+  "bearish": 0,
+  "neutral": 96,
+  "avg_sentiment": 0.034,
+  "market_context": {
+    "S&P 500": {
+      "close": 4221.02,
+      "change_pct": 0.985
+    },
+    "Nasdaq Composite": {
+      "close": 13100.9805,
+      "change_pct": 1.281
+    },
+    "Dow Jones": {
+      "close": 33061.5703,
+      "change_pct": 0.466
+    },
+    "Russell 2000": {
+      "close": 1767.9399,
+      "change_pct": 1.045
+    },
+    "VIX": {
+      "close": 15.65,
+      "change_pct": -12.765
+    },
+    "US 10y yield": {
+      "close": 3.608,
+      "change_pct": -0.797
+    },
+    "WTI crude": {
+      "close": 70.1,
+      "change_pct": 2.952
+    },
+    "Gold": {
+      "close": 1995.5,
+      "change_pct": 1.609
+    }
+  },
+  "http": {
+    "requests": 626,
+    "throttled": 2,
+    "cache_hits": 1878,
+    "errors": 8
+  },
+  "runtime_s": 246.7,
+  "llm_tokens": 0,
+  "failures": [
+    "AES: price no bar for 2023-06-01",
+    "TECH: price no bar for 2023-06-01",
+    "FDXF: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "GEV: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "HONA: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "Q: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "RDDT: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "SNDK: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "SOLV: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
+    "VLTO: price no bar for 2023-06-01",
+    "VYLR: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request"
+  ]
+}
