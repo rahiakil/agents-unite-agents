@@ -1,9 +1,23 @@
 {
- "cursor": "2022-12-27",
+ "cursor": "2022-12-23",
  "days": {
-  "2022-12-27": {
-   "last_try": "2026-12-05T14:54:06Z",
+  "2022-12-23": {
+   "last_try": "2026-12-05T22:39:31Z",
    "state": "throttled"
+  },
+  "2022-12-26": {
+   "last_try": "2026-12-05T22:31:48Z",
+   "state": "no_session"
+  },
+  "2022-12-27": {
+   "already_present": 0,
+   "done_at": "2026-12-05T22:31:37Z",
+   "headlines": 59,
+   "pr": "https://github.com/rahiakil/agents-unite/pull/1227",
+   "preliminary": 461,
+   "reports": 492,
+   "runtime_s": 259.7,
+   "state": "merged"
   },
   "2022-12-28": {
    "already_present": 0,
@@ -9876,11 +9890,11 @@
    "state": "merged"
   }
  },
- "days_merged": 983,
- "earliest_merged": "2022-12-28",
+ "days_merged": 984,
+ "earliest_merged": "2022-12-27",
  "empty_news_streak": 0,
  "newest": "2026-11-27",
- "preliminary_reports": 330822,
+ "preliminary_reports": 331283,
  "prs": [
   "https://github.com/rahiakil/agents-unite/pull/973",
   "https://github.com/rahiakil/agents-unite/pull/974",
@@ -9903,12 +9917,12 @@
   "https://github.com/rahiakil/agents-unite/pull/991",
   "https://github.com/rahiakil/agents-unite/pull/992"
  ],
- "reports_written": 484699,
- "runs": 134,
+ "reports_written": 485191,
+ "runs": 135,
  "started_at": "2026-11-28T01:10:00Z",
  "status": "throttled",
- "stop_reason": "Google News throttled on 2022-12-27 at 2026-12-05T14:54:06Z; retry next run",
- "updated_at": "2026-12-05T14:54:06Z",
+ "stop_reason": "Google News throttled on 2022-12-23 at 2026-12-05T22:39:31Z; retry next run",
+ "updated_at": "2026-12-05T22:39:31Z",
  "year_sessions_remaining": 0,
  "year_target": "2025-11-27"
 }
