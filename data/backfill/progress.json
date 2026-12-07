@@ -1,6 +1,10 @@
 {
  "cursor": "2022-03-29",
  "days": {
+  "2022-03-29": {
+   "last_try": "2026-12-07T12:52:55Z",
+   "state": "throttled"
+  },
   "2022-03-30": {
    "already_present": 0,
    "done_at": "2026-12-07T12:41:28Z",
@@ -11808,11 +11812,11 @@
   "https://github.com/rahiakil/agents-unite/pull/992"
  ],
  "reports_written": 577014,
- "runs": 164,
+ "runs": 165,
  "started_at": "2026-11-28T01:10:00Z",
- "status": "running",
- "stop_reason": "time budget used; continues next run",
- "updated_at": "2026-12-07T12:41:28Z",
+ "status": "throttled",
+ "stop_reason": "Google News throttled on 2022-03-29 at 2026-12-07T12:52:55Z; retry next run",
+ "updated_at": "2026-12-07T12:52:55Z",
  "year_sessions_remaining": 0,
  "year_target": "2025-11-27"
 }
