@@ -144,6 +144,11 @@ def remove_submit_dir(dest: Path) -> None:
 # Historical data/ is the bulk of the ledger tree. Validation and the push
 # need scripts, the agent prompts, and the ticker universe. The new report
 # files are added with `git add --sparse` and are not in this list.
+#
+# The ledger now uses compacted yearly JSONL files (data/TICKER/YEAR.jsonl)
+# plus an inbox for new PRs (data/DATE/TICKER/). The sparse checkout stays
+# on scripts/agents/tickers only. If a persona needs history, fetch only
+# that ticker's yearly file via ledger_reader.fetch_ticker_history().
 LEDGER_SPARSE_PATHS = ("scripts", "agents", "tickers")
 
 
