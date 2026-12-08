@@ -1,66 +1,25 @@
 {
   "status": "ok",
   "as_of": "2026-12-03",
-<<<<<<< HEAD
-<<<<<<< HEAD
-  "generated_at": "2026-12-04T04:50:31Z",
-=======
-  "generated_at": "2026-12-04T04:58:12Z",
->>>>>>> cacee19 (costs: nightly collection run)
-=======
-  "generated_at": "2026-12-04T05:07:00Z",
->>>>>>> a182d5b (costs: nightly collection run)
+  "generated_at": "2026-12-08T12:04:30Z",
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
-  "backfill": false,
+  "backfill": true,
   "early_close": false,
-<<<<<<< HEAD
   "tickers_requested": 506,
-<<<<<<< HEAD
-  "already_present": 2,
-  "tickers_written": 497,
-  "skipped_thin": 0,
-  "preliminary": 15,
-  "headlines_kept": 2906,
-  "headlines_raw": 9052,
-  "news_errors": 0,
-  "sec_filings": 66,
-  "sec_errors": 0,
-  "bullish": 88,
-  "bearish": 6,
-  "neutral": 388,
-  "avg_sentiment": 0.121,
-=======
   "already_present": 0,
   "tickers_written": 500,
   "skipped_thin": 0,
-  "preliminary": 16,
-  "headlines_kept": 3025,
-  "headlines_raw": 9827,
+  "preliminary": 23,
+  "headlines_kept": 2487,
+  "headlines_raw": 8837,
   "news_errors": 0,
-  "sec_filings": 78,
+  "sec_filings": 66,
   "sec_errors": 0,
-  "bullish": 92,
+  "bullish": 72,
   "bearish": 4,
-  "neutral": 388,
-  "avg_sentiment": 0.127,
->>>>>>> cacee19 (costs: nightly collection run)
-=======
-  "tickers_requested": 505,
-  "already_present": 0,
-  "tickers_written": 501,
-  "skipped_thin": 0,
-  "preliminary": 13,
-  "headlines_kept": 2923,
-  "headlines_raw": 9152,
-  "news_errors": 0,
-  "sec_filings": 72,
-  "sec_errors": 0,
-  "bullish": 82,
-  "bearish": 2,
-  "neutral": 404,
-  "avg_sentiment": 0.121,
->>>>>>> a182d5b (costs: nightly collection run)
+  "neutral": 401,
+  "avg_sentiment": 0.111,
   "market_context": {
     "S&P 500": {
       "close": 7405.98,
@@ -71,7 +30,7 @@
       "change_pct": 0.34
     },
     "Dow Jones": {
-      "close": 51156.8984,
+      "close": 51156.8711,
       "change_pct": -0.196
     },
     "Russell 2000": {
@@ -84,82 +43,31 @@
     },
     "US 10y yield": {
       "close": 5.076,
-      "change_pct": -0.0
+      "change_pct": 0.0
     },
     "WTI crude": {
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "close": 83.55,
-      "change_pct": -0.96
+      "close": 84.36,
+      "change_pct": -3.023
     },
     "Gold": {
-      "close": 3708.0,
-      "change_pct": -1.668
+      "close": 3770.8999,
+      "change_pct": 2.484
     }
   },
   "http": {
-    "requests": 1947,
-    "throttled": 7,
-    "cache_hits": 504,
+    "requests": 1953,
+    "throttled": 8,
+    "cache_hits": 505,
     "errors": 1
   },
-  "runtime_s": 260.1,
+  "runtime_s": 258.5,
   "llm_tokens": 0,
   "failures": [
-    "SNDK: price no bar for 2026-12-03",
     "TECH: price no bar for 2026-12-03",
     "HLX: price no bar for 2026-12-03",
     "HZO: price no bar for 2026-12-03",
     "ITGR: price no bar for 2026-12-03",
     "LXP: price no bar for 2026-12-03",
     "PCRX: price no bar for 2026-12-03"
-=======
-      "close": 84.36,
-      "change_pct": -3.023
-    },
-    "Gold": {
-      "close": 3770.8999,
-      "change_pct": 2.484
-    }
-  },
-  "http": {
-    "requests": 2003,
-    "throttled": 22,
-    "cache_hits": 507,
-    "errors": 1
-  },
-  "runtime_s": 287.4,
-  "llm_tokens": 0,
-  "failures": [
-    "VAL: price no bar for 2026-12-03",
-    "ACA: price no bar for 2026-12-03",
-    "DV: price no bar for 2026-12-03",
-    "INDV: price no bar for 2026-12-03",
-    "QRVO: price no bar for 2026-12-03",
-    "RAMP: price no bar for 2026-12-03"
->>>>>>> cacee19 (costs: nightly collection run)
-=======
-      "close": 84.36,
-      "change_pct": -3.023
-    },
-    "Gold": {
-      "close": 3770.8999,
-      "change_pct": 2.484
-    }
-  },
-  "http": {
-    "requests": 2041,
-    "throttled": 12,
-    "cache_hits": 505,
-    "errors": 0
-  },
-  "runtime_s": 270.0,
-  "llm_tokens": 0,
-  "failures": [
-    "AES: price incomplete",
-    "BLFS: price no bar for 2026-12-03",
-    "CWEN.A: price no bar for 2026-12-03",
-    "LEG: price no bar for 2026-12-03"
->>>>>>> a182d5b (costs: nightly collection run)
   ]
 }
