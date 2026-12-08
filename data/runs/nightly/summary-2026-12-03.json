@@ -2,14 +2,19 @@
   "status": "ok",
   "as_of": "2026-12-03",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "generated_at": "2026-12-08T12:04:30Z",
 =======
   "generated_at": "2026-12-08T12:11:24Z",
 >>>>>>> 0e8ac23 (costs: nightly collection run)
+=======
+  "generated_at": "2026-12-08T12:18:30Z",
+>>>>>>> f038897 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": false,
+<<<<<<< HEAD
   "tickers_requested": 506,
   "already_present": 0,
   "tickers_written": 500,
@@ -22,9 +27,19 @@
   "headlines_kept": 2531,
   "headlines_raw": 9658,
 >>>>>>> 0e8ac23 (costs: nightly collection run)
+=======
+  "tickers_requested": 505,
+  "already_present": 0,
+  "tickers_written": 501,
+  "skipped_thin": 0,
+  "preliminary": 27,
+  "headlines_kept": 2445,
+  "headlines_raw": 8628,
+>>>>>>> f038897 (costs: nightly collection run)
   "news_errors": 0,
   "sec_filings": 66,
   "sec_errors": 0,
+<<<<<<< HEAD
 <<<<<<< HEAD
   "bullish": 72,
   "bearish": 4,
@@ -36,6 +51,12 @@
   "neutral": 403,
   "avg_sentiment": 0.105,
 >>>>>>> 0e8ac23 (costs: nightly collection run)
+=======
+  "bullish": 71,
+  "bearish": 5,
+  "neutral": 398,
+  "avg_sentiment": 0.108,
+>>>>>>> f038897 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7405.98,
@@ -72,6 +93,7 @@
   },
   "http": {
 <<<<<<< HEAD
+<<<<<<< HEAD
     "requests": 1953,
     "throttled": 8,
     "cache_hits": 505,
@@ -102,5 +124,19 @@
     "QRVO: price no bar for 2026-12-03",
     "RAMP: price no bar for 2026-12-03"
 >>>>>>> 0e8ac23 (costs: nightly collection run)
+=======
+    "requests": 2037,
+    "throttled": 8,
+    "cache_hits": 505,
+    "errors": 0
+  },
+  "runtime_s": 277.4,
+  "llm_tokens": 0,
+  "failures": [
+    "AES: price no bar for 2026-12-03",
+    "BLFS: price no bar for 2026-12-03",
+    "CWEN.A: price no bar for 2026-12-03",
+    "LEG: price no bar for 2026-12-03"
+>>>>>>> f038897 (costs: nightly collection run)
   ]
 }
