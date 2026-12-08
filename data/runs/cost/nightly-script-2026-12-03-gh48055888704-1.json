@@ -3,7 +3,11 @@
     {
       "run_id": "nightly-script-2026-12-03-gh48055888704-1",
       "date": "2026-12-03",
+<<<<<<< HEAD
       "timestamp": "2026-12-08T12:08:49Z",
+=======
+      "timestamp": "2026-12-08T12:15:47Z",
+>>>>>>> 0e8ac23 (costs: nightly collection run)
       "harness": "nightly-script",
       "tickers_requested": 506,
       "tickers_written": 500,
@@ -16,13 +20,21 @@
       "llm_calls": 0,
       "est_cost_usd": 0.0,
       "list_price_usd": null,
+<<<<<<< HEAD
       "runtime_s": 258.5,
+=======
+      "runtime_s": 263.4,
+>>>>>>> 0e8ac23 (costs: nightly collection run)
       "tokens_per_stock": 0.0,
       "cost_per_stock": 0.0,
       "cost_per_50_stocks": 0.0,
       "list_cost_per_50_stocks": null,
       "dry_run": false,
+<<<<<<< HEAD
       "notes": "backfill=True headlines=2487 http_requests=1953 throttled=8"
+=======
+      "notes": "backfill=True headlines=2531 http_requests=1986 throttled=5"
+>>>>>>> 0e8ac23 (costs: nightly collection run)
     }
   ]
 }
