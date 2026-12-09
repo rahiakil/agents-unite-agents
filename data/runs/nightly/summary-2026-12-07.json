@@ -1,0 +1,96 @@
+{
+  "status": "ok",
+  "as_of": "2026-12-07",
+  "generated_at": "2026-12-09T13:12:42Z",
+  "harness": "agents-unite-nightly-script",
+  "method": "lexicon-vader-fin-v1+nightly-script-v1",
+  "backfill": true,
+  "early_close": false,
+  "tickers_requested": 506,
+  "already_present": 0,
+  "tickers_written": 477,
+  "skipped_thin": 0,
+  "preliminary": 70,
+  "headlines_kept": 1930,
+  "headlines_raw": 8825,
+  "news_errors": 0,
+  "sec_filings": 44,
+  "sec_errors": 0,
+  "bullish": 51,
+  "bearish": 3,
+  "neutral": 353,
+  "avg_sentiment": 0.086,
+  "market_context": {
+    "S&P 500": {
+      "close": 7222.54,
+      "change_pct": -1.021
+    },
+    "Nasdaq Composite": {
+      "close": 23826.0391,
+      "change_pct": -1.491
+    },
+    "Dow Jones": {
+      "close": 50420.6094,
+      "change_pct": -0.67
+    },
+    "Russell 2000": {
+      "close": 2725.26,
+      "change_pct": -1.718
+    },
+    "VIX": {
+      "close": 23.26,
+      "change_pct": 7.337
+    },
+    "US 10y yield": {
+      "close": 5.004,
+      "change_pct": -0.358
+    },
+    "WTI crude": {
+      "close": 81.59,
+      "change_pct": -1.876
+    },
+    "Gold": {
+      "close": 3784.8,
+      "change_pct": 0.04
+    }
+  },
+  "http": {
+    "requests": 2106,
+    "throttled": 22,
+    "cache_hits": 505,
+    "errors": 24
+  },
+  "runtime_s": 474.4,
+  "llm_tokens": 0,
+  "failures": [
+    "DHR: price GET failed query1.finance.yahoo.com: <urlopen error [Errno 101] Network is unreachable>",
+    "MTD: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "TECH: price no bar for 2026-12-07",
+    "ANDE: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "APOG: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "AROC: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "AWI: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "BANF: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "BHE: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "BLKB: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CACC: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CARG: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CBRL: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CENT: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CHEF: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "COTY: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CRVL: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CTS: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CVBF: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CVSA: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "CXM: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "ECPG: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "EGBN: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "EPC: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "HLX: price no bar for 2026-12-07",
+    "HZO: price no bar for 2026-12-07",
+    "ITGR: price no bar for 2026-12-07",
+    "LXP: price no bar for 2026-12-07",
+    "PCRX: price no bar for 2026-12-07"
+  ]
+}
