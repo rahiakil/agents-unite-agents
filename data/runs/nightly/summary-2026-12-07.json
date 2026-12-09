@@ -1,13 +1,18 @@
 {
   "status": "ok",
   "as_of": "2026-12-07",
+<<<<<<< HEAD
   "generated_at": "2026-12-09T13:12:42Z",
+=======
+  "generated_at": "2026-12-09T13:22:54Z",
+>>>>>>> 441de47 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": false,
   "tickers_requested": 506,
   "already_present": 0,
+<<<<<<< HEAD
   "tickers_written": 477,
   "skipped_thin": 0,
   "preliminary": 70,
@@ -20,6 +25,20 @@
   "bearish": 3,
   "neutral": 353,
   "avg_sentiment": 0.086,
+=======
+  "tickers_written": 498,
+  "skipped_thin": 0,
+  "preliminary": 63,
+  "headlines_kept": 2078,
+  "headlines_raw": 9512,
+  "news_errors": 0,
+  "sec_filings": 42,
+  "sec_errors": 0,
+  "bullish": 55,
+  "bearish": 4,
+  "neutral": 376,
+  "avg_sentiment": 0.085,
+>>>>>>> 441de47 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7222.54,
@@ -55,6 +74,7 @@
     }
   },
   "http": {
+<<<<<<< HEAD
     "requests": 2106,
     "throttled": 22,
     "cache_hits": 505,
@@ -92,5 +112,23 @@
     "ITGR: price no bar for 2026-12-07",
     "LXP: price no bar for 2026-12-07",
     "PCRX: price no bar for 2026-12-07"
+=======
+    "requests": 2107,
+    "throttled": 5,
+    "cache_hits": 507,
+    "errors": 3
+  },
+  "runtime_s": 280.9,
+  "llm_tokens": 0,
+  "failures": [
+    "VAL: price no bar for 2026-12-07",
+    "ACA: price no bar for 2026-12-07",
+    "DV: price no bar for 2026-12-07",
+    "INDV: price no bar for 2026-12-07",
+    "QRVO: price no bar for 2026-12-07",
+    "RAMP: price no bar for 2026-12-07",
+    "VGNT: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
+    "XHR: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator"
+>>>>>>> 441de47 (costs: nightly collection run)
   ]
 }
