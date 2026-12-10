@@ -1,65 +1,25 @@
 {
   "status": "ok",
   "as_of": "2026-12-07",
-<<<<<<< HEAD
-<<<<<<< HEAD
-  "generated_at": "2026-12-09T13:12:42Z",
-=======
-  "generated_at": "2026-12-09T13:22:54Z",
->>>>>>> 441de47 (costs: nightly collection run)
-=======
-  "generated_at": "2026-12-09T13:30:21Z",
->>>>>>> bade7c9 (costs: nightly collection run)
+  "generated_at": "2026-12-10T04:09:39Z",
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": false,
-<<<<<<< HEAD
   "tickers_requested": 506,
   "already_present": 0,
-<<<<<<< HEAD
-  "tickers_written": 477,
+  "tickers_written": 500,
   "skipped_thin": 0,
-  "preliminary": 70,
-  "headlines_kept": 1930,
-  "headlines_raw": 8825,
+  "preliminary": 79,
+  "headlines_kept": 1901,
+  "headlines_raw": 8560,
   "news_errors": 0,
-  "sec_filings": 44,
+  "sec_filings": 46,
   "sec_errors": 0,
-  "bullish": 51,
+  "bullish": 47,
   "bearish": 3,
-  "neutral": 353,
-  "avg_sentiment": 0.086,
-=======
-  "tickers_written": 498,
-  "skipped_thin": 0,
-  "preliminary": 63,
-  "headlines_kept": 2078,
-  "headlines_raw": 9512,
-  "news_errors": 0,
-  "sec_filings": 42,
-  "sec_errors": 0,
-  "bullish": 55,
-  "bearish": 4,
-  "neutral": 376,
-  "avg_sentiment": 0.085,
->>>>>>> 441de47 (costs: nightly collection run)
-=======
-  "tickers_requested": 505,
-  "already_present": 0,
-  "tickers_written": 501,
-  "skipped_thin": 0,
-  "preliminary": 59,
-  "headlines_kept": 1939,
-  "headlines_raw": 8388,
-  "news_errors": 0,
-  "sec_filings": 37,
-  "sec_errors": 0,
-  "bullish": 57,
-  "bearish": 2,
-  "neutral": 383,
-  "avg_sentiment": 0.091,
->>>>>>> bade7c9 (costs: nightly collection run)
+  "neutral": 371,
+  "avg_sentiment": 0.083,
   "market_context": {
     "S&P 500": {
       "close": 7222.54,
@@ -95,76 +55,19 @@
     }
   },
   "http": {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "requests": 2106,
-    "throttled": 22,
+    "requests": 2057,
+    "throttled": 7,
     "cache_hits": 505,
-    "errors": 24
+    "errors": 1
   },
-  "runtime_s": 474.4,
+  "runtime_s": 266.7,
   "llm_tokens": 0,
   "failures": [
-    "DHR: price GET failed query1.finance.yahoo.com: <urlopen error [Errno 101] Network is unreachable>",
-    "MTD: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
     "TECH: price no bar for 2026-12-07",
-    "ANDE: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "APOG: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "AROC: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "AWI: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "BANF: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "BHE: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "BLKB: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CACC: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CARG: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CBRL: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CENT: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CHEF: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "COTY: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CRVL: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CTS: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CVBF: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CVSA: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "CXM: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "ECPG: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "EGBN: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "EPC: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
     "HLX: price no bar for 2026-12-07",
     "HZO: price no bar for 2026-12-07",
     "ITGR: price no bar for 2026-12-07",
     "LXP: price no bar for 2026-12-07",
     "PCRX: price no bar for 2026-12-07"
-=======
-    "requests": 2107,
-    "throttled": 5,
-    "cache_hits": 507,
-    "errors": 3
-  },
-  "runtime_s": 280.9,
-  "llm_tokens": 0,
-  "failures": [
-    "VAL: price no bar for 2026-12-07",
-    "ACA: price no bar for 2026-12-07",
-    "DV: price no bar for 2026-12-07",
-    "INDV: price no bar for 2026-12-07",
-    "QRVO: price no bar for 2026-12-07",
-    "RAMP: price no bar for 2026-12-07",
-    "VGNT: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator",
-    "XHR: price GET failed query1.finance.yahoo.com: HTTP Error 404: Not Found on Accelerator"
->>>>>>> 441de47 (costs: nightly collection run)
-=======
-    "requests": 2146,
-    "throttled": 20,
-    "cache_hits": 505,
-    "errors": 0
-  },
-  "runtime_s": 294.2,
-  "llm_tokens": 0,
-  "failures": [
-    "AES: price no bar for 2026-12-07",
-    "BLFS: price no bar for 2026-12-07",
-    "CWEN.A: price no bar for 2026-12-07",
-    "LEG: price no bar for 2026-12-07"
->>>>>>> bade7c9 (costs: nightly collection run)
   ]
 }
