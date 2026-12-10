@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 1278 runs, 611,360 stock reports written, 96h 24m recorded runtime, 64,852 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 1277 runs, 610,861 stock reports written, 96h 19m recorded runtime, 64,852 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -13,7 +13,7 @@ All time: 1278 runs, 611,360 stock reports written, 96h 24m recorded runtime, 64
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
 | nightly-backfill | 1232 | 606,961 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
-| nightly-script | 4 | 1,966 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 272 |
+| nightly-script | 3 | 1,467 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 256 |
 | persona-wake | 19 | 141 | 64,852 | 460 | $0.0000 | $0.0043 | $0.0000 | 235 |
 
 ## By day and harness
@@ -21,7 +21,6 @@ All time: 1278 runs, 611,360 stock reports written, 96h 24m recorded runtime, 64
 | Day | Harness | Runs | Stocks written | Tokens | Est cost | List price | Cost/50 stocks |
 |---|---|---|---|---|---|---|---|
 | 2026-12-09 | persona-wake | 1 | 18 | 10,829 | $0.0000 | $0.0006 | $0.0000 |
-| 2026-12-09 | nightly-script | 1 | 499 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-08 | persona-wake | 1 | 16 | 9,362 | $0.0000 | $0.0007 | $0.0000 |
 | 2026-12-07 | persona-wake | 1 | 18 | 11,511 | $0.0000 | $0.0007 | $0.0000 |
 | 2026-12-04 | persona-wake | 1 | 13 | 7,638 | $0.0000 | $0.0005 | $0.0000 |
