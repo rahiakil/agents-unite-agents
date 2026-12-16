@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 1281 runs, 610,933 stock reports written, 96h 50m recorded runtime, 103,660 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 1282 runs, 611,423 stock reports written, 96h 55m recorded runtime, 103,660 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -12,7 +12,7 @@ All time: 1281 runs, 610,933 stock reports written, 96h 50m recorded runtime, 10
 |---|---|---|---|---|---|---|---|---|
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
-| nightly-backfill | 1232 | 606,961 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
+| nightly-backfill | 1233 | 607,451 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
 | nightly-script | 3 | 1,467 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 256 |
 | persona-wake | 23 | 213 | 103,660 | 487 | $0.0000 | $0.0071 | $0.0000 | 276 |
 
@@ -1291,6 +1291,7 @@ All time: 1281 runs, 610,933 stock reports written, 96h 50m recorded runtime, 10
 | 2022-01-05 | nightly-backfill | 1 | 490 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2022-01-04 | nightly-backfill | 1 | 490 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2022-01-03 | nightly-backfill | 1 | 490 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2021-12-31 | nightly-backfill | 1 | 490 | 0 | $0.0000 | $0.0000 | $0.0000 |
 
 ## By model
 
