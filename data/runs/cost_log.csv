@@ -1303,4 +1303,3 @@ persona-wake-20261212T041611Z-gh48928702664-1,2026-12-11,2026-12-12T04:16:11Z,pe
 persona-wake-20261212T041611Z-gh48928702664-1,2026-12-11,2026-12-12T04:16:11Z,persona-wake,10,10,rule,rule,1881,561,2442,mixed,3,0.0,,167.4,244.2,0.0,0.0,,False,sessions 2026-12-11
 persona-wake-20261215T083831Z-gh49497990871-1,2026-12-14,2026-12-15T08:38:31Z,persona-wake,2,2,groq,openai/gpt-oss-20b,1248,445,1693,provider,2,0.0,0.000227,242.2,846.5,0.0,0.0,0.0057,False,sessions 2026-12-14
 persona-wake-20261215T083831Z-gh49497990871-1,2026-12-14,2026-12-15T08:38:31Z,persona-wake,16,16,rule,rule,5335,1575,6910,mixed,9,0.0,,242.2,431.9,0.0,0.0,,False,sessions 2026-12-14
-nightly-script-2026-12-11-gh49678000673-1,2026-12-11,2026-12-15T23:56:58Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,256.2,0.0,0.0,0.0,,False,backfill=True headlines=2568 http_requests=1957 throttled=3
