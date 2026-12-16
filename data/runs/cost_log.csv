@@ -1308,3 +1308,4 @@ persona-wake-20261216T050748Z-gh49722609427-1,2026-12-15,2026-12-16T05:07:48Z,pe
 persona-wake-20261216T050748Z-gh49722609427-1,2026-12-15,2026-12-16T05:07:48Z,persona-wake,1,1,groq,qwen/qwen3.8-27b,512,97,609,provider,1,0.0,0.000206,127.4,609.0,0.0,0.0,0.0103,False,sessions 2026-12-15
 persona-wake-20261216T050748Z-gh49722609427-1,2026-12-15,2026-12-16T05:07:48Z,persona-wake,13,13,rule,rule,5501,1568,7069,mixed,9,0.0,,127.4,543.8,0.0,0.0,,False,sessions 2026-12-15
 nightly-backfill-2021-12-31-gh49768789030-1,2021-12-31,2026-12-16T09:58:23Z,nightly-backfill,503,490,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,267.4,0.0,0.0,0.0,,False,backfill=True headlines=126 http_requests=2148 throttled=4
+nightly-script-2026-12-14-gh49799222451-1,2026-12-14,2026-12-16T12:48:15Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,277.6,0.0,0.0,0.0,,False,backfill=True headlines=1887 http_requests=2012 throttled=12
