@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 1284 runs, 611,441 stock reports written, 96h 59m recorded runtime, 114,632 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 1285 runs, 611,449 stock reports written, 97h 1m recorded runtime, 119,419 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -14,12 +14,13 @@ All time: 1284 runs, 611,441 stock reports written, 96h 59m recorded runtime, 11
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
 | nightly-backfill | 1233 | 607,451 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
 | nightly-script | 3 | 1,467 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 256 |
-| persona-wake | 25 | 231 | 114,632 | 496 | $0.0000 | $0.0077 | $0.0000 | 265 |
+| persona-wake | 26 | 239 | 119,419 | 500 | $0.0000 | $0.0080 | $0.0000 | 259 |
 
 ## By day and harness
 
 | Day | Harness | Runs | Stocks written | Tokens | Est cost | List price | Cost/50 stocks |
 |---|---|---|---|---|---|---|---|
+| 2026-12-17 | persona-wake | 1 | 8 | 4,787 | $0.0000 | $0.0003 | $0.0000 |
 | 2026-12-16 | persona-wake | 2 | 18 | 10,972 | $0.0000 | $0.0006 | $0.0000 |
 | 2026-12-15 | persona-wake | 1 | 18 | 10,903 | $0.0000 | $0.0008 | $0.0000 |
 | 2026-12-14 | persona-wake | 1 | 18 | 8,603 | $0.0000 | $0.0002 | $0.0000 |
@@ -1301,8 +1302,8 @@ All time: 1284 runs, 611,441 stock reports written, 96h 59m recorded runtime, 11
 | grokbot | grokbot | 2 | 0 | $0.0000 | $0.0000 |
 | groq | mixed:openai/gpt-oss-120b+openai/gpt-oss-20b | 300 | 0 | $0.0000 | $0.0000 |
 | groq | mixed:openai/gpt-oss-120b+openai/gpt-oss-20b+qwen/qwen3.8-27b | 100 | 0 | $0.0000 | $0.0000 |
-| groq | openai/gpt-oss-120b | 1,010 | 11,449 | $0.0000 | $0.0027 |
-| groq | openai/gpt-oss-20b | 723 | 17,624 | $0.0000 | $0.0022 |
+| groq | openai/gpt-oss-120b | 1,011 | 12,210 | $0.0000 | $0.0029 |
+| groq | openai/gpt-oss-20b | 724 | 18,474 | $0.0000 | $0.0023 |
 | groq | qwen/qwen3.8-27b | 17 | 8,207 | $0.0000 | $0.0028 |
 | lexicon | lexicon-vader-fin-v1 | 0 | 0 | $0.0000 | $0.0000 |
-| rule | rule | 98 | 77,352 | $0.0000 | $0.0000 |
+| rule | rule | 102 | 80,528 | $0.0000 | $0.0000 |
