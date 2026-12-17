@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "run_id": "persona-wake-20261217T013553Z-gh49951700039-1",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-17T01:35:53Z",
+      "harness": "persona-wake",
+      "tickers_requested": 6,
+      "tickers_written": 6,
+      "llm_provider": "rule",
+      "model": "rule",
+      "prompt_tokens": 2526,
+      "completion_tokens": 747,
+      "total_tokens": 3273,
+      "tokens_source": "mixed",
+      "llm_calls": 4,
+      "est_cost_usd": 0.0,
+      "list_price_usd": null,
+      "runtime_s": 108.4,
+      "tokens_per_stock": 545.5,
+      "cost_per_stock": 0.0,
+      "cost_per_50_stocks": 0.0,
+      "list_cost_per_50_stocks": null,
+      "dry_run": false,
+      "notes": "sessions 2026-12-16"
+    }
+  ]
+}
