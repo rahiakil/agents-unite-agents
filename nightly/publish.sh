@@ -31,9 +31,12 @@ STATUS=0
 clone() {
   rm -rf "$WORK/ledger"
   # Blobless sparse clone: the ledger grows by about 1 MB per backfilled day, so
-  # only the validator code and the session folders being written are checked out.
+  # only the validator code, inbox folders, and sealed daily shards for the
+  # candidate sessions are checked out.
   git clone -q --depth 50 --filter=blob:none --sparse "https://x-access-token:${GH_TOKEN}@github.com/${R}.git" "$WORK/ledger" || return 1
-  git -C "$WORK/ledger" sparse-checkout set --no-cone '/*' '!/data/' '/data/README.md' $(for d in ${SESSIONS_FOR_CLONE:-}; do echo "/data/$d/"; done) >/dev/null || return 1
+  local sparse_paths
+  sparse_paths="$("$PY" "$HERE/ledger_presence.py" sparse-paths ${SESSIONS_FOR_CLONE:-})"
+  git -C "$WORK/ledger" sparse-checkout set --no-cone '/*' '!/data/' '/data/README.md' $sparse_paths >/dev/null || return 1
   git -C "$WORK/ledger" config user.name "Parag Paul"
   git -C "$WORK/ledger" config user.email "parag.paul@gmail.com"
 }
@@ -43,24 +46,7 @@ resolve_sessions() {
   # Most recent completed sessions (up to 3) that are missing reports from this slug
   # on main: no batch at all, or fewer than 97% of the ticker list (a shard that
   # was throttled). The collector then only fetches the tickers still missing.
-  "$PY" - "$WORK/ledger" "$SLUG" "${TICKERS:-$HERE/sp500.csv}" <<'PY'
-import csv, sys
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
-sys.path.insert(0, "nightly")
-import collect_nightly as C
-root, slug = Path(sys.argv[1]), sys.argv[2]
-with open(sys.argv[3], newline="") as fh:
-    want = sum(1 for _ in csv.DictReader(fh))
-now = datetime.now(timezone.utc)
-d, out = now.astimezone(C.NY).date(), []
-while len(out) < 3:
-    if C.is_trading_day(d) and C.close_dt(d) <= now:
-        out.append(d)
-    d -= timedelta(days=1)
-todo = [x for x in out if len(list((root / "data" / x.isoformat()).glob(f"*/report.{slug}.md"))) < 0.97 * want]
-print(" ".join(x.isoformat() for x in sorted(todo)))
-PY
+  "$PY" "$HERE/ledger_presence.py" resolve "$WORK/ledger" "$SLUG" "${TICKERS:-$HERE/sp500.csv}"
 }
 
 wait_merge() {  # $1 = PR url
@@ -130,7 +116,7 @@ import sys; sys.path.insert(0,'$HERE'); import collect_nightly as C
 from datetime import date, datetime, timedelta, timezone
 print('true' if datetime.now(timezone.utc) - C.close_dt(date.fromisoformat('$D')) > timedelta(hours=12) else 'false')")
   fi
-  ARGS=(--session "$D" --out "$WORK/out" --slug "$SLUG" --github-user "$GH_USER" --summary "$WORK/summary-$D.json")
+  ARGS=(--session "$D" --out "$WORK/out" --ledger "$WORK/ledger" --slug "$SLUG" --github-user "$GH_USER" --summary "$WORK/summary-$D.json")
   [[ "$BF" == "true" ]] && ARGS+=(--backfill)
   [[ "${PRELIMINARY:-false}" == "true" ]] && ARGS+=(--preliminary)
   [[ -n "${LIMIT:-}" ]] && ARGS+=(--limit "$LIMIT")
@@ -152,11 +138,8 @@ print('true' if datetime.now(timezone.utc) - C.close_dt(date.fromisoformat('$D')
   [[ -n "${GITHUB_RUN_ID:-}" ]] && CARGS+=(--run-id "${COST_HARNESS:-nightly-script}-$D-gh${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT:-1}")
   (cd "$ROOT" && PYTHONPATH=src "$PY" -m harness.costs log "${CARGS[@]}") || true
   mkdir -p "$ROOT/data/runs/${SUMMARY_DIR:-nightly}" && cp "$S" "$ROOT/data/runs/${SUMMARY_DIR:-nightly}/"
-  # New report dirs only (the collector skips tickers already on main).
-  ( cd "$WORK/out" && for f in data/"$D"/*/report."$SLUG".md; do
-      t="$(basename "$(dirname "$f")")"
-      [[ -f "$WORK/ledger/$f" ]] || echo "$t"
-    done ) | sort > "$WORK/new-$D.txt"
+  # New report dirs only (the collector skips tickers already on main, including sealed shards).
+  "$PY" "$HERE/ledger_presence.py" unpublished --ledger "$WORK/ledger" --out "$WORK/out" --session "$D" --slug "$SLUG" > "$WORK/new-$D.txt"
   TOTAL=$(wc -l < "$WORK/new-$D.txt")
   log "$D: $TOTAL new reports"
   [[ "$TOTAL" -gt 0 ]] || continue
