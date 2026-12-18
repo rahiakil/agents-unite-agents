@@ -1319,3 +1319,4 @@ persona-wake-20261217T171300Z-gh50110285605-1,2026-12-17,2026-12-17T17:13:00Z,pe
 persona-wake-20261217T213020Z-gh50161727801-1,2026-12-17,2026-12-17T21:30:20Z,persona-wake,6,6,rule,rule,1745,670,2415,mixed,3,0.0,,141.2,402.5,0.0,0.0,,False,sessions 2026-12-17
 persona-wake-20261218T005807Z-gh50196891156-1,2026-12-17,2026-12-18T00:58:07Z,persona-wake,1,1,groq,qwen/qwen3.8-27b,547,117,664,provider,1,0.0,0.000228,26.1,664.0,0.0,0.0,0.0114,False,sessions 2026-12-17
 persona-wake-20261218T005807Z-gh50196891156-1,2026-12-17,2026-12-18T00:58:07Z,persona-wake,3,3,rule,rule,1926,545,2471,provider,3,0.0,,26.1,823.7,0.0,0.0,,False,sessions 2026-12-17
+nightly-script-2026-12-15-gh50243906461-1,2026-12-15,2026-12-18T07:00:14Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,254.3,0.0,0.0,0.0,,False,backfill=True headlines=2173 http_requests=1999 throttled=6
