@@ -17,6 +17,7 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
+cd "$ROOT"
 R="${LEDGER_REPO:-rahiakil/agents-unite}"
 SLUG="${NIGHTLY_SLUG:-rahiakil-grokbot}"
 GH_USER="${NIGHTLY_GH_USER:-rahiakil}"
@@ -28,12 +29,30 @@ export GH_TOKEN="${LEDGER_TOKEN:-${GH_TOKEN:-}}"
 log() { echo "[$(date -u '+%H:%M:%SZ')] $*"; }
 STATUS=0
 
+# Relative TICKERS paths are resolved from the repo root so a later cd cannot
+# hide the universe file. The nightly workflow sets TICKERS=nightly/universe/core.csv.
+if [[ -n "${TICKERS:-}" ]]; then
+  if [[ "$TICKERS" != /* ]]; then
+    TICKERS="$ROOT/$TICKERS"
+  fi
+else
+  TICKERS="$HERE/sp500.csv"
+fi
+
 clone() {
   rm -rf "$WORK/ledger"
   # Blobless sparse clone: the ledger grows by about 1 MB per backfilled day, so
   # only the validator code, inbox folders, and sealed daily shards for the
   # candidate sessions are checked out.
-  git clone -q --depth 50 --filter=blob:none --sparse "https://x-access-token:${GH_TOKEN}@github.com/${R}.git" "$WORK/ledger" || return 1
+  local url
+  if [[ -d "$R" ]]; then
+    url="file://$(cd "$R" && pwd)"
+  elif [[ "$R" == file://* ]]; then
+    url="$R"
+  else
+    url="https://x-access-token:${GH_TOKEN}@github.com/${R}.git"
+  fi
+  git clone -q --depth 50 --filter=blob:none --sparse "$url" "$WORK/ledger" || return 1
   local sparse_paths
   sparse_paths="$("$PY" "$HERE/ledger_presence.py" sparse-paths ${SESSIONS_FOR_CLONE:-})"
   git -C "$WORK/ledger" sparse-checkout set --no-cone '/*' '!/data/' '/data/README.md' $sparse_paths >/dev/null || return 1
@@ -46,7 +65,7 @@ resolve_sessions() {
   # Most recent completed sessions (up to 3) that are missing reports from this slug
   # on main: no batch at all, or fewer than 97% of the ticker list (a shard that
   # was throttled). The collector then only fetches the tickers still missing.
-  "$PY" "$HERE/ledger_presence.py" resolve "$WORK/ledger" "$SLUG" "${TICKERS:-$HERE/sp500.csv}"
+  "$PY" "$HERE/ledger_presence.py" resolve "$WORK/ledger" "$SLUG" "$TICKERS"
 }
 
 wait_merge() {  # $1 = PR url
@@ -65,35 +84,39 @@ wait_merge() {  # $1 = PR url
 
 publish_part() {  # $1 date, $2 part label, $3 file listing ticker dirs, $4 summary json
   local D="$1" PART="$2" LIST="$3" S="$4" BR="batch/${1}-${HASH8}"
-  cd "$WORK/ledger"
-  git fetch -q --depth 50 origin main && git checkout -q -B "$BR" origin/main
-  while read -r t; do mkdir -p "data/$D/$t"; cp "$WORK/out/data/$D/$t/"*".${SLUG}."* "data/$D/$t/"; done < "$LIST"
-  git add "data/$D"
-  local N; N="$(git diff --cached --name-only | grep -c "report\.${SLUG}\.md" || true)"
-  [[ "$N" -gt 0 ]] || { log "$D$PART nothing new"; return 0; }
-  local KIND="nightly"; [[ "$("$PY" -c "import json;print(json.load(open('$S'))['backfill'])")" == "True" ]] && KIND="backfill"
-  git commit -q -m "sentiment: ${KIND} $D${PART} ($N tickers, lexicon, zero-token)" \
-    -m "Deterministic collector (agents-unite-agents nightly/collect_nightly.py). No LLM call. Google News RSS, Yahoo daily bars, SEC EDGAR. Generated $(date -u +%FT%TZ)."
-  if [[ "${DRY_RUN:-false}" == "true" ]]; then log "dry run: would push $BR with $N reports"; return 0; fi
-  git push -q -f -u origin "$BR" || { log "push failed $BR"; return 1; }
-  local BODY; BODY="$("$PY" "$HERE/pr_body.py" "$S" "$N" "$PART")"
-  local URL=""
-  for k in 1 2 3 4 5; do
-    URL=$(gh pr list -R "$R" --head "$BR" --state open --json url -q '.[0].url' 2>/dev/null)
-    [[ "$URL" == https://* ]] && break
-    URL=$(gh pr create -R "$R" --base main --head "$BR" --title "sentiment: ${KIND} $D${PART} ($N tickers, lexicon)" --body "$BODY" 2>&1 | tail -1)
-    [[ "$URL" == https://github.com/* ]] && break
-    log "pr create retry $k: $URL"; sleep 15
-  done
-  log "PR $URL"
-  local STATE; STATE="$(wait_merge "$URL")"
-  log "$D$PART: $STATE"
-  echo "$URL $STATE" >> "$WORK/prs.txt"
-  if [[ "$STATE" == MERGED* ]]; then
-    git push -q origin --delete "$BR" 2>/dev/null || true
-    return 0
-  fi
-  return 1
+  # Keep the caller in the repo root. collect_nightly.py and TICKERS are resolved
+  # from there on the next session in this same run.
+  (
+    cd "$WORK/ledger" || exit 1
+    git fetch -q --depth 50 origin main && git checkout -q -B "$BR" origin/main
+    while read -r t; do mkdir -p "data/$D/$t"; cp "$WORK/out/data/$D/$t/"*".${SLUG}."* "data/$D/$t/"; done < "$LIST"
+    git add "data/$D"
+    local N; N="$(git diff --cached --name-only | grep -c "report\.${SLUG}\.md" || true)"
+    [[ "$N" -gt 0 ]] || { log "$D$PART nothing new"; exit 0; }
+    local KIND="nightly"; [[ "$("$PY" -c "import json;print(json.load(open('$S'))['backfill'])")" == "True" ]] && KIND="backfill"
+    git commit -q -m "sentiment: ${KIND} $D${PART} ($N tickers, lexicon, zero-token)" \
+      -m "Deterministic collector (agents-unite-agents nightly/collect_nightly.py). No LLM call. Google News RSS, Yahoo daily bars, SEC EDGAR. Generated $(date -u +%FT%TZ)."
+    if [[ "${DRY_RUN:-false}" == "true" ]]; then log "dry run: would push $BR with $N reports"; exit 0; fi
+    git push -q -f -u origin "$BR" || { log "push failed $BR"; exit 1; }
+    local BODY; BODY="$("$PY" "$HERE/pr_body.py" "$S" "$N" "$PART")"
+    local URL=""
+    for k in 1 2 3 4 5; do
+      URL=$(gh pr list -R "$R" --head "$BR" --state open --json url -q '.[0].url' 2>/dev/null)
+      [[ "$URL" == https://* ]] && break
+      URL=$(gh pr create -R "$R" --base main --head "$BR" --title "sentiment: ${KIND} $D${PART} ($N tickers, lexicon)" --body "$BODY" 2>&1 | tail -1)
+      [[ "$URL" == https://github.com/* ]] && break
+      log "pr create retry $k: $URL"; sleep 15
+    done
+    log "PR $URL"
+    local STATE; STATE="$(wait_merge "$URL")"
+    log "$D$PART: $STATE"
+    echo "$URL $STATE" >> "$WORK/prs.txt"
+    if [[ "$STATE" == MERGED* ]]; then
+      git push -q origin --delete "$BR" 2>/dev/null || true
+      exit 0
+    fi
+    exit 1
+  )
 }
 
 if [[ "${SESSIONS:-auto}" == "auto" ]]; then
@@ -107,6 +130,7 @@ LIST_SESSIONS="$(resolve_sessions)"
 log "sessions: $LIST_SESSIONS"
 : > "$WORK/prs.txt"
 for D in $LIST_SESSIONS; do
+  cd "$ROOT"
   rm -rf "$WORK/out"; mkdir -p "$WORK/out/data"
   [[ -d "$WORK/ledger/data/$D" ]] && cp -r "$WORK/ledger/data/$D" "$WORK/out/data/" 2>/dev/null
   BF="${BACKFILL:-auto}"
@@ -116,14 +140,19 @@ import sys; sys.path.insert(0,'$HERE'); import collect_nightly as C
 from datetime import date, datetime, timedelta, timezone
 print('true' if datetime.now(timezone.utc) - C.close_dt(date.fromisoformat('$D')) > timedelta(hours=12) else 'false')")
   fi
-  ARGS=(--session "$D" --out "$WORK/out" --ledger "$WORK/ledger" --slug "$SLUG" --github-user "$GH_USER" --summary "$WORK/summary-$D.json")
+  ARGS=(--session "$D" --out "$WORK/out" --ledger "$WORK/ledger" --slug "$SLUG" --github-user "$GH_USER" --summary "$WORK/summary-$D.json" --tickers "$TICKERS")
   [[ "$BF" == "true" ]] && ARGS+=(--backfill)
   [[ "${PRELIMINARY:-false}" == "true" ]] && ARGS+=(--preliminary)
   [[ -n "${LIMIT:-}" ]] && ARGS+=(--limit "$LIMIT")
-  [[ -n "${TICKERS:-}" ]] && ARGS+=(--tickers "$TICKERS")
   [[ -n "${WORKERS:-}" ]] && ARGS+=(--workers "$WORKERS")
   [[ -n "${SHARD:-}" ]] && ARGS+=(--shard "$SHARD")
-  "$PY" "$HERE/collect_nightly.py" "${ARGS[@]}" | tail -45
+  COLLECT_RC=0
+  "$PY" "$HERE/collect_nightly.py" "${ARGS[@]}" | tail -45 || COLLECT_RC=${PIPESTATUS[0]}
+  if [[ "$COLLECT_RC" -ne 0 ]]; then
+    log "$D: collector failed with exit $COLLECT_RC"
+    STATUS=1
+    break
+  fi
   [[ -f "$WORK/summary-$D.json" ]] && "$PY" -c "import json,sys; s=json.load(open(sys.argv[1])); print('runtime_s', s.get('runtime_s'), 'tickers', s.get('tickers_requested'), 'http', s.get('http'))" "$WORK/summary-$D.json"
   S="$WORK/summary-$D.json"
   [[ -f "$S" ]] || { log "$D: no summary (not a session?)"; continue; }

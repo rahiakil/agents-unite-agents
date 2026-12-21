@@ -3,13 +3,13 @@
   "as_of": "2026-12-16",
 <<<<<<< HEAD
 <<<<<<< HEAD
-  "generated_at": "2026-12-18T10:04:54Z",
+  "generated_at": "2026-12-19T17:37:24Z",
 =======
-  "generated_at": "2026-12-18T10:12:47Z",
->>>>>>> 55e7e3e (costs: nightly collection run)
+  "generated_at": "2026-12-19T17:44:52Z",
+>>>>>>> f0a8edf (costs: nightly collection run)
 =======
-  "generated_at": "2026-12-18T10:20:23Z",
->>>>>>> ad53228 (costs: nightly collection run)
+  "generated_at": "2026-12-19T17:52:24Z",
+>>>>>>> 28e5397 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
@@ -20,46 +20,46 @@
 <<<<<<< HEAD
   "tickers_written": 499,
   "skipped_thin": 0,
-  "preliminary": 22,
-  "headlines_kept": 2829,
-  "headlines_raw": 9524,
+  "preliminary": 27,
+  "headlines_kept": 2634,
+  "headlines_raw": 9119,
   "news_errors": 0,
   "sec_filings": 62,
   "sec_errors": 0,
-  "bullish": 62,
-  "bearish": 6,
-  "neutral": 409,
-  "avg_sentiment": 0.088,
+  "bullish": 56,
+  "bearish": 5,
+  "neutral": 411,
+  "avg_sentiment": 0.083,
 =======
   "tickers_written": 500,
   "skipped_thin": 0,
-  "preliminary": 35,
-  "headlines_kept": 2819,
-  "headlines_raw": 10198,
+  "preliminary": 39,
+  "headlines_kept": 2636,
+  "headlines_raw": 9721,
   "news_errors": 0,
   "sec_filings": 67,
   "sec_errors": 0,
-  "bullish": 47,
-  "bearish": 4,
-  "neutral": 414,
-  "avg_sentiment": 0.081,
->>>>>>> 55e7e3e (costs: nightly collection run)
+  "bullish": 51,
+  "bearish": 1,
+  "neutral": 409,
+  "avg_sentiment": 0.079,
+>>>>>>> f0a8edf (costs: nightly collection run)
 =======
   "tickers_requested": 505,
   "already_present": 0,
-  "tickers_written": 500,
+  "tickers_written": 499,
   "skipped_thin": 0,
-  "preliminary": 18,
-  "headlines_kept": 2938,
-  "headlines_raw": 9789,
+  "preliminary": 24,
+  "headlines_kept": 2725,
+  "headlines_raw": 9266,
   "news_errors": 0,
-  "sec_filings": 53,
+  "sec_filings": 52,
   "sec_errors": 0,
-  "bullish": 82,
-  "bearish": 3,
-  "neutral": 397,
-  "avg_sentiment": 0.105,
->>>>>>> ad53228 (costs: nightly collection run)
+  "bullish": 85,
+  "bearish": 2,
+  "neutral": 388,
+  "avg_sentiment": 0.108,
+>>>>>>> 28e5397 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 6974.0801,
@@ -96,13 +96,13 @@
   },
   "http": {
 <<<<<<< HEAD
-    "requests": 2006,
 <<<<<<< HEAD
+    "requests": 2005,
     "throttled": 9,
     "cache_hits": 505,
     "errors": 1
   },
-  "runtime_s": 276.0,
+  "runtime_s": 269.8,
   "llm_tokens": 0,
   "failures": [
     "TECH: price no bar for 2026-12-16",
@@ -113,11 +113,12 @@
     "LXP: price no bar for 2026-12-16",
     "PCRX: price no bar for 2026-12-16"
 =======
-    "throttled": 11,
+    "requests": 2000,
+    "throttled": 5,
     "cache_hits": 507,
     "errors": 1
   },
-  "runtime_s": 272.6,
+  "runtime_s": 260.7,
   "llm_tokens": 0,
   "failures": [
     "VAL: price no bar for 2026-12-16",
@@ -126,21 +127,22 @@
     "INDV: price no bar for 2026-12-16",
     "QRVO: price no bar for 2026-12-16",
     "RAMP: price no bar for 2026-12-16"
->>>>>>> 55e7e3e (costs: nightly collection run)
+>>>>>>> f0a8edf (costs: nightly collection run)
 =======
-    "requests": 2016,
-    "throttled": 9,
+    "requests": 2008,
+    "throttled": 1,
     "cache_hits": 505,
     "errors": 0
   },
-  "runtime_s": 261.4,
+  "runtime_s": 244.5,
   "llm_tokens": 0,
   "failures": [
     "AES: price no bar for 2026-12-16",
     "BLFS: price no bar for 2026-12-16",
     "CWEN.A: price no bar for 2026-12-16",
+    "IRDM: price incomplete",
     "LEG: price no bar for 2026-12-16",
     "OGN: price no bar for 2026-12-16"
->>>>>>> ad53228 (costs: nightly collection run)
+>>>>>>> 28e5397 (costs: nightly collection run)
   ]
 }
