@@ -81,23 +81,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/backfill data/runs
-          if git diff --cached --quiet; then
-            echo "Nothing to commit."
-            exit 0
-          fi
-          git commit -q -m "backfill: progress $(python3 -c "import json;p=json.load(open('data/backfill/progress.json'));print(p['cursor'], p['status'])")"
-          for i in 1 2 3 4 5; do
-            if git pull -q --rebase origin "${GITHUB_REF_NAME}"; then
-              git push -q && exit 0
-            fi
-            PYTHONPATH=src python3 -m harness.costs rebuild
-            git add data/runs
-            GIT_EDITOR=true git rebase --continue || true
-            sleep $((i * 5))
-          done
-          echo "progress push failed"
-          exit 1
+          python3 nightly/commit_runs.py --paths data/backfill data/runs \
+            --message "backfill: progress $(python3 -c "import json;p=json.load(open('data/backfill/progress.json'));print(p['cursor'], p['status'])")"
 
       - name: Chain the next run
         if: success()
