@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "run_id": "persona-wake-20261222T225803Z-gh51191768909-1",
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22T22:58:03Z",
+      "harness": "persona-wake",
+      "tickers_requested": 1,
+      "tickers_written": 1,
+      "llm_provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "prompt_tokens": 587,
+      "completion_tokens": 117,
+      "total_tokens": 704,
+      "tokens_source": "provider",
+      "llm_calls": 1,
+      "est_cost_usd": 0.0,
+      "list_price_usd": 0.000158,
+      "runtime_s": 55.2,
+      "tokens_per_stock": 704.0,
+      "cost_per_stock": 0.0,
+      "cost_per_50_stocks": 0.0,
+      "list_cost_per_50_stocks": 0.0079,
+      "dry_run": false,
+      "notes": "sessions 2026-12-22"
+    },
+    {
+      "run_id": "persona-wake-20261222T225803Z-gh51191768909-1",
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22T22:58:03Z",
+      "harness": "persona-wake",
+      "tickers_requested": 7,
+      "tickers_written": 7,
+      "llm_provider": "rule",
+      "model": "rule",
+      "prompt_tokens": 1262,
+      "completion_tokens": 371,
+      "total_tokens": 1633,
+      "tokens_source": "mixed",
+      "llm_calls": 2,
+      "est_cost_usd": 0.0,
+      "list_price_usd": null,
+      "runtime_s": 55.2,
+      "tokens_per_stock": 233.3,
+      "cost_per_stock": 0.0,
+      "cost_per_50_stocks": 0.0,
+      "list_cost_per_50_stocks": null,
+      "dry_run": false,
+      "notes": "sessions 2026-12-22"
+    }
+  ]
+}
