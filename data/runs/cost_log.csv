@@ -1337,3 +1337,6 @@ persona-wake-20261222T022224Z-gh50953040248-1,2026-12-21,2026-12-22T02:22:24Z,pe
 persona-wake-20261222T175813Z-gh51129125200-1,2026-12-22,2026-12-22T17:58:13Z,persona-wake,1,1,groq,openai/gpt-oss-120b,609,201,810,provider,1,0.0,0.000212,43.6,810.0,0.0,0.0,0.0106,False,sessions 2026-12-22
 persona-wake-20261222T175813Z-gh51129125200-1,2026-12-22,2026-12-22T17:58:13Z,persona-wake,2,2,groq,openai/gpt-oss-20b,1257,366,1623,provider,2,0.0,0.000204,43.6,811.5,0.0,0.0,0.0051,False,sessions 2026-12-22
 persona-wake-20261222T175813Z-gh51129125200-1,2026-12-22,2026-12-22T17:58:13Z,persona-wake,6,6,rule,rule,1320,464,1784,mixed,2,0.0,,43.6,297.3,0.0,0.0,,False,sessions 2026-12-22
+nightly-script-2026-12-17-gh51154715927-1,2026-12-17,2026-12-22T19:58:59Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,255.2,0.0,0.0,0.0,,False,backfill=True headlines=2523 http_requests=2046 throttled=4
+nightly-script-2026-12-18-gh51154715927-1,2026-12-18,2026-12-22T20:05:58Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,255.5,0.0,0.0,0.0,,False,backfill=True headlines=2590 http_requests=559 throttled=6
+nightly-script-2026-12-21-gh51154715927-1,2026-12-21,2026-12-22T20:12:41Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,244.1,0.0,0.0,0.0,,False,backfill=True headlines=2132 http_requests=579 throttled=4
