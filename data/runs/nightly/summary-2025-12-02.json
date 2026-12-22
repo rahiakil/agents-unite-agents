@@ -1,65 +1,25 @@
 {
   "status": "ok",
   "as_of": "2025-12-02",
-<<<<<<< HEAD
-<<<<<<< HEAD
-  "generated_at": "2026-11-29T19:57:16Z",
-=======
-  "generated_at": "2026-11-29T20:05:57Z",
->>>>>>> 3befbd0 (costs: nightly collection run)
-=======
   "generated_at": "2026-11-29T20:11:47Z",
->>>>>>> 4f9da63 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": false,
-<<<<<<< HEAD
-  "tickers_requested": 506,
+  "tickers_requested": 1517,
   "already_present": 0,
-<<<<<<< HEAD
-  "tickers_written": 496,
+  "tickers_written": 1495,
   "skipped_thin": 0,
-  "preliminary": 436,
-  "headlines_kept": 133,
-  "headlines_raw": 1080,
+  "preliminary": 1290,
+  "headlines_kept": 425,
+  "headlines_raw": 3228,
   "news_errors": 1,
-  "sec_filings": 35,
+  "sec_filings": 110,
   "sec_errors": 0,
-  "bullish": 4,
+  "bullish": 6,
   "bearish": 1,
-  "neutral": 55,
-  "avg_sentiment": 0.027,
-=======
-  "tickers_written": 498,
-  "skipped_thin": 0,
-  "preliminary": 419,
-  "headlines_kept": 167,
-  "headlines_raw": 1063,
-  "news_errors": 0,
-  "sec_filings": 37,
-  "sec_errors": 0,
-  "bullish": 0,
-  "bearish": 0,
-  "neutral": 79,
-  "avg_sentiment": 0.024,
->>>>>>> 3befbd0 (costs: nightly collection run)
-=======
-  "tickers_requested": 505,
-  "already_present": 0,
-  "tickers_written": 501,
-  "skipped_thin": 0,
-  "preliminary": 435,
-  "headlines_kept": 125,
-  "headlines_raw": 1085,
-  "news_errors": 0,
-  "sec_filings": 38,
-  "sec_errors": 0,
-  "bullish": 2,
-  "bearish": 0,
-  "neutral": 64,
-  "avg_sentiment": 0.037,
->>>>>>> 4f9da63 (costs: nightly collection run)
+  "neutral": 198,
+  "avg_sentiment": 0.029,
   "market_context": {
     "S&P 500": {
       "close": 6829.3701,
@@ -95,14 +55,12 @@
     }
   },
   "http": {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "requests": 2400,
-    "throttled": 18,
-    "cache_hits": 505,
-    "errors": 10
+    "requests": 7366,
+    "throttled": 34,
+    "cache_hits": 1517,
+    "errors": 23
   },
-  "runtime_s": 498.6,
+  "runtime_s": 1140.1,
   "llm_tokens": 0,
   "failures": [
     "HONA: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
@@ -114,16 +72,7 @@
     "LXP: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "PCRX: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "VSNT: price no bar for 2025-12-02",
-    "ZD: news GET failed news.google.com: HTTP Error 503: Service Unavailable"
-=======
-    "requests": 2473,
-    "throttled": 7,
-    "cache_hits": 507,
-    "errors": 9
-  },
-  "runtime_s": 317.1,
-  "llm_tokens": 0,
-  "failures": [
+    "ZD: news GET failed news.google.com: HTTP Error 503: Service Unavailable",
     "FDXF: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "ACA: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "ADIG: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
@@ -131,21 +80,10 @@
     "MBGL: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "QRVO: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "RAMP: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
-    "VGNT: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request"
->>>>>>> 3befbd0 (costs: nightly collection run)
-=======
-    "requests": 2493,
-    "throttled": 9,
-    "cache_hits": 505,
-    "errors": 4
-  },
-  "runtime_s": 324.4,
-  "llm_tokens": 0,
-  "failures": [
+    "VGNT: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "BLFS: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "CWEN.A: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "LEG: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request",
     "MFP: price GET failed query1.finance.yahoo.com: HTTP Error 400: Bad Request"
->>>>>>> 4f9da63 (costs: nightly collection run)
   ]
 }
