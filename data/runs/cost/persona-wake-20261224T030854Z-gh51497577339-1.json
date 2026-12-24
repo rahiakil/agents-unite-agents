@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "run_id": "persona-wake-20261224T030854Z-gh51497577339-1",
+      "date": "2026-12-23",
+      "timestamp": "2026-12-24T03:08:54Z",
+      "harness": "persona-wake",
+      "tickers_requested": 1,
+      "tickers_written": 1,
+      "llm_provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_tokens": 591,
+      "completion_tokens": 86,
+      "total_tokens": 677,
+      "tokens_source": "provider",
+      "llm_calls": 1,
+      "est_cost_usd": 0.0,
+      "list_price_usd": 0.000222,
+      "runtime_s": 37.1,
+      "tokens_per_stock": 677.0,
+      "cost_per_stock": 0.0,
+      "cost_per_50_stocks": 0.0,
+      "list_cost_per_50_stocks": 0.0111,
+      "dry_run": false,
+      "notes": "sessions 2026-12-23"
+    }
+  ]
+}
