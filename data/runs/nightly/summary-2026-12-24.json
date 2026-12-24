@@ -1,13 +1,18 @@
 {
   "status": "ok",
   "as_of": "2026-12-24",
+<<<<<<< HEAD
   "generated_at": "2026-12-24T19:31:29Z",
+=======
+  "generated_at": "2026-12-24T19:39:13Z",
+>>>>>>> 2707099 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": false,
   "early_close": true,
   "tickers_requested": 506,
   "already_present": 0,
+<<<<<<< HEAD
   "tickers_written": 499,
   "skipped_thin": 0,
   "preliminary": 11,
@@ -20,6 +25,20 @@
   "bearish": 2,
   "neutral": 419,
   "avg_sentiment": 0.105,
+=======
+  "tickers_written": 500,
+  "skipped_thin": 0,
+  "preliminary": 14,
+  "headlines_kept": 2977,
+  "headlines_raw": 9325,
+  "news_errors": 0,
+  "sec_filings": 44,
+  "sec_errors": 0,
+  "bullish": 66,
+  "bearish": 2,
+  "neutral": 418,
+  "avg_sentiment": 0.108,
+>>>>>>> 2707099 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7430.9302,
@@ -42,8 +61,13 @@
       "change_pct": -5.485
     },
     "US 10y yield": {
+<<<<<<< HEAD
       "close": 5.03,
       "change_pct": 0.04
+=======
+      "close": 5.032,
+      "change_pct": 0.08
+>>>>>>> 2707099 (costs: nightly collection run)
     },
     "WTI crude": {
       "close": 80.93,
@@ -55,6 +79,7 @@
     }
   },
   "http": {
+<<<<<<< HEAD
     "requests": 1862,
     "throttled": 8,
     "cache_hits": 505,
@@ -70,5 +95,21 @@
     "ITGR: price no bar for 2026-12-24",
     "LXP: price no bar for 2026-12-24",
     "PCRX: price no bar for 2026-12-24"
+=======
+    "requests": 1933,
+    "throttled": 2,
+    "cache_hits": 507,
+    "errors": 1
+  },
+  "runtime_s": 249.0,
+  "llm_tokens": 0,
+  "failures": [
+    "VAL: price no bar for 2026-12-24",
+    "ACA: price no bar for 2026-12-24",
+    "DV: price no bar for 2026-12-24",
+    "INDV: price no bar for 2026-12-24",
+    "QRVO: price no bar for 2026-12-24",
+    "RAMP: price no bar for 2026-12-24"
+>>>>>>> 2707099 (costs: nightly collection run)
   ]
 }
