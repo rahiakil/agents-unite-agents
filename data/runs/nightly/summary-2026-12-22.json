@@ -1,13 +1,18 @@
 {
   "status": "ok",
   "as_of": "2026-12-22",
+<<<<<<< HEAD
   "generated_at": "2026-12-26T18:04:47Z",
+=======
+  "generated_at": "2026-12-26T18:26:09Z",
+>>>>>>> 178ffef (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": false,
   "tickers_requested": 506,
   "already_present": 0,
+<<<<<<< HEAD
   "tickers_written": 499,
   "skipped_thin": 0,
   "preliminary": 55,
@@ -20,6 +25,20 @@
   "bearish": 1,
   "neutral": 392,
   "avg_sentiment": 0.084,
+=======
+  "tickers_written": 500,
+  "skipped_thin": 0,
+  "preliminary": 51,
+  "headlines_kept": 2030,
+  "headlines_raw": 8477,
+  "news_errors": 0,
+  "sec_filings": 33,
+  "sec_errors": 0,
+  "bullish": 52,
+  "bearish": 2,
+  "neutral": 395,
+  "avg_sentiment": 0.09,
+>>>>>>> 178ffef (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7318.0698,
@@ -55,6 +74,7 @@
     }
   },
   "http": {
+<<<<<<< HEAD
     "requests": 1986,
     "throttled": 6,
     "cache_hits": 505,
@@ -70,5 +90,21 @@
     "ITGR: price no bar for 2026-12-22",
     "LXP: price no bar for 2026-12-22",
     "PCRX: price no bar for 2026-12-22"
+=======
+    "requests": 2081,
+    "throttled": 3,
+    "cache_hits": 507,
+    "errors": 1
+  },
+  "runtime_s": 256.6,
+  "llm_tokens": 0,
+  "failures": [
+    "VAL: price no bar for 2026-12-22",
+    "ACA: price no bar for 2026-12-22",
+    "DV: price no bar for 2026-12-22",
+    "INDV: price no bar for 2026-12-22",
+    "QRVO: price no bar for 2026-12-22",
+    "RAMP: price no bar for 2026-12-22"
+>>>>>>> 178ffef (costs: nightly collection run)
   ]
 }
