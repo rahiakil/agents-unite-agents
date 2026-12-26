@@ -746,6 +746,8 @@ def run(args) -> dict:
         summ = {"status": "throttled", "as_of": d.isoformat(), "tickers_requested": len(uni), "news_errors": news_err,
                 "http": dict(STATS), "runtime_s": round(time.time() - t0, 1), "llm_tokens": 0,
                 "failures": [f"{r['ticker']}: news {r['news_stats']['error'][:80]}" for r in recs if r["news_stats"]["error"]][:20]}
+        if args.shard:
+            summ["shard"] = args.shard
         if args.summary:
             Path(args.summary).parent.mkdir(parents=True, exist_ok=True)
             Path(args.summary).write_text(json.dumps(summ, indent=2) + "\n")
@@ -788,6 +790,8 @@ def run(args) -> dict:
             "neutral": sum(1 for s in scores if -0.25 < s < 0.25),
             "avg_sentiment": round(sum(scores) / max(1, len(scores)), 3), "market_context": mc,
             "http": dict(STATS), "runtime_s": round(time.time() - t0, 1), "llm_tokens": 0, "failures": failures}
+    if args.shard:
+        summ["shard"] = args.shard
     if args.summary:
         Path(args.summary).parent.mkdir(parents=True, exist_ok=True)
         Path(args.summary).write_text(json.dumps(summ, indent=2) + "\n")

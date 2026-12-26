@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 1302 runs, 612,039 stock reports written, 97h 34m recorded runtime, 171,810 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 1461 runs, 688,966 stock reports written, 109h 16m recorded runtime, 171,810 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -13,7 +13,7 @@ All time: 1302 runs, 612,039 stock reports written, 97h 34m recorded runtime, 17
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
 | nightly-backfill | 1234 | 607,941 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
-| nightly-script | 3 | 1,467 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 256 |
+| nightly-script | 162 | 78,394 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 265 |
 | persona-wake | 42 | 339 | 171,810 | 507 | $0.0000 | $0.0127 | $0.0000 | 199 |
 
 ## By day and harness
@@ -21,25 +21,45 @@ All time: 1302 runs, 612,039 stock reports written, 97h 34m recorded runtime, 17
 | Day | Harness | Runs | Stocks written | Tokens | Est cost | List price | Cost/50 stocks |
 |---|---|---|---|---|---|---|---|
 | 2026-12-24 | persona-wake | 3 | 18 | 10,241 | $0.0000 | $0.0010 | $0.0000 |
+| 2026-12-24 | nightly-script | 6 | 2,994 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-23 | persona-wake | 3 | 18 | 9,529 | $0.0000 | $0.0009 | $0.0000 |
+| 2026-12-23 | nightly-script | 6 | 2,990 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-22 | persona-wake | 3 | 18 | 7,234 | $0.0000 | $0.0006 | $0.0000 |
+| 2026-12-22 | nightly-script | 6 | 2,996 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-21 | persona-wake | 2 | 18 | 7,897 | $0.0000 | $0.0006 | $0.0000 |
+| 2026-12-21 | nightly-script | 9 | 4,491 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-18 | persona-wake | 3 | 18 | 11,940 | $0.0000 | $0.0014 | $0.0000 |
+| 2026-12-18 | nightly-script | 12 | 5,989 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-17 | persona-wake | 3 | 18 | 10,337 | $0.0000 | $0.0005 | $0.0000 |
+| 2026-12-17 | nightly-script | 9 | 4,492 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-16 | persona-wake | 2 | 18 | 10,972 | $0.0000 | $0.0006 | $0.0000 |
+| 2026-12-16 | nightly-script | 12 | 5,994 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-15 | persona-wake | 1 | 18 | 10,903 | $0.0000 | $0.0008 | $0.0000 |
+| 2026-12-15 | nightly-script | 12 | 5,996 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-14 | persona-wake | 1 | 18 | 8,603 | $0.0000 | $0.0002 | $0.0000 |
+| 2026-12-14 | nightly-script | 9 | 4,497 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-11 | persona-wake | 1 | 18 | 8,488 | $0.0000 | $0.0012 | $0.0000 |
+| 2026-12-11 | nightly-script | 9 | 4,497 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-10 | persona-wake | 1 | 18 | 10,814 | $0.0000 | $0.0006 | $0.0000 |
+| 2026-12-10 | nightly-script | 9 | 4,498 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-09 | persona-wake | 1 | 18 | 10,829 | $0.0000 | $0.0006 | $0.0000 |
+| 2026-12-09 | nightly-script | 12 | 5,998 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-08 | persona-wake | 1 | 16 | 9,362 | $0.0000 | $0.0007 | $0.0000 |
+| 2026-12-08 | nightly-script | 9 | 4,503 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-07 | persona-wake | 1 | 18 | 11,511 | $0.0000 | $0.0007 | $0.0000 |
+| 2026-12-07 | nightly-script | 6 | 2,977 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-04 | persona-wake | 1 | 13 | 7,638 | $0.0000 | $0.0005 | $0.0000 |
+| 2026-12-04 | nightly-script | 9 | 4,502 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2026-12-03 | nightly-script | 9 | 3,001 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2026-12-02 | nightly-script | 3 | 1,501 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2026-12-01 | nightly-script | 3 | 1,503 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-30 | persona-wake | 1 | 18 | 11,548 | $0.0000 | $0.0007 | $0.0000 |
+| 2026-11-30 | nightly-script | 3 | 1,501 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-27 | persona-wake | 5 | 36 | 13,964 | $0.0000 | $0.0011 | $0.0000 |
-| 2026-11-27 | nightly-script | 1 | 501 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2026-11-27 | nightly-script | 4 | 1,505 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-27 | nightly-backfill | 1 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-26 | persona-wake | 4 | 18 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2026-11-25 | nightly-script | 3 | 1,003 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-25 | nightly-backfill | 1 | 402 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-11-25 | grokbot-routine | 1 | 100 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 |
 | 2026-11-24 | persona-wake | 1 | 1 | 0 | $0.0000 | $0.0000 | $0.0000 |
