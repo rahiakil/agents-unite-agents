@@ -718,7 +718,11 @@ def run(args) -> dict:
         i, n = (int(x) for x in args.shard.split("/"))
         uni = [u for k, u in enumerate(uni) if k % n == i]
     out_root = Path(args.out)
-    todo = [u for u in uni if not (out_root / "data" / d.isoformat() / u["ticker"] / f"report.{args.slug}.md").exists()]
+    sys.path.insert(0, str(HERE))
+    import ledger_presence as LP  # noqa: E402
+    ledger_root = Path(args.ledger) if getattr(args, "ledger", "") else None
+    missing = set(LP.missing_universe_tickers([u["ticker"] for u in uni], d.isoformat(), args.slug, out_root, ledger_root))
+    todo = [u for u in uni if u["ticker"] in missing]
     log(f"session {d}: {len(uni)} tickers, {len(uni) - len(todo)} already present, {len(todo)} to collect")
     gen_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -804,6 +808,7 @@ def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--session", default="auto", help="YYYY-MM-DD or auto")
     ap.add_argument("--out", required=True, help="ledger checkout to write data/DATE/TICKER/ into")
+    ap.add_argument("--ledger", default="", help="optional ledger checkout used to skip tickers already sealed on main")
     ap.add_argument("--tickers", default=str(HERE / "sp500.csv"))
     ap.add_argument("--aliases", default=str(HERE / "aliases.json"))
     ap.add_argument("--github-user", default="rahiakil")

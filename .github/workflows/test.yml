@@ -20,8 +20,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install test dependencies
+        run: pip install pytest vaderSentiment==3.3.2
+
       - name: Unit tests
         env:
           LEDGER_ROOT: ${{ github.workspace }}/.cache/ledger
           PYTHONPATH: src
-        run: python3 -m unittest discover -s tests -v
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m pytest tests -v
