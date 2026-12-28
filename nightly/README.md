@@ -43,6 +43,12 @@ auto-merge. Run it by hand from the Actions tab with `sessions` set to dates.
 Every run appends a row to `data/runs/` (see `src/harness/costs.py`), and the
 Cost page workflow publishes it to GitHub Pages.
 
+Each nightly shard writes `data/runs/nightly/summary-YYYY-MM-DD.shard-I.json`
+and rebuilds `summary-YYYY-MM-DD.json` from every shard file for that session.
+Cost rows use a run id that includes the shard index, so the three shards never
+overwrite one JSON file. The publish step refuses to commit conflict markers or
+invalid JSON.
+
 ## History backfill
 
 `backfill_history.py` and `.github/workflows/backfill.yml` walk NYSE sessions

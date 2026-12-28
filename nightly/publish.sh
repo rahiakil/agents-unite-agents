@@ -176,11 +176,20 @@ print('true' if datetime.now(timezone.utc) - C.close_dt(date.fromisoformat('$D')
     break
   fi
   # Cost row: lexicon only, zero tokens. Logged even when publishing fails.
+  # Shard jobs share GITHUB_RUN_ID, so the run id must include the shard index.
   CARGS=(--harness "${COST_HARNESS:-nightly-script}" --provider lexicon --model lexicon-vader-fin-v1 --from-summary "$S")
   [[ "${DRY_RUN:-false}" == "true" ]] && CARGS+=(--dry-run)
-  [[ -n "${GITHUB_RUN_ID:-}" ]] && CARGS+=(--run-id "${COST_HARNESS:-nightly-script}-$D-gh${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT:-1}")
+  if [[ -n "${GITHUB_RUN_ID:-}" ]]; then
+    RUN_ID="${COST_HARNESS:-nightly-script}-$D-gh${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT:-1}"
+    [[ -n "${SHARD:-}" ]] && RUN_ID="${RUN_ID}-shard-${SHARD%%/*}"
+    CARGS+=(--run-id "$RUN_ID")
+  fi
   (cd "$ROOT" && PYTHONPATH=src "$PY" -m harness.costs log "${CARGS[@]}") || true
-  mkdir -p "$ROOT/data/runs/${SUMMARY_DIR:-nightly}" && cp "$S" "$ROOT/data/runs/${SUMMARY_DIR:-nightly}/"
+  SUMMARY_DEST="$ROOT/data/runs/${SUMMARY_DIR:-nightly}"
+  mkdir -p "$SUMMARY_DEST"
+  PUBLISH_ARGS=(publish --src "$S" --dir "$SUMMARY_DEST")
+  [[ -n "${SHARD:-}" ]] && PUBLISH_ARGS+=(--shard "$SHARD")
+  "$PY" "$HERE/summaries.py" "${PUBLISH_ARGS[@]}"
   # New report dirs only (the collector skips tickers already on main).
   ( cd "$WORK/out" && for f in data/"$D"/*/report."$SLUG".md; do
       t="$(basename "$(dirname "$f")")"
