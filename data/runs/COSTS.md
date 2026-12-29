@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 1307 runs, 613,067 stock reports written, 97h 49m recorded runtime, 188,457 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 1306 runs, 612,567 stock reports written, 97h 45m recorded runtime, 188,457 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -13,7 +13,7 @@ All time: 1307 runs, 613,067 stock reports written, 97h 49m recorded runtime, 18
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
 | nightly-backfill | 1234 | 607,941 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
-| nightly-script | 5 | 2,466 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 252 |
+| nightly-script | 4 | 1,966 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 254 |
 | persona-wake | 45 | 368 | 188,457 | 512 | $0.0000 | $0.0138 | $0.0000 | 194 |
 
 ## By day and harness
@@ -21,7 +21,6 @@ All time: 1307 runs, 613,067 stock reports written, 97h 49m recorded runtime, 18
 | Day | Harness | Runs | Stocks written | Tokens | Est cost | List price | Cost/50 stocks |
 |---|---|---|---|---|---|---|---|
 | 2026-12-29 | persona-wake | 1 | 11 | 5,510 | $0.0000 | $0.0003 | $0.0000 |
-| 2026-12-29 | nightly-script | 1 | 500 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-28 | persona-wake | 2 | 18 | 11,137 | $0.0000 | $0.0008 | $0.0000 |
 | 2026-12-24 | persona-wake | 3 | 18 | 10,241 | $0.0000 | $0.0010 | $0.0000 |
 | 2026-12-23 | persona-wake | 3 | 18 | 9,529 | $0.0000 | $0.0009 | $0.0000 |

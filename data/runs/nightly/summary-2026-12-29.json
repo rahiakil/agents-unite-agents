@@ -1,11 +1,16 @@
 {
   "status": "ok",
   "as_of": "2026-12-29",
+<<<<<<< HEAD
   "generated_at": "2026-12-29T21:21:42Z",
+=======
+  "generated_at": "2026-12-29T21:43:07Z",
+>>>>>>> 874a6e0 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": false,
   "early_close": false,
+<<<<<<< HEAD
   "tickers_requested": 506,
   "already_present": 0,
   "tickers_written": 500,
@@ -20,6 +25,22 @@
   "bearish": 2,
   "neutral": 333,
   "avg_sentiment": 0.083,
+=======
+  "tickers_requested": 505,
+  "already_present": 0,
+  "tickers_written": 498,
+  "skipped_thin": 0,
+  "preliminary": 116,
+  "headlines_kept": 1525,
+  "headlines_raw": 5819,
+  "news_errors": 0,
+  "sec_filings": 8,
+  "sec_errors": 0,
+  "bullish": 39,
+  "bearish": 1,
+  "neutral": 342,
+  "avg_sentiment": 0.087,
+>>>>>>> 874a6e0 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7393.3999,
@@ -34,8 +55,13 @@
       "change_pct": -0.051
     },
     "Russell 2000": {
+<<<<<<< HEAD
       "close": 2686.5852,
       "change_pct": -0.208
+=======
+      "close": 2686.3296,
+      "change_pct": -0.218
+>>>>>>> 874a6e0 (costs: nightly collection run)
     },
     "VIX": {
       "close": 15.55,
@@ -46,6 +72,7 @@
       "change_pct": 0.556
     },
     "WTI crude": {
+<<<<<<< HEAD
       "close": 78.78,
       "change_pct": -1.389
     },
@@ -69,5 +96,31 @@
     "INDV: price no bar for 2026-12-29",
     "QRVO: price no bar for 2026-12-29",
     "RAMP: price no bar for 2026-12-29"
+=======
+      "close": 78.71,
+      "change_pct": -1.477
+    },
+    "Gold": {
+      "close": 3553.3,
+      "change_pct": -1.382
+    }
+  },
+  "http": {
+    "requests": 532,
+    "throttled": 15,
+    "cache_hits": 1630,
+    "errors": 0
+  },
+  "runtime_s": 261.7,
+  "llm_tokens": 0,
+  "failures": [
+    "AES: price no bar for 2026-12-29",
+    "BLFS: price no bar for 2026-12-29",
+    "CWEN.A: price no bar for 2026-12-29",
+    "IRDM: price no bar for 2026-12-29",
+    "LEG: price no bar for 2026-12-29",
+    "MKTX: price no bar for 2026-12-29",
+    "OGN: price no bar for 2026-12-29"
+>>>>>>> 874a6e0 (costs: nightly collection run)
   ]
 }
