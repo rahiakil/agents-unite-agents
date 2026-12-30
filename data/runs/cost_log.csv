@@ -1368,3 +1368,6 @@ nightly-script-2026-12-23-gh52610361648-1,2026-12-23,2026-12-29T20:50:47Z,nightl
 persona-wake-20261230T002427Z-gh52645096814-1,2026-12-29,2026-12-30T00:24:27Z,persona-wake,1,1,groq,openai/gpt-oss-120b,619,157,776,provider,1,0.0,0.000187,58.5,776.0,0.0,0.0,0.0093,False,sessions 2026-12-29
 persona-wake-20261230T002427Z-gh52645096814-1,2026-12-29,2026-12-30T00:24:27Z,persona-wake,6,6,rule,rule,2393,735,3128,mixed,4,0.0,,58.5,521.3,0.0,0.0,,False,sessions 2026-12-29
 nightly-script-2026-12-29-gh52709887015-1,2026-12-29,2026-12-30T08:19:35Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,274.2,0.0,0.0,0.0,,False,backfill=False headlines=1698 http_requests=1686 throttled=16
+persona-wake-20261230T183203Z-gh52812184890-1,2026-12-30,2026-12-30T18:32:03Z,persona-wake,1,1,groq,openai/gpt-oss-120b,599,138,737,provider,1,0.0,0.000173,180.8,737.0,0.0,0.0,0.0086,False,sessions 2026-12-30
+persona-wake-20261230T183203Z-gh52812184890-1,2026-12-30,2026-12-30T18:32:03Z,persona-wake,1,1,groq,openai/gpt-oss-20b,627,144,771,provider,1,0.0,9e-05,180.8,771.0,0.0,0.0,0.0045,False,sessions 2026-12-30
+persona-wake-20261230T183203Z-gh52812184890-1,2026-12-30,2026-12-30T18:32:03Z,persona-wake,9,9,rule,rule,4232,1444,5676,mixed,7,0.0,,180.8,630.7,0.0,0.0,,False,sessions 2026-12-30
