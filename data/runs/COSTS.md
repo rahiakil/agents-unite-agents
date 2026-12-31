@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 1310 runs, 613,091 stock reports written, 98h 2m recorded runtime, 203,085 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 1311 runs, 613,590 stock reports written, 98h 6m recorded runtime, 203,085 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -13,7 +13,7 @@ All time: 1310 runs, 613,091 stock reports written, 98h 2m recorded runtime, 203
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
 | nightly-backfill | 1234 | 607,941 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
-| nightly-script | 5 | 2,465 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 258 |
+| nightly-script | 6 | 2,964 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 259 |
 | persona-wake | 48 | 393 | 203,085 | 517 | $0.0000 | $0.0146 | $0.0000 | 198 |
 
 ## By day and harness
@@ -21,6 +21,7 @@ All time: 1310 runs, 613,091 stock reports written, 98h 2m recorded runtime, 203
 | Day | Harness | Runs | Stocks written | Tokens | Est cost | List price | Cost/50 stocks |
 |---|---|---|---|---|---|---|---|
 | 2026-12-30 | persona-wake | 2 | 18 | 10,724 | $0.0000 | $0.0006 | $0.0000 |
+| 2026-12-30 | nightly-script | 1 | 499 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-29 | persona-wake | 2 | 18 | 9,414 | $0.0000 | $0.0005 | $0.0000 |
 | 2026-12-29 | nightly-script | 1 | 499 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-28 | persona-wake | 2 | 18 | 11,137 | $0.0000 | $0.0008 | $0.0000 |
