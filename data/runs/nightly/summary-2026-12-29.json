@@ -1,7 +1,11 @@
 {
   "status": "ok",
   "as_of": "2026-12-29",
+<<<<<<< HEAD
   "generated_at": "2026-12-31T20:38:38Z",
+=======
+  "generated_at": "2026-12-31T20:58:45Z",
+>>>>>>> fc9a7b5 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
@@ -10,6 +14,7 @@
   "already_present": 0,
   "tickers_written": 499,
   "skipped_thin": 0,
+<<<<<<< HEAD
   "preliminary": 95,
   "headlines_kept": 1712,
   "headlines_raw": 6416,
@@ -20,6 +25,18 @@
   "bearish": 3,
   "neutral": 361,
   "avg_sentiment": 0.075,
+=======
+  "preliminary": 114,
+  "headlines_kept": 1708,
+  "headlines_raw": 6915,
+  "news_errors": 1,
+  "sec_filings": 14,
+  "sec_errors": 0,
+  "bullish": 41,
+  "bearish": 1,
+  "neutral": 343,
+  "avg_sentiment": 0.08,
+>>>>>>> fc9a7b5 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7393.3999,
@@ -55,6 +72,7 @@
     }
   },
   "http": {
+<<<<<<< HEAD
     "requests": 542,
     "throttled": 6,
     "cache_hits": 1639,
@@ -70,5 +88,22 @@
     "ITGR: price no bar for 2026-12-29",
     "LXP: price no bar for 2026-12-29",
     "PCRX: price no bar for 2026-12-29"
+=======
+    "requests": 553,
+    "throttled": 14,
+    "cache_hits": 1698,
+    "errors": 2
+  },
+  "runtime_s": 290.2,
+  "llm_tokens": 0,
+  "failures": [
+    "YUM: news GET failed news.google.com: HTTP Error 404: Not Found",
+    "VAL: price no bar for 2026-12-29",
+    "ACA: price no bar for 2026-12-29",
+    "DV: price no bar for 2026-12-29",
+    "INDV: price no bar for 2026-12-29",
+    "QRVO: price no bar for 2026-12-29",
+    "RAMP: price no bar for 2026-12-29"
+>>>>>>> fc9a7b5 (costs: nightly collection run)
   ]
 }
