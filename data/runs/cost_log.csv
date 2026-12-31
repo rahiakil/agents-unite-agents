@@ -1374,4 +1374,3 @@ persona-wake-20261230T183203Z-gh52812184890-1,2026-12-30,2026-12-30T18:32:03Z,pe
 persona-wake-20261230T235841Z-gh52866120293-1,2026-12-30,2026-12-30T23:58:41Z,persona-wake,1,1,groq,openai/gpt-oss-120b,547,171,718,provider,1,0.0,0.000185,38.2,718.0,0.0,0.0,0.0092,False,sessions 2026-12-30
 persona-wake-20261230T235841Z-gh52866120293-1,2026-12-30,2026-12-30T23:58:41Z,persona-wake,1,1,groq,qwen/qwen3.8-27b,490,95,585,provider,1,0.0,0.000198,38.2,585.0,0.0,0.0,0.0099,False,sessions 2026-12-30
 persona-wake-20261230T235841Z-gh52866120293-1,2026-12-30,2026-12-30T23:58:41Z,persona-wake,5,5,rule,rule,1695,542,2237,mixed,3,0.0,,38.2,447.4,0.0,0.0,,False,sessions 2026-12-30
-nightly-script-2026-12-30-gh52929842615-1,2026-12-30,2026-12-31T08:20:57Z,nightly-script,506,499,lexicon,lexicon-vader-fin-v1,0,0,0,none,0,0.0,,264.2,0.0,0.0,0.0,,False,backfill=False headlines=2156 http_requests=1657 throttled=8
