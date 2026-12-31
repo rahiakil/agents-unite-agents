@@ -2,16 +2,21 @@
   "status": "ok",
   "as_of": "2026-12-29",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "generated_at": "2026-12-31T20:38:38Z",
 =======
   "generated_at": "2026-12-31T20:58:45Z",
 >>>>>>> fc9a7b5 (costs: nightly collection run)
+=======
+  "generated_at": "2026-12-31T21:14:05Z",
+>>>>>>> c9d69c9 (costs: nightly collection run)
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": true,
   "early_close": false,
   "tickers_requested": 506,
   "already_present": 0,
+<<<<<<< HEAD
   "tickers_written": 499,
   "skipped_thin": 0,
 <<<<<<< HEAD
@@ -37,6 +42,20 @@
   "neutral": 343,
   "avg_sentiment": 0.08,
 >>>>>>> fc9a7b5 (costs: nightly collection run)
+=======
+  "tickers_written": 498,
+  "skipped_thin": 0,
+  "preliminary": 112,
+  "headlines_kept": 1584,
+  "headlines_raw": 6229,
+  "news_errors": 0,
+  "sec_filings": 8,
+  "sec_errors": 0,
+  "bullish": 37,
+  "bearish": 1,
+  "neutral": 348,
+  "avg_sentiment": 0.09,
+>>>>>>> c9d69c9 (costs: nightly collection run)
   "market_context": {
     "S&P 500": {
       "close": 7393.3999,
@@ -73,6 +92,7 @@
   },
   "http": {
 <<<<<<< HEAD
+<<<<<<< HEAD
     "requests": 542,
     "throttled": 6,
     "cache_hits": 1639,
@@ -105,5 +125,22 @@
     "QRVO: price no bar for 2026-12-29",
     "RAMP: price no bar for 2026-12-29"
 >>>>>>> fc9a7b5 (costs: nightly collection run)
+=======
+    "requests": 1665,
+    "throttled": 9,
+    "cache_hits": 505,
+    "errors": 0
+  },
+  "runtime_s": 251.6,
+  "llm_tokens": 0,
+  "failures": [
+    "AES: price no bar for 2026-12-29",
+    "BLFS: price no bar for 2026-12-29",
+    "CWEN.A: price no bar for 2026-12-29",
+    "IRDM: price no bar for 2026-12-29",
+    "LEG: price no bar for 2026-12-29",
+    "MKTX: price no bar for 2026-12-29",
+    "OGN: price no bar for 2026-12-29"
+>>>>>>> c9d69c9 (costs: nightly collection run)
   ]
 }
