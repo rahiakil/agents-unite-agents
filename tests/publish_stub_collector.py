@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--session", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--ledger", default="")
     ap.add_argument("--tickers", required=True)
     ap.add_argument("--summary")
     ap.add_argument("--slug", default="rahiakil-grokbot")

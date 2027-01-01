@@ -36,7 +36,11 @@ PT in winter), with catch-up runs at 03:45 and 13:15 UTC because Actions drops
 some scheduled runs. Each run collects the most recent completed sessions
 (up to three) that have no batch from this contributor on the ledger yet, skips
 NYSE holidays, and lands one `batch/DATE-5cd8be5d` PR per session with
-auto-merge. Run it by hand from the Actions tab with `sessions` set to dates.
+auto-merge. Coverage counts both inbox files (`data/DATE/TICKER/report.<slug>.md`)
+and sealed daily shards (`data/days/YYYY/MM/DD.jsonl.gz` and later
+`data/days/YYYY/MM/DD/pNNNN.jsonl.gz` parts), so a session already compacted
+on the ledger is not collected again. Run it by hand from the Actions tab with
+`sessions` set to dates.
 
 ## Cost log
 
