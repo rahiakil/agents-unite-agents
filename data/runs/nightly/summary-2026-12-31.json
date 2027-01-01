@@ -1,32 +1,32 @@
 {
   "status": "ok",
   "as_of": "2026-12-31",
-  "generated_at": "2026-12-31T21:28:11Z",
+  "generated_at": "2027-01-01T08:42:42Z",
   "harness": "agents-unite-nightly-script",
   "method": "lexicon-vader-fin-v1+nightly-script-v1",
   "backfill": false,
   "early_close": false,
-  "tickers_requested": 505,
+  "tickers_requested": 506,
   "already_present": 0,
-  "tickers_written": 498,
+  "tickers_written": 499,
   "skipped_thin": 0,
-  "preliminary": 29,
-  "headlines_kept": 2403,
-  "headlines_raw": 7471,
+  "preliminary": 27,
+  "headlines_kept": 2564,
+  "headlines_raw": 7960,
   "news_errors": 0,
-  "sec_filings": 11,
+  "sec_filings": 23,
   "sec_errors": 0,
-  "bullish": 56,
-  "bearish": 0,
-  "neutral": 413,
-  "avg_sentiment": 0.088,
+  "bullish": 50,
+  "bearish": 3,
+  "neutral": 419,
+  "avg_sentiment": 0.079,
   "market_context": {
     "S&P 500": {
       "close": 7265.6099,
       "change_pct": -0.898
     },
     "Nasdaq Composite": {
-      "close": 24493.168,
+      "close": 24493.1699,
       "change_pct": -0.957
     },
     "Dow Jones": {
@@ -34,41 +34,41 @@
       "change_pct": -0.884
     },
     "Russell 2000": {
-      "close": 2621.4421,
+      "close": 2621.4399,
       "change_pct": -0.897
     },
     "VIX": {
-      "close": 17.61,
-      "change_pct": 4.697
+      "close": 17.69,
+      "change_pct": 5.172
     },
     "US 10y yield": {
       "close": 5.2,
       "change_pct": 2.848
     },
     "WTI crude": {
-      "close": 80.63,
-      "change_pct": 5.592
+      "close": 80.87,
+      "change_pct": 5.906
     },
     "Gold": {
-      "close": 3584.8,
-      "change_pct": 1.449
+      "close": 3596.7,
+      "change_pct": 1.786
     }
   },
   "http": {
-    "requests": 523,
-    "throttled": 16,
-    "cache_hits": 1581,
-    "errors": 0
+    "requests": 1642,
+    "throttled": 3,
+    "cache_hits": 505,
+    "errors": 1
   },
-  "runtime_s": 267.3,
+  "runtime_s": 246.7,
   "llm_tokens": 0,
   "failures": [
-    "AES: price no bar for 2026-12-31",
-    "BLFS: price no bar for 2026-12-31",
-    "CWEN.A: price no bar for 2026-12-31",
-    "IRDM: price no bar for 2026-12-31",
-    "LEG: price no bar for 2026-12-31",
-    "MKTX: price no bar for 2026-12-31",
-    "OGN: price no bar for 2026-12-31"
+    "TECH: price no bar for 2026-12-31",
+    "TCBI: price no bar for 2026-12-31",
+    "HLX: price no bar for 2026-12-31",
+    "HZO: price no bar for 2026-12-31",
+    "ITGR: price no bar for 2026-12-31",
+    "LXP: price no bar for 2026-12-31",
+    "PCRX: price no bar for 2026-12-31"
   ]
 }
