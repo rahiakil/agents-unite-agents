@@ -4,7 +4,7 @@ Rebuilt by `python -m harness.costs rebuild` after every collector run. Raw rows
 
 `est cost` is what was actually spent (0 for the lexicon script and free tiers). `list price` prices the same tokens at the provider's published rate. Rows with `tokens_source: estimated` used 4 characters per token.
 
-All time: 1314 runs, 614,106 stock reports written, 98h 15m recorded runtime, 213,450 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
+All time: 1313 runs, 613,607 stock reports written, 98h 10m recorded runtime, 213,450 recorded LLM tokens, est cost $0.0000, $0.0000 per 50 stocks. A zero token or dollar total is expected for the lexicon script and free tiers; it does not mean the collector did nothing.
 
 ## By harness
 
@@ -13,7 +13,7 @@ All time: 1314 runs, 614,106 stock reports written, 98h 15m recorded runtime, 21
 | grokbot-backfill | 21 | 2,092 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 78 |
 | grokbot-routine | 2 | 200 | 0 | 0 | $0.0000 +unpriced | $0.0000 | $0.0000 | 33 |
 | nightly-backfill | 1234 | 607,941 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 276 |
-| nightly-script | 7 | 3,462 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 258 |
+| nightly-script | 6 | 2,963 | 0 | 0 | $0.0000 | $0.0000 | $0.0000 | 260 |
 | persona-wake | 50 | 411 | 213,450 | 519 | $0.0000 | $0.0154 | $0.0000 | 195 |
 
 ## By day and harness
@@ -21,7 +21,7 @@ All time: 1314 runs, 614,106 stock reports written, 98h 15m recorded runtime, 21
 | Day | Harness | Runs | Stocks written | Tokens | Est cost | List price | Cost/50 stocks |
 |---|---|---|---|---|---|---|---|
 | 2026-12-31 | persona-wake | 2 | 18 | 10,365 | $0.0000 | $0.0007 | $0.0000 |
-| 2026-12-31 | nightly-script | 2 | 997 | 0 | $0.0000 | $0.0000 | $0.0000 |
+| 2026-12-31 | nightly-script | 1 | 498 | 0 | $0.0000 | $0.0000 | $0.0000 |
 | 2026-12-30 | persona-wake | 2 | 18 | 10,724 | $0.0000 | $0.0006 | $0.0000 |
 | 2026-12-29 | persona-wake | 2 | 18 | 9,414 | $0.0000 | $0.0005 | $0.0000 |
 | 2026-12-29 | nightly-script | 1 | 499 | 0 | $0.0000 | $0.0000 | $0.0000 |
